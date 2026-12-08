@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورقة عمل شاملة في الرياضيات - الصف الثالث الابتدائي</title>
+    <!-- استدعاء خط تجوال المناسب للغة العربية والتعليم -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة Tailwind CSS للتنسيق -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- مكتبة Tone.js لتوليد الأصوات التشجيعية بدون روابط خارجية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- مكتبة Confetti للاحتفال بالإجابات الصحيحة -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            line-height: 1.8;
+        }
+
+        /* تنسيق حقول الإدخال التفاعلية */
+        .ans-input {
+            border-bottom: 2px dashed #64748b;
+            background-color: #f8fafc;
+            border-radius: 6px;
+            padding: 2px 8px;
+            text-align: center;
+            font-weight: 700;
+            color: #0f172a;
+            transition: all 0.25s ease;
+            outline: none;
+            min-width: 65px;
+            display: inline-block;
+            margin: 2px 4px;
+        }
+
+        .ans-input:focus {
+            border-bottom: 2px solid #2563eb;
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .ans-input.correct {
+            border: 2px solid #16a34a !important;
+            background-color: #dcfce7 !important;
+            color: #15803d !important;
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .ans-input.wrong {
+            border: 2px solid #dc2626 !important;
+            background-color: #fee2e2 !important;
+            color: #b91c1c !important;
+            animation: shake 0.35s ease-in-out;
+        }
+
+        /* تنسيق الكسور الاعتيادية */
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 4px;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+        .fraction .num {
+            border-bottom: 2px solid currentColor;
+            padding: 0 4px 2px 4px;
+        }
+        .fraction .den {
+            padding: 2px 4px 0 4px;
+        }
+
+        /* كسر تفاعلي للإدخال */
+        .fraction-input {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 6px;
+        }
+        .fraction-input input {
+            width: 48px;
+            min-width: 48px;
+            padding: 1px 4px;
+            margin: 1px 0;
+            font-size: 0.95rem;
+        }
+        .fraction-line {
+            width: 100%;
+            height: 2px;
+            background-color: #334155;
+            margin: 2px 0;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* شريط الإشعار التشجيعي */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .toast-msg {
+            background: linear-gradient(135deg, #16a34a, #059669);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 25px rgba(22, 163, 74, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideUpFade 0.3s ease forwards;
+        }
+
+        .toast-msg.error {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            box-shadow: 0 10px 25px rgba(225, 29, 72, 0.3);
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* إخفاء العناصر غير المطلوبة عند الطباعة */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .paper-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; }
+        }
+    </style>
+</head>
+<body class="py-6 px-2 sm:px-6">
+
+    <!-- شريط التحكم العلوي العائم -->
+    <div class="no-print sticky top-2 z-50 max-w-5xl mx-auto mb-6 bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 text-white font-extrabold px-4 py-2 rounded-xl shadow-sm flex items-center gap-2">
+                <span>⭐ النقاط:</span>
+                <span id="score-display" class="text-xl">0</span>
+                <span class="text-sm opacity-90">/ <span id="total-display">0</span></span>
+            </div>
+            <div class="hidden sm:block text-sm text-slate-600 font-medium">
+                اكتب إجابتك في الفراغ واضغط <b>Enter</b> أو انتقل للتالي للتحقق الفوري!
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button id="sound-toggle" onclick="toggleSound()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3 py-2 rounded-xl transition flex items-center gap-1 text-sm" title="تفعيل أو كتم الصوت">
+                <span id="sound-icon">🔊</span>
+                <span id="sound-text">الصوت مفعل</span>
+            </button>
+            <button onclick="checkAllInputs()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl shadow-sm transition text-sm">
+                ✓ تصحيح الكل
+            </button>
+            <button onclick="resetWorksheet()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-2 rounded-xl transition text-sm">
+                ↺ إعادة
+            </button>
+            <button onclick="window.print()" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold px-3 py-2 rounded-xl transition text-sm hidden md:inline-flex">
+                🖨️ طباعة
+            </button>
+        </div>
+    </div>
+
+    <!-- حاوية الإشعارات التشجيعية -->
+    <div id="toast-container"></div>
+
+    <!-- ورقة العمل الرئيسية -->
+    <main class="paper-sheet max-w-5xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200 p-5 sm:p-10">
+
+        <!-- ترويسة الورقة -->
+        <header class="text-center border-b-2 border-blue-600 pb-6 mb-8">
+            <div class="inline-block bg-blue-50 text-blue-800 font-bold px-4 py-1 rounded-full text-sm mb-2 border border-blue-200">
+                مادة الرياضيات • التفاعل الإلكتروني المباشر
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+                ورقة عمل شاملة في الرياضيات - الصف الثالث الابتدائي
+            </h1>
+            <p class="text-slate-600 font-medium text-base sm:text-lg mb-6">
+                مراجعة وتدريبات شاملة لجميع وحدات ومفاهيم المذكرة مع مفتاح الإجابات النموذجية
+            </p>
+
+            <!-- بيانات الطالب -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-right">
+                <div class="flex items-center gap-2">
+                    <label class="font-bold text-slate-700 whitespace-nowrap">اسم الطالب / الطالبة:</label>
+                    <input type="text" placeholder="اكتب اسمك هنا..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:border-blue-500 outline-none">
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="font-bold text-slate-700 whitespace-nowrap">الفصل:</label>
+                    <input type="text" placeholder="ثالث / ..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:border-blue-500 outline-none">
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="font-bold text-slate-700 whitespace-nowrap">التاريخ:</label>
+                    <input type="text" placeholder="1448 / ... / ... هـ" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:border-blue-500 outline-none">
+                </div>
+            </div>
+        </header>
+
+        <!-- ========================================================= -->
+        <!-- أولاً: عملية الضرب -->
+        <!-- ========================================================= -->
+        <section class="mb-10">
+            <div class="bg-blue-700 text-white px-5 py-3 rounded-2xl font-extrabold text-lg sm:text-xl mb-4 shadow-sm">
+                أولاً: عملية الضرب (الجمع المتكرر، المجموعات المتساوية، والمصفوفات)
+            </div>
+
+            <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-xl mb-6 text-slate-800 text-sm sm:text-base">
+                <span class="font-extrabold text-amber-800">تذكر القواعد:</span> الضرب جمع متكرر؛ <span dir="ltr" class="font-bold">4 × 3</span> تعني 4 متكررة 3 مرات = <span dir="ltr" class="font-bold">4 + 4 + 4 = 12</span>. وفي المصفوفات: الصفوف × الأعمدة = الإجمالي، والأعمدة × الصفوف = الإجمالي.
+            </div>
+
+            <!-- (أ) الضرب كجمع متكرر ومجموعات متساوية -->
+            <h3 class="font-extrabold text-blue-800 text-lg mb-4 border-b border-slate-200 pb-1">
+                (أ) الضرب كجمع متكرر ومجموعات متساوية
+            </h3>
+
+            <div class="space-y-4 text-base sm:text-lg">
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">1.</span> عبّر عن الجمع المتكرر <span dir="ltr" class="font-bold">(4 + 4 + 4)</span> في صورة عملية ضرب:
+                    <input type="text" class="ans-input w-14" data-ans="4|3" placeholder="?"> × <input type="text" class="ans-input w-14" data-ans="3|4" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="12" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">2.</span> <span dir="ltr" class="font-bold">3 × 6</span> تعني أن العدد <input type="text" class="ans-input w-16" data-ans="6|3" placeholder="?"> متكرر <input type="text" class="ans-input w-16" data-ans="3|6" placeholder="?"> مرات، وحاصل الضرب يساوي <input type="text" class="ans-input w-16" data-ans="18" placeholder="?"> .
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">3.</span> اكتب جملة الجمع المتكرر المناسبة لـ <span dir="ltr" class="font-bold">(5 × 3)</span>:
+                    <input type="text" class="ans-input w-12" data-ans="3" placeholder="?"> + <input type="text" class="ans-input w-12" data-ans="3" placeholder="?"> + <input type="text" class="ans-input w-12" data-ans="3" placeholder="?"> + <input type="text" class="ans-input w-12" data-ans="3" placeholder="?"> + <input type="text" class="ans-input w-12" data-ans="3" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="15" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">4.</span> لدينا 4 مجموعات متساوية، في كل مجموعة 5 تفاحات. ما إجمالي عدد التفاحات؟
+                    <input type="text" class="ans-input w-14" data-ans="4|5" placeholder="?"> × <input type="text" class="ans-input w-14" data-ans="5|4" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="20" placeholder="?"> تفاحة.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">5.</span> في الفصل 6 صفوف من المقاعد، في كل صف 2 طالب. كم طالباً في الفصل إجمالاً؟
+                    <input type="text" class="ans-input w-14" data-ans="6|2" placeholder="?"> × <input type="text" class="ans-input w-14" data-ans="2|6" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="12" placeholder="?"> طلاب.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">6.</span> تحتوي سلة على 3 مجموعات من البرتقال، في كل مجموعة 7 برتقالات. أوجد الإجمالي بالجمع المتكرر والضرب:
+                    <div class="mt-2 pr-4">
+                        الجمع المتكرر: <input type="text" class="ans-input w-12" data-ans="7" placeholder="?"> + <input type="text" class="ans-input w-12" data-ans="7" placeholder="?"> + <input type="text" class="ans-input w-12" data-ans="7" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="21" placeholder="?">
+                        &nbsp;|&nbsp;
+                        الضرب: <input type="text" class="ans-input w-14" data-ans="3|7" placeholder="?"> × <input type="text" class="ans-input w-14" data-ans="7|3" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="21" placeholder="?"> برتقالة.
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">7.</span> أكمل: <span dir="ltr" class="font-bold">2 + 2 + 2 + 2 + 2</span> = <input type="text" class="ans-input w-14" data-ans="5|2" placeholder="?"> × <input type="text" class="ans-input w-14" data-ans="2|5" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="10" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">8.</span> إذا كان في كل علبة 8 أقلام تلوين، فكم قلماً في 3 علب؟
+                    <input type="text" class="ans-input w-14" data-ans="3|8" placeholder="?"> × <input type="text" class="ans-input w-14" data-ans="8|3" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="24" placeholder="?"> قلماً.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">9.</span> مسألة لفظية: هناك 3 صناديق كل صندوق به 6 أقلام، كم قلماً إجمالاً؟
+                    الحل: <input type="text" class="ans-input w-14" data-ans="3|6" placeholder="?"> × <input type="text" class="ans-input w-14" data-ans="6|3" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="18" placeholder="?"> قلماً.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">10.</span> مسألة لفظية: أحمد يقرأ 3 قصص في اليوم، كم قصة يقرأ في أسبوع (7 أيام)؟
+                    الحل: <input type="text" class="ans-input w-14" data-ans="7|3" placeholder="?"> × <input type="text" class="ans-input w-14" data-ans="3|7" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="21" placeholder="?"> قصة.
+                </div>
+            </div>
+
+            <!-- (ب) المصفوفات -->
+            <h3 class="font-extrabold text-blue-800 text-lg mt-6 mb-4 border-b border-slate-200 pb-1">
+                (ب) المصفوفات
+            </h3>
+
+            <div class="space-y-4 text-base sm:text-lg">
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">1.</span> مصفوفة تتكون من 3 صفوف و 5 أعمدة، ما إجمالي عناصرها؟
+                    <input type="text" class="ans-input w-14" data-ans="3|5" placeholder="?"> × <input type="text" class="ans-input w-14" data-ans="5|3" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="15" placeholder="?"> عنصراً.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">2.</span> مصفوفة تفاح بها 3 صفوف × 5 أعمدة = <input type="text" class="ans-input w-16" data-ans="15" placeholder="?"> تفاحة، وتساوي أيضاً 5 × <input type="text" class="ans-input w-14" data-ans="3" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="15" placeholder="?"> .
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">3.</span> مسألة لفظية: أحمد اشترى 3 صناديق من الألعاب كل صندوق به 5 ألعاب. اكتب جملة الضرب:
+                    <input type="text" class="ans-input w-14" data-ans="3|5" placeholder="?"> × <input type="text" class="ans-input w-14" data-ans="5|3" placeholder="?"> = <input type="text" class="ans-input w-16" data-ans="15" placeholder="?"> لعبة.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">4.</span> مصفوفة بها 4 صفوف وفي كل صف 3 نجوم. ما عدد الصفوف؟ <input type="text" class="ans-input w-14" data-ans="4" placeholder="?"> ، وما عدد الأعمدة؟ <input type="text" class="ans-input w-14" data-ans="3" placeholder="?"> ، وما الإجمالي؟ <input type="text" class="ans-input w-16" data-ans="12" placeholder="?"> نجمة.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-blue-700">5.</span> إذا كان إجمالي عناصر مصفوفة 18 عنصراً وعدد الصفوف 3 ، فما عدد العناصر في كل صف؟
+                    <input type="text" class="ans-input w-16" data-ans="6" placeholder="?"> عناصر في كل صف.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ثانياً: القسمة -->
+        <!-- ========================================================= -->
+        <section class="mb-10">
+            <div class="bg-indigo-700 text-white px-5 py-3 rounded-2xl font-extrabold text-lg sm:text-xl mb-4 shadow-sm">
+                ثانياً: القسمة (الطرح المتكرر والمصفوفات والتوزيع المتساوي)
+            </div>
+
+            <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-xl mb-6 text-slate-800 text-sm sm:text-base">
+                <span class="font-extrabold text-amber-800">تذكر القواعد:</span> في الطرح المتكرر نطرح نفس العدد حتى نصل إلى (0)، وعدد مرات الطرح هو ناتج القسمة. وفي القسمة بالمصفوفات: كل صف مجموعة متساوية وعدد الصفوف هو ناتج القسمة.
+            </div>
+
+            <div class="space-y-4 text-base sm:text-lg">
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-indigo-700">1.</span> أوجد ناتج <span dir="ltr" class="font-bold">8 ÷ 2</span> بالطرح المتكرر حتى الوصول إلى الصفر، وعدد مرات الطرح هو:
+                    <input type="text" class="ans-input w-14" data-ans="4" placeholder="?"> ، إذن <span dir="ltr" class="font-bold">8 ÷ 2 =</span> <input type="text" class="ans-input w-14" data-ans="4" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-indigo-700">2.</span> في مسألة <span dir="ltr" class="font-bold">12 ÷ 3</span> ، كم مرة نطرح العدد 3 لنصل إلى الصفر؟
+                    <input type="text" class="ans-input w-14" data-ans="4" placeholder="?"> مرات، إذن <span dir="ltr" class="font-bold">12 ÷ 3 =</span> <input type="text" class="ans-input w-14" data-ans="4" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-indigo-700">3.</span> مسألة لفظية: كان مع محمد 15 ريالاً يريد إعطاءها لـ 5 فقراء بالتساوي، كم يأخذ كل واحد؟
+                    <input type="text" class="ans-input w-16" data-ans="3" placeholder="?"> ريالات.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-indigo-700">4.</span> مسألة لفظية: 40 قطعة ذهبية موزعة على 8 أيتام بالتساوي، كم قطعة لكل يتيم؟
+                    <input type="text" class="ans-input w-16" data-ans="5" placeholder="?"> قطع ذهبية.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-indigo-700">5.</span> باستخدام المصفوفات نقسم 20 نجمة إلى صفوف في كل صف 5 نجمات، فنحصل على <input type="text" class="ans-input w-14" data-ans="4" placeholder="?"> صفوف، إذن <span dir="ltr" class="font-bold">20 ÷ 5 =</span> <input type="text" class="ans-input w-14" data-ans="4" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-indigo-700">6.</span> باستخدام المصفوفات في مسألة <span dir="ltr" class="font-bold">21 ÷ 7</span> ، إذا وضعنا 7 عناصر في كل صف، فكم صفاً نصنع من 21؟
+                    <input type="text" class="ans-input w-14" data-ans="3" placeholder="?"> صفوف.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-indigo-700">7.</span> وزّع 18 كتاباً بالتساوي على 6 أرفف، كم كتاباً على كل رف؟
+                    <input type="text" class="ans-input w-16" data-ans="3" placeholder="?"> كتب.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-indigo-700">8.</span> أكمل: <span dir="ltr" class="font-bold">24 ÷ 4 =</span> <input type="text" class="ans-input w-14" data-ans="6" placeholder="?"> ، لأن <span dir="ltr" class="font-bold">4 ×</span> <input type="text" class="ans-input w-14" data-ans="6" placeholder="?"> <span dir="ltr" class="font-bold">= 24</span> .
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-indigo-700">9.</span> إذا كان معك 30 بالوناً وتريد توزيعها على 5 مجموعات متساوية، فكم بالوناً في كل مجموعة؟
+                    <input type="text" class="ans-input w-16" data-ans="6" placeholder="?"> بالونات.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-indigo-700">10.</span> مسألة لفظية: لدى معلم 28 قلماً ويريد توزيعها بالتساوي على 7 طلاب، كم قلماً يحصل عليه كل طالب؟
+                    <input type="text" class="ans-input w-16" data-ans="4" placeholder="?"> أقلام.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ثالثاً: خصائص الضرب -->
+        <!-- ========================================================= -->
+        <section class="mb-10">
+            <div class="bg-purple-700 text-white px-5 py-3 rounded-2xl font-extrabold text-lg sm:text-xl mb-4 shadow-sm">
+                ثالثاً: خصائص الضرب (الإبدال، التجميع، والتوزيع)
+            </div>
+
+            <!-- جدول خصائص الضرب -->
+            <div class="overflow-x-auto mb-6 rounded-2xl border border-slate-300 shadow-sm">
+                <table class="w-full text-right border-collapse bg-white text-sm sm:text-base">
+                    <thead>
+                        <tr class="bg-purple-100 text-purple-950 font-extrabold border-b border-slate-300">
+                            <th class="p-3 border-l border-slate-300 w-1/5">الخاصية</th>
+                            <th class="p-3 border-l border-slate-300 w-1/4">القاعدة / الصيغة</th>
+                            <th class="p-3 border-l border-slate-300 w-1/3">التدريب</th>
+                            <th class="p-3 w-1/5">إجابة الطالب (الناتج)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr>
+                            <td class="p-3 border-l border-slate-200 font-bold text-purple-800">خاصية الإبدال</td>
+                            <td class="p-3 border-l border-slate-200 font-semibold">أ × ب = ب × أ</td>
+                            <td class="p-3 border-l border-slate-200" dir="ltr">
+                                3 × 4 = 4 × <input type="text" class="ans-input w-12" data-ans="3" placeholder="?">
+                            </td>
+                            <td class="p-3 text-center">
+                                = <input type="text" class="ans-input w-16" data-ans="12" placeholder="?">
+                            </td>
+                        </tr>
+                        <tr class="bg-slate-50/60">
+                            <td class="p-3 border-l border-slate-200 font-bold text-purple-800">خاصية الإبدال</td>
+                            <td class="p-3 border-l border-slate-200">تبديل ترتيب العاملين لا يغير الناتج</td>
+                            <td class="p-3 border-l border-slate-200" dir="ltr">
+                                5 × 2 = <input type="text" class="ans-input w-12" data-ans="2" placeholder="?"> × 5
+                            </td>
+                            <td class="p-3 text-center">
+                                = <input type="text" class="ans-input w-16" data-ans="10" placeholder="?">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 border-l border-slate-200 font-bold text-purple-800">خاصية التجميع</td>
+                            <td class="p-3 border-l border-slate-200 font-semibold">(أ × ب) × جـ = أ × (ب × جـ)</td>
+                            <td class="p-3 border-l border-slate-200" dir="ltr">
+                                5 × (2 × 3) = (5 × <input type="text" class="ans-input w-12" data-ans="2" placeholder="?">) × 3
+                            </td>
+                            <td class="p-3 text-center">
+                                = <input type="text" class="ans-input w-16" data-ans="30" placeholder="?">
+                            </td>
+                        </tr>
+                        <tr class="bg-slate-50/60">
+                            <td class="p-3 border-l border-slate-200 font-bold text-purple-800">خاصية التجميع</td>
+                            <td class="p-3 border-l border-slate-200">تجميع العوامل بأي طريقة يعطي نفس الناتج</td>
+                            <td class="p-3 border-l border-slate-200" dir="ltr">
+                                3 × (4 × 2) = (<input type="text" class="ans-input w-12" data-ans="3" placeholder="?"> × 4) × 2
+                            </td>
+                            <td class="p-3 text-center">
+                                = <input type="text" class="ans-input w-16" data-ans="24" placeholder="?">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 border-l border-slate-200 font-bold text-purple-800">خاصية التوزيع</td>
+                            <td class="p-3 border-l border-slate-200 font-semibold">أ × (ب + جـ) = (أ × ب) + (أ × جـ)</td>
+                            <td class="p-3 border-l border-slate-200" dir="ltr">
+                                4 × (3 + 2) = (4 × <input type="text" class="ans-input w-11" data-ans="3" placeholder="?">) + (4 × <input type="text" class="ans-input w-11" data-ans="2" placeholder="?">)
+                            </td>
+                            <td class="p-3 text-center">
+                                = <input type="text" class="ans-input w-16" data-ans="20" placeholder="?">
+                            </td>
+                        </tr>
+                        <tr class="bg-slate-50/60">
+                            <td class="p-3 border-l border-slate-200 font-bold text-purple-800">خاصية التوزيع</td>
+                            <td class="p-3 border-l border-slate-200">توزيع الضرب على الجمع</td>
+                            <td class="p-3 border-l border-slate-200" dir="ltr">
+                                5 × (4 + 1) = (5 × 4) + (5 × 1) = <input type="text" class="ans-input w-12" data-ans="20" placeholder="?"> + <input type="text" class="ans-input w-12" data-ans="5" placeholder="?">
+                            </td>
+                            <td class="p-3 text-center">
+                                = <input type="text" class="ans-input w-16" data-ans="25" placeholder="?">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- تدريبات خصائص الضرب -->
+            <div class="space-y-4 text-base sm:text-lg">
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-purple-700">1.</span> مصفوفة كتب: 3 صفوف × 4 أعمدة = <input type="text" class="ans-input w-14" data-ans="4" placeholder="?"> صفوف × <input type="text" class="ans-input w-14" data-ans="3" placeholder="?"> أعمدة = <input type="text" class="ans-input w-16" data-ans="12" placeholder="?"> كتاباً.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-purple-700">2.</span> أكمل بتطبيق خاصية التوزيع: <span dir="ltr" class="font-bold">6 × (2 + 3) = (6 ×</span> <input type="text" class="ans-input w-12" data-ans="2" placeholder="?"><span dir="ltr" class="font-bold">) + (6 ×</span> <input type="text" class="ans-input w-12" data-ans="3" placeholder="?"><span dir="ltr" class="font-bold">) =</span> <input type="text" class="ans-input w-14" data-ans="12" placeholder="?"> <span dir="ltr" class="font-bold">+</span> <input type="text" class="ans-input w-14" data-ans="18" placeholder="?"> <span dir="ltr" class="font-bold">=</span> <input type="text" class="ans-input w-16" data-ans="30" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-purple-700">3.</span> أكمل بتطبيق خاصية التجميع: <span dir="ltr" class="font-bold">5 × (2 × 4) = (5 ×</span> <input type="text" class="ans-input w-12" data-ans="2" placeholder="?"><span dir="ltr" class="font-bold">) × 4 =</span> <input type="text" class="ans-input w-16" data-ans="40" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-purple-700">4.</span> هل <span dir="ltr" class="font-bold">3 × 7</span> يساوي <span dir="ltr" class="font-bold">7 × 3</span> ؟
+                    <input type="text" class="ans-input w-20" data-ans="نعم" placeholder="نعم/لا"> ، لماذا؟ لأن عملية الضرب <input type="text" class="ans-input w-28" data-ans="إبدالية|ابدالية|خاصية الإبدال" placeholder="الخاصية"> .
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-purple-700">5.</span> أوجد ناتج <span dir="ltr" class="font-bold">3 × (6 + 2)</span> بطريقتين (الجمع أولاً ثم الضرب، وتوزيع الضرب على الجمع):
+                    <div class="mt-2 pr-4 space-y-2">
+                        <div>• الجمع أولاً: <span dir="ltr" class="font-bold">3 ×</span> <input type="text" class="ans-input w-12" data-ans="8" placeholder="?"> <span dir="ltr" class="font-bold">=</span> <input type="text" class="ans-input w-14" data-ans="24" placeholder="?"></div>
+                        <div>• التوزيع: <span dir="ltr" class="font-bold">(3 × 6) + (3 × 2) =</span> <input type="text" class="ans-input w-14" data-ans="18" placeholder="?"> <span dir="ltr" class="font-bold">+</span> <input type="text" class="ans-input w-14" data-ans="6" placeholder="?"> <span dir="ltr" class="font-bold">=</span> <input type="text" class="ans-input w-14" data-ans="24" placeholder="?"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- رابعاً: القيمة المكانية والتقريب -->
+        <!-- ========================================================= -->
+        <section class="mb-10">
+            <div class="bg-teal-700 text-white px-5 py-3 rounded-2xl font-extrabold text-lg sm:text-xl mb-4 shadow-sm">
+                رابعاً: القيمة المكانية والتقريب (لأقرب 10، 100، والآلاف)
+            </div>
+
+            <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-xl mb-6 text-slate-800 text-sm sm:text-base">
+                <span class="font-extrabold text-amber-800">قاعدة التقريب:</span> إذا كان الرقم التالي أقل من 5 نقرب للأسفل ونجعل المنازل السابقة أصفاراً. وإذا كان 5 أو أكبر نضيف 1 إلى المنزلة المطلوبة ونجعل المنازل السابقة أصفاراً.
+            </div>
+
+            <div class="space-y-4 text-base sm:text-lg">
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">1.</span> في العدد <span class="font-bold">457</span>: رقم الآحاد هو <input type="text" class="ans-input w-14" data-ans="7" placeholder="?"> ، ورقم العشرات هو <input type="text" class="ans-input w-14" data-ans="5" placeholder="?"> ، ورقم المئات هو <input type="text" class="ans-input w-14" data-ans="4" placeholder="?"> ، وصيغته الممتدة هي: <input type="text" class="ans-input w-16" data-ans="400" placeholder="?"> + <input type="text" class="ans-input w-14" data-ans="50" placeholder="?"> + <input type="text" class="ans-input w-12" data-ans="7" placeholder="?"> .
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">2.</span> في العدد <span class="font-bold">357</span>: القيمة المكانية للرقم 5 هي <input type="text" class="ans-input w-16" data-ans="50" placeholder="?"> ، وقيمة الرقم 3 هي <input type="text" class="ans-input w-16" data-ans="300" placeholder="?"> .
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">3.</span> قرّب العدد <span class="font-bold">34</span> لأقرب 10: <input type="text" class="ans-input w-16" data-ans="30" placeholder="?"> (لأن رقم الآحاد 4 أقل من 5).
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">4.</span> قرّب العدد <span class="font-bold">57</span> لأقرب 10: <input type="text" class="ans-input w-16" data-ans="60" placeholder="?"> (لأن رقم الآحاد 7 أكبر من 5).
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">5.</span> قرّب العدد <span class="font-bold">83</span> لأقرب 10: <input type="text" class="ans-input w-16" data-ans="80" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">6.</span> قرّب العدد <span class="font-bold">312</span> لأقرب 100: <input type="text" class="ans-input w-16" data-ans="300" placeholder="?"> (لأن رقم العشرات 1 أقل من 5).
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">7.</span> قرّب العدد <span class="font-bold">578</span> لأقرب 100: <input type="text" class="ans-input w-16" data-ans="600" placeholder="?"> (لأن رقم العشرات 7 أكبر من 5).
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">8.</span> قرّب العدد <span class="font-bold">649</span> لأقرب 100: <input type="text" class="ans-input w-16" data-ans="600" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">9.</span> قرّب العدد <span class="font-bold">9500</span> لأقرب آلاف (بالنظر للمئات): <input type="text" class="ans-input w-20" data-ans="10000" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">10.</span> قرّب العدد <span class="font-bold">4280</span> لأقرب ألف: <input type="text" class="ans-input w-20" data-ans="4000" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">11.</span> في إعادة التجميع: 10 آحاد = <input type="text" class="ans-input w-14" data-ans="1" placeholder="?"> عشرات، و 10 عشرات = <input type="text" class="ans-input w-16" data-ans="100|1" placeholder="?"> مئات.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-teal-700">12.</span> قرّب العدد <span class="font-bold">765</span> لأقرب 10: <input type="text" class="ans-input w-16" data-ans="770" placeholder="?"> ، ولأقرب 100: <input type="text" class="ans-input w-16" data-ans="800" placeholder="?"> .
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- خامساً: جمع وطرح الأعداد مع إعادة التجميع -->
+        <!-- ========================================================= -->
+        <section class="mb-10">
+            <div class="bg-emerald-700 text-white px-5 py-3 rounded-2xl font-extrabold text-lg sm:text-xl mb-4 shadow-sm">
+                خامساً: جمع وطرح الأعداد مع إعادة التجميع
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base sm:text-lg">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-emerald-700">1.</span> اجمع مع إعادة التجميع: <span dir="ltr" class="font-bold">347 + 286 =</span> <input type="text" class="ans-input w-20" data-ans="633" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 md:col-span-2">
+                    <span class="font-bold text-emerald-700">2.</span> مسألة لفظية: إذا ادخرت 700 درهم وكسبت 300 درهم إضافية، فما إجمالي المال الذي معك الآن؟
+                    <input type="text" class="ans-input w-20" data-ans="1000" placeholder="?"> درهماً.
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-emerald-700">3.</span> أوجد ناتج الطرح: <span dir="ltr" class="font-bold">378 - 25 =</span> <input type="text" class="ans-input w-20" data-ans="353" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-emerald-700">4.</span> أوجد ناتج الطرح مع إعادة التجميع: <span dir="ltr" class="font-bold">630 - 255 =</span> <input type="text" class="ans-input w-20" data-ans="375" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-emerald-700">5.</span> أوجد ناتج الطرح: <span dir="ltr" class="font-bold">800 - 625 =</span> <input type="text" class="ans-input w-20" data-ans="175" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 md:col-span-2">
+                    <span class="font-bold text-emerald-700">6.</span> أكمل:
+                    <span dir="ltr" class="font-bold">700 - 200 =</span> <input type="text" class="ans-input w-16" data-ans="500" placeholder="?"> ،
+                    <span dir="ltr" class="font-bold">700 - 250 =</span> <input type="text" class="ans-input w-16" data-ans="450" placeholder="?"> ،
+                    <span dir="ltr" class="font-bold">500 - 50 =</span> <input type="text" class="ans-input w-16" data-ans="450" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-emerald-700">7.</span> اجمع: <span dir="ltr" class="font-bold">465 + 278 =</span> <input type="text" class="ans-input w-20" data-ans="743" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-emerald-700">8.</span> اطرح مع إعادة التجميع: <span dir="ltr" class="font-bold">900 - 345 =</span> <input type="text" class="ans-input w-20" data-ans="555" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-emerald-700">9.</span> اجمع: <span dir="ltr" class="font-bold">519 + 384 =</span> <input type="text" class="ans-input w-20" data-ans="903" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-bold text-emerald-700">10.</span> اطرح: <span dir="ltr" class="font-bold">742 - 289 =</span> <input type="text" class="ans-input w-20" data-ans="453" placeholder="?">
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- سادساً: تحديد الأنماط الحسابية -->
+        <!-- ========================================================= -->
+        <section class="mb-10">
+            <div class="bg-orange-600 text-white px-5 py-3 rounded-2xl font-extrabold text-lg sm:text-xl mb-4 shadow-sm">
+                سادساً: تحديد الأنماط الحسابية (الجمع، الطرح، والضرب)
+            </div>
+
+            <div class="space-y-4 text-base sm:text-lg">
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-orange-600">1.</span> أكمل النمط التصاعدي (القفز 5):
+                    <span dir="ltr" class="font-bold">5 ، 10 ، 15 ، 20 ،</span> <input type="text" class="ans-input w-16" data-ans="25" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-orange-600">2.</span> أكمل النمط التنازلي (القفز 5):
+                    <span dir="ltr" class="font-bold">50 ، 45 ، 40 ، 35 ،</span> <input type="text" class="ans-input w-16" data-ans="30" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-orange-600">3.</span> في النمط <span dir="ltr" class="font-bold">(5 ، 10 ، 15 ، 18 ، 25 ، 30)</span>: أي عدد لا ينتمي إلى هذا النمط؟ <input type="text" class="ans-input w-16" data-ans="18" placeholder="?"> ، وما العدد الصحيح مكانه؟ <input type="text" class="ans-input w-16" data-ans="20" placeholder="?">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-orange-600">4.</span> أنشئ نمطاً يبدأ بـ 3 ويجمع 6 في كل مرة، واكتب الحدود الخمسة الأولى:
+                    <div class="mt-2" dir="ltr">
+                        <input type="text" class="ans-input w-14" data-ans="3" placeholder="?"> ،
+                        <input type="text" class="ans-input w-14" data-ans="9" placeholder="?"> ،
+                        <input type="text" class="ans-input w-14" data-ans="15" placeholder="?"> ،
+                        <input type="text" class="ans-input w-14" data-ans="21" placeholder="?"> ،
+                        <input type="text" class="ans-input w-14" data-ans="27" placeholder="?">
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-orange-600">5.</span> نمط الضرب (مضاعفات 3):
+                    <span dir="ltr" class="font-bold">3 ، 6 ، 9 ،</span> <input type="text" class="ans-input w-14" data-ans="12" placeholder="?"> <span dir="ltr" class="font-bold">،</span> <input type="text" class="ans-input w-14" data-ans="15" placeholder="?">
+                    <span class="text-sm text-slate-500 mr-2">(3×1 ، 3×2 ، 3×3 ، 3×4 ، 3×5)</span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-orange-600">6.</span> أكمل النمط: <span dir="ltr" class="font-bold">4 ، 8 ، 12 ، 16 ،</span> <input type="text" class="ans-input w-16" data-ans="20" placeholder="?">
+                    — ما القاعدة المستخدمة؟ <input type="text" class="ans-input w-44" data-ans="نجمع 4|جمع 4|+4|+ 4|نجمع 4 في كل مرة|مضاعفات 4" placeholder="اكتب القاعدة">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-orange-600">7.</span> أكمل النمط: <span dir="ltr" class="font-bold">10 ، 20 ، 30 ، 40 ، 50 ،</span> <input type="text" class="ans-input w-16" data-ans="60" placeholder="?">
+                    — ما القاعدة؟ <input type="text" class="ans-input w-44" data-ans="نجمع 10|جمع 10|+10|+ 10|نجمع 10 في كل مرة|نضرب في 10" placeholder="اكتب القاعدة">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-orange-600">8.</span> أكمل النمط: <span dir="ltr" class="font-bold">100 ، 90 ، 80 ، 70 ،</span> <input type="text" class="ans-input w-16" data-ans="60" placeholder="?">
+                    — ما القاعدة؟ <input type="text" class="ans-input w-44" data-ans="نطرح 10|طرح 10|-10|- 10|نطرح 10 في كل مرة" placeholder="اكتب القاعدة">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-orange-600">9.</span> أكمل النمط: <span dir="ltr" class="font-bold">2 ، 4 ، 8 ، 16 ،</span> <input type="text" class="ans-input w-16" data-ans="32" placeholder="?">
+                    — ما القاعدة؟ <input type="text" class="ans-input w-44" data-ans="نضرب في 2|الضرب في 2|×2|× 2|نضرب العدد السابق في 2|نضاعف العدد" placeholder="اكتب القاعدة">
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-orange-600">10.</span> أكمل النمط: <span dir="ltr" class="font-bold">7 ، 14 ، 21 ، 28 ، 35 ،</span> <input type="text" class="ans-input w-16" data-ans="42" placeholder="?">
+                    — ما القاعدة؟ <input type="text" class="ans-input w-44" data-ans="نجمع 7|جمع 7|+7|+ 7|نجمع 7 في كل مرة|مضاعفات 7|مضاعفات العدد 7" placeholder="اكتب القاعدة">
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- سابعاً: الكسور، تمثيلها، ومسائلها -->
+        <!-- ========================================================= -->
+        <section class="mb-10">
+            <div class="bg-rose-700 text-white px-5 py-3 rounded-2xl font-extrabold text-lg sm:text-xl mb-4 shadow-sm">
+                سابعاً: الكسور، تمثيلها، ومسائلها
+            </div>
+
+            <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-xl mb-6 text-slate-800 text-sm sm:text-base">
+                <span class="font-extrabold text-amber-800">تذكر القواعد:</span> في الكسر، البسط يعلو خط الكسر (الجزء المختار / المظلل)، والمقام أسفل خط الكسر (العدد الكلي للأجزاء المتساوية). وكلما اقتربنا من الواحد الصحيح كانت قيمة الكسر أكبر.
+            </div>
+
+            <div class="space-y-4 text-base sm:text-lg">
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">1.</span> في الكسر
+                    <span class="fraction"><span class="num">1</span><span class="den">4</span></span> :
+                    البسط هو <input type="text" class="ans-input w-14" data-ans="1" placeholder="?"> ، والمقام هو <input type="text" class="ans-input w-14" data-ans="4" placeholder="?"> .
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">2.</span> مستطيل مقسم إلى 5 أجزاء متساوية وظللت منه 3 أجزاء، فما الكسر المظلل؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="3" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="5" placeholder="مقام">
+                    </span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">3.</span> مسألة (1): إذا ادخرت 100 ريال وأردت إنفاق
+                    <span class="fraction"><span class="num">1</span><span class="den">4</span></span>
+                    كصدقة فكم ستنفق؟ <input type="text" class="ans-input w-16" data-ans="25" placeholder="?"> ريالاً.
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">4.</span> مسألة (2): شكل مقسم إلى 4 أجزاء متساوية وظلل 3 أجزاء، ما الكسر المظلل؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="3" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="4" placeholder="مقام">
+                    </span>
+                    ، وما الباقي غير المظلل؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="1" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="4" placeholder="مقام">
+                    </span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">5.</span> مسألة (3): لوح شوكولاتة مقسم إلى 8 قطع متساوية وأكلت 3 قطع، فما الكسر المأكول؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="3" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="8" placeholder="مقام">
+                    </span>
+                    ، وما الكسر الباقي؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="5" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="8" placeholder="مقام">
+                    </span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">6.</span> مسألة (4): اليوم 24 ساعة وقضيت ساعتين في الصلاة، فما الكسر من يومك؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="2|1" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="24|12" placeholder="مقام">
+                    </span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">7.</span> تدريب (1): على خط الأعداد من 0 إلى 1 مقسم إلى 5 أجزاء متساوية، أيهما أقرب إلى 1:
+                    <span class="fraction"><span class="num">2</span><span class="den">5</span></span> أم <span class="fraction"><span class="num">3</span><span class="den">5</span></span> ؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="3" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="5" placeholder="مقام">
+                    </span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">8.</span> تدريب (2): تشاركنا 12 قطعة حلوى بين 4 أصدقاء بالتساوي، ما نصيب كل صديق بالأعداد؟
+                    <input type="text" class="ans-input w-14" data-ans="3" placeholder="?"> قطع، وما الكسر الذي يخص كل صديق؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="3|1" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="12|4" placeholder="مقام">
+                    </span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">9.</span> تدريب (3): طلي
+                    <span class="fraction"><span class="num">3</span><span class="den">5</span></span>
+                    من مستطيل، ما الكسر المطلي؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="3" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="5" placeholder="مقام">
+                    </span>
+                    ، وما الكسر المتبقي غير المطلي؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="2" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="5" placeholder="مقام">
+                    </span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">10.</span> تدريب (4): إذا قضيت 10 دقائق في كل صلاة من الصلوات الخمس، واليوم به 1440 دقيقة، فإجمالي دقائق الصلاة =
+                    <input type="text" class="ans-input w-16" data-ans="50" placeholder="?"> دقيقة، والكسر من اليوم =
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="50|5" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="1440|144" placeholder="مقام">
+                    </span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">11.</span> تدريب (5): إذا كان
+                    <span class="fraction"><span class="num">2</span><span class="den">8</span></span>
+                    من طلاب الفصل أولاداً والباقي بناتاً، فما الكسر للبنات؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="6|3" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="8|4" placeholder="مقام">
+                    </span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-rose-700">12.</span> تدريب (6): قضت فاطمة ساعتين في قراءة القرآن من أصل 16 ساعة استيقاظاً، فما الكسر من يومها؟
+                    <span class="fraction-input">
+                        <input type="text" class="ans-input" data-ans="2|1" placeholder="بسط">
+                        <span class="fraction-line"></span>
+                        <input type="text" class="ans-input" data-ans="16|8" placeholder="مقام">
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ثامناً وتاسعاً: مقارنة وترتيب الكسور والكسور المتكافئة وجمعها -->
+        <!-- ========================================================= -->
+        <section class="mb-6">
+            <div class="bg-cyan-700 text-white px-5 py-3 rounded-2xl font-extrabold text-lg sm:text-xl mb-4 shadow-sm">
+                ثامناً وتاسعاً: مقارنة وترتيب الكسور والكسور المتكافئة وجمعها
+            </div>
+
+            <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-xl mb-6 text-slate-800 text-sm sm:text-base">
+                <span class="font-extrabold text-amber-800">قواعد المقارنة والكسور المتكافئة:</span> إذا تساوى البسط، فالمقام الأصغر يعطي الكسر الأكبر. وإذا تساوى المقام، فالبسط الأكبر يعطي الكسر الأكبر. ونحصل على كسور متكافئة بضرب أو قسمة البسط والمقام على نفس العدد.
+            </div>
+
+            <div class="space-y-4 text-base sm:text-lg">
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-cyan-700">1.</span> قارن بوضع <span dir="ltr" class="font-bold">(&lt; أو &gt; أو =)</span>:
+                    <span class="fraction"><span class="num">1</span><span class="den">3</span></span>
+                    <input type="text" class="ans-input w-14 text-xl" data-ans=">" placeholder="؟">
+                    <span class="fraction"><span class="num">1</span><span class="den">4</span></span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-cyan-700">2.</span> قارن بوضع <span dir="ltr" class="font-bold">(&lt; أو &gt; أو =)</span>:
+                    <span class="fraction"><span class="num">1</span><span class="den">4</span></span>
+                    <input type="text" class="ans-input w-14 text-xl" data-ans="<" placeholder="؟">
+                    <span class="fraction"><span class="num">2</span><span class="den">4</span></span>
+                    <input type="text" class="ans-input w-14 text-xl" data-ans="<" placeholder="؟">
+                    <span class="fraction"><span class="num">3</span><span class="den">4</span></span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-cyan-700">3.</span> رتّب تصاعدياً (من الأصغر إلى الأكبر):
+                    <span class="font-bold mx-2">1 ، <span class="fraction"><span class="num">3</span><span class="den">4</span></span> ، <span class="fraction"><span class="num">1</span><span class="den">4</span></span> ، <span class="fraction"><span class="num">1</span><span class="den">2</span></span></span>
+                    <div class="mt-2 flex flex-wrap items-center gap-2">
+                        <span>الترتيب:</span>
+                        <span class="fraction-input"><input type="text" class="ans-input" data-ans="1"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="4"></span>
+                        <span>،</span>
+                        <span class="fraction-input"><input type="text" class="ans-input" data-ans="1"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="2"></span>
+                        <span>،</span>
+                        <span class="fraction-input"><input type="text" class="ans-input" data-ans="3"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="4"></span>
+                        <span>،</span>
+                        <input type="text" class="ans-input w-14" data-ans="1" placeholder="?">
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-cyan-700">4.</span> رتّب تنازلياً (من الأكبر إلى الأصغر):
+                    <span class="font-bold mx-2"><span class="fraction"><span class="num">1</span><span class="den">8</span></span> ، <span class="fraction"><span class="num">1</span><span class="den">7</span></span> ، <span class="fraction"><span class="num">1</span><span class="den">6</span></span> ، <span class="fraction"><span class="num">1</span><span class="den">3</span></span> ، <span class="fraction"><span class="num">1</span><span class="den">2</span></span></span>
+                    <div class="mt-2 flex flex-wrap items-center gap-2">
+                        <span>الترتيب:</span>
+                        <span class="fraction-input"><input type="text" class="ans-input" data-ans="1"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="2"></span>
+                        <span>،</span>
+                        <span class="fraction-input"><input type="text" class="ans-input" data-ans="1"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="3"></span>
+                        <span>،</span>
+                        <span class="fraction-input"><input type="text" class="ans-input" data-ans="1"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="6"></span>
+                        <span>،</span>
+                        <span class="fraction-input"><input type="text" class="ans-input" data-ans="1"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="7"></span>
+                        <span>،</span>
+                        <span class="fraction-input"><input type="text" class="ans-input" data-ans="1"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="8"></span>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-cyan-700">5.</span> قارن بين
+                    <span class="fraction"><span class="num">1</span><span class="den">2</span></span> و <span class="fraction"><span class="num">5</span><span class="den">10</span></span> :
+                    <span class="fraction"><span class="num">1</span><span class="den">2</span></span>
+                    <input type="text" class="ans-input w-14 text-xl" data-ans="=" placeholder="؟">
+                    <span class="fraction"><span class="num">5</span><span class="den">10</span></span>
+                    (متكافئان)
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-cyan-700">6.</span> قارن بين
+                    <span class="fraction"><span class="num">1</span><span class="den">2</span></span> و <span class="fraction"><span class="num">12</span><span class="den">24</span></span> :
+                    <span class="fraction"><span class="num">1</span><span class="den">2</span></span>
+                    <input type="text" class="ans-input w-14 text-xl" data-ans="=" placeholder="؟">
+                    <span class="fraction"><span class="num">12</span><span class="den">24</span></span>
+                    (متكافئان)
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-cyan-700">7.</span> قارن بين
+                    <span class="fraction"><span class="num">1</span><span class="den">2</span></span> و <span class="fraction"><span class="num">2</span><span class="den">4</span></span> :
+                    <span class="fraction"><span class="num">1</span><span class="den">2</span></span>
+                    <input type="text" class="ans-input w-14 text-xl" data-ans="=" placeholder="؟">
+                    <span class="fraction"><span class="num">2</span><span class="den">4</span></span>
+                    (متكافئان)
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-cyan-700">8.</span> أكمل سلسلة الكسور المتكافئة للنصف:
+                    <span class="fraction"><span class="num">1</span><span class="den">2</span></span> =
+                    <span class="fraction"><span class="num">2</span><span class="den">4</span></span> =
+                    <span class="fraction"><span class="num">3</span><span class="den">6</span></span> =
+                    <span class="fraction-input"><input type="text" class="ans-input" data-ans="4" placeholder="بسط"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="8" placeholder="مقام"></span>
+                    (أربعة أثمان).
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-cyan-700">9.</span> أوجد كسرين متكافئين للكسر
+                    <span class="fraction"><span class="num">1</span><span class="den">2</span></span>
+                    بالضرب في 3 ثم في 6:
+                    <span class="fraction-input"><input type="text" class="ans-input" data-ans="3" placeholder="بسط"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="6" placeholder="مقام"></span>
+                    ،
+                    <span class="fraction-input"><input type="text" class="ans-input" data-ans="6" placeholder="بسط"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="12" placeholder="مقام"></span>
+                </div>
+
+                <div class="p-3 rounded-xl hover:bg-slate-50 transition">
+                    <span class="font-bold text-cyan-700">10.</span> أكمل جمع الكسور ذات المقامات المتشابهة:
+                    <div class="mt-2 flex flex-wrap items-center gap-4">
+                        <div>
+                            <span class="fraction"><span class="num">1</span><span class="den">4</span></span> + <span class="fraction"><span class="num">1</span><span class="den">4</span></span> =
+                            <span class="fraction-input"><input type="text" class="ans-input" data-ans="2|1" placeholder="بسط"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="4|2" placeholder="مقام"></span>
+                            (يساوي <span class="fraction"><span class="num">1</span><span class="den">2</span></span>)
+                        </div>
+                        <div>،</div>
+                        <div>
+                            <span class="fraction"><span class="num">1</span><span class="den">3</span></span> + <span class="fraction"><span class="num">2</span><span class="den">3</span></span> =
+                            <span class="fraction-input"><input type="text" class="ans-input" data-ans="3" placeholder="بسط"><span class="fraction-line"></span><input type="text" class="ans-input" data-ans="3" placeholder="مقام"></span>
+                            = <input type="text" class="ans-input w-14" data-ans="1" placeholder="?">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- تذييل الورقة -->
+        <footer class="text-center border-t border-slate-200 pt-6 mt-8 text-slate-500 text-sm">
+            ورقة عمل شاملة • رياضيات الصف الثالث الابتدائي • مع تمنياتنا لكم بالتوفيق والنجاح 🌟
+        </footer>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- البرمجة التفاعلية والأصوات والعبارات التشجيعية -->
+    <!-- ========================================================= -->
+    <script>
+        // حالة الصوت والنقاط
+        let soundEnabled = true;
+        let synth = null;
+
+        // قائمة العبارات التشجيعية
+        const praiseMessages = [
+            "أحسنت يا بطل! إجابة رائعة 🌟",
+            "ممتاز! استمر في هذا التألق 🚀",
+            "رائع جداً! إجابة صحيحة 💯",
+            "عبقري الرياضيات! بارك الله فيك 👏",
+            "مذهل! تفكير ذكي وإجابة دقيقة ✨",
+            "أنت نجم متألق اليوم! 🏆",
+            "عمل رائع! واصل التقدم 💪"
+        ];
+
+        // تهيئة مولد الصوت Tone.js عند أول تفاعل
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.1, sustain: 0.2, release: 0.5 }
+                }).toDestination();
+            }
+        }
+
+        // صوت النجاح (نغمة صاعدة مبهجة)
+        async function playSuccessSound() {
+            if (!soundEnabled) return;
+            try {
+                await Tone.start();
+                initAudio();
+                const now = Tone.now();
+                synth.triggerAttackRelease("C5", "16n", now);
+                synth.triggerAttackRelease("E5", "16n", now + 0.08);
+                synth.triggerAttackRelease("G5", "8n", now + 0.16);
+                synth.triggerAttackRelease("C6", "4n", now + 0.26);
+            } catch (e) {
+                console.log("Audio play skipped:", e);
+            }
+        }
+
+        // صوت المحاولة مرة أخرى (نغمة لطيفة غير مزعجة)
+        async function playTryAgainSound() {
+            if (!soundEnabled) return;
+            try {
+                await Tone.start();
+                initAudio();
+                const now = Tone.now();
+                synth.triggerAttackRelease("E4", "16n", now);
+                synth.triggerAttackRelease("C4", "8n", now + 0.12);
+            } catch (e) {
+                console.log("Audio play skipped:", e);
+            }
+        }
+
+        // تبديل حالة الصوت
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const text = document.getElementById('sound-text');
+            if (soundEnabled) {
+                icon.textContent = "🔊";
+                text.textContent = "الصوت مفعل";
+                playSuccessSound();
+            } else {
+                icon.textContent = "🔇";
+                text.textContent = "الصوت مكتوم";
+            }
+        }
+
+        // عرض إشعار تشجيعي عائم
+        let toastTimeout;
+        function showToast(message, isSuccess = true) {
+            const container = document.getElementById('toast-container');
+            container.innerHTML = '';
+
+            const toast = document.createElement('div');
+            toast.className = `toast-msg ${isSuccess ? '' : 'error'}`;
+            toast.innerHTML = `<span>${isSuccess ? '🎉' : '💡'}</span> <span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => container.innerHTML = '', 300);
+            }, 2400);
+        }
+
+        // تحويل الأرقام العربية الشرقية (٠١٢٣٤٥٦٧٨٩) إلى إنجليزية (0123456789) لتسهيل التصحيح
+        function normalizeText(str) {
+            if (!str) return "";
+            const arabicNumbers = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            let res = str.toString().trim();
+            for (let i = 0; i < 10; i++) {
+                res = res.replace(new RegExp(arabicNumbers[i], 'g'), i.toString());
+            }
+            // توحيد المسافات والرموز
+            res = res.replace(/\s+/g, ' ').trim();
+            return res;
+        }
+
+        // التحقق من حقل إدخال واحد
+        function validateInput(input, silent = false) {
+            const userVal = normalizeText(input.value);
+            if (userVal === "") {
+                input.classList.remove('correct', 'wrong');
+                updateScore();
+                return false;
+            }
+
+            const expectedRaw = input.getAttribute('data-ans');
+            const acceptedAnswers = expectedRaw.split('|').map(a => normalizeText(a));
+
+            const isCorrect = acceptedAnswers.includes(userVal);
+
+            if (isCorrect) {
+                const wasAlreadyCorrect = input.classList.contains('correct');
+                input.classList.remove('wrong');
+                input.classList.add('correct');
+
+                if (!wasAlreadyCorrect && !silent) {
+                    playSuccessSound();
+                    const randomMsg = praiseMessages[Math.floor(Math.random() * praiseMessages.length)];
+                    showToast(randomMsg, true);
+                }
+            } else {
+                input.classList.remove('correct');
+                input.classList.add('wrong');
+                if (!silent) {
+                    playTryAgainSound();
+                    showToast("حاول مرة أخرى يا بطل، أنت قريب من الحل!", false);
+                }
+            }
+
+            updateScore();
+            return isCorrect;
+        }
+
+        // تحديث عداد النقاط الكلي
+        function updateScore() {
+            const allInputs = document.querySelectorAll('.ans-input');
+            const correctInputs = document.querySelectorAll('.ans-input.correct');
+            document.getElementById('score-display').textContent = correctInputs.length;
+            document.getElementById('total-display').textContent = allInputs.length;
+
+            // احتفال كبير عند إكمال جميع الأسئلة بنجاح
+            if (allInputs.length > 0 && correctInputs.length === allInputs.length) {
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 120,
+                        spread: 80,
+                        origin: { y: 0.6 }
+                    });
+                }
+                showToast("ما شاء الله! أتممت ورقة العمل بالكامل بنجاح باهر 🏆🎓", true);
+            }
+        }
+
+        // تصحيح جميع الحقول دفعة واحدة
+        function checkAllInputs() {
+            const allInputs = document.querySelectorAll('.ans-input');
+            let answeredCount = 0;
+            let correctCount = 0;
+
+            allInputs.forEach(inp => {
+                if (inp.value.trim() !== "") {
+                    answeredCount++;
+                    if (validateInput(inp, true)) {
+                        correctCount++;
+                    }
+                }
+            });
+
+            if (answeredCount === 0) {
+                showToast("اكتب إجاباتك في الفراغات أولاً ثم اضغط على تصحيح الكل ✍️", false);
+                return;
+            }
+
+            if (correctCount === answeredCount) {
+                playSuccessSound();
+                showToast(`رائع! جميع إجاباتك الـ (${correctCount}) صحيحة! 🌟`, true);
+            } else {
+                playTryAgainSound();
+                showToast(`أجبت بشكل صحيح على ${correctCount} من ${answeredCount}، راجع الحقول الحمراء! 💪`, false);
+            }
+        }
+
+        // إعادة تعيين الورقة
+        function resetWorksheet() {
+            const allInputs = document.querySelectorAll('.ans-input');
+            allInputs.forEach(inp => {
+                inp.value = "";
+                inp.classList.remove('correct', 'wrong');
+            });
+            updateScore();
+            showToast("تم مسح الإجابات، يمكنك البدء من جديد بالتوفيق! 🔄", true);
+        }
+
+        // ربط الأحداث عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            const allInputs = document.querySelectorAll('.ans-input');
+            document.getElementById('total-display').textContent = allInputs.length;
+
+            allInputs.forEach((input, index) => {
+                // التحقق عند الخروج من الحقل
+                input.addEventListener('change', () => {
+                    validateInput(input, false);
+                });
+
+                // التحقق والانتقال للحقل التالي عند الضغط على Enter
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const isOk = validateInput(input, false);
+                        if (isOk && index + 1 < allInputs.length) {
+                            allInputs[index + 1].focus();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
