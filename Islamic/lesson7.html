@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قصة السيدة هاجر — إسلاميات | الصف الثالث</title>
+  <!-- خط تجوال وخط كايرو العربي لإبراز الحركات والتشكيل بوضوح لعمر 8 سنوات -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <!-- مكتبة Tone.js لتوليد أصوات تشجيعية وموسيقية مريحة بدون ملفات صوتية خارجية -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+            display: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            sun: '#FFBE0B',
+            tangerine: '#FB5607',
+            berry: '#FF006E',
+            violetKid: '#8338EC',
+            skyKid: '#3A86FF',
+            mintKid: '#06D6A0',
+            cream: '#FFFDF7',
+          },
+          boxShadow: {
+            kid: '0 8px 0 rgba(30, 41, 59, 0.12), 0 12px 24px rgba(58, 134, 255, 0.14)',
+            btn3d: '0 5px 0 rgba(0, 0, 0, 0.18)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* أنماط عامة جذابة ومريحة للأطفال */
+    body {
+      background-color: #FFFDF7;
+      background-image:
+        radial-gradient(circle at 10% 12%, rgba(255, 190, 11, 0.18) 0%, transparent 26%),
+        radial-gradient(circle at 90% 18%, rgba(6, 214, 160, 0.16) 0%, transparent 28%),
+        radial-gradient(circle at 18% 85%, rgba(255, 0, 110, 0.12) 0%, transparent 25%),
+        radial-gradient(circle at 85% 82%, rgba(58, 134, 255, 0.14) 0%, transparent 26%);
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* حركة ناعمة للأيقونات والبطاقات */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* تأثيرات الأزرار ثلاثية الأبعاد للأطفال */
+    .kid-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease;
+    }
+    .kid-btn:hover {
+      transform: translateY(-2px);
+    }
+    .kid-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    /* بطاقة قابلة للطي أو التفاعل */
+    .story-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .story-card:hover {
+      transform: translateY(-3px);
+    }
+
+    /* تنسيق الطباعة A4 بدقة عالية بدون عناصر التحكم التفاعلية الزائدة */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 14mm 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        font-size: 12.5pt;
+        line-height: 1.55;
+        color: #0F172A !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .page-break-before {
+        page-break-before: always;
+        break-before: page;
+      }
+      .avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .story-card, section {
+        box-shadow: none !important;
+      }
+      /* إظهار جميع إجابات الأسئلة الاختيارية في النسخة المطبوعة لتكون مرجعاً كاملاً للطالب والمعلم */
+      .print-answer-hint {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-sun selection:text-slate-900">
+
+  <!-- شريط التنقل والأدوات العلوي (يُخفى عند الطباعة) -->
+  <header class="no-print sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-sun shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- شعار الدرس وعنوانه -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tangerine to-sun flex items-center justify-center text-white shadow-btn3d shrink-0">
+          <!-- أيقونة SVG مبهجة للكتاب والنجمة -->
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M12 6l1.2 2.4 2.6.4-1.9 1.8.4 2.6L12 11.4l-2.3 1.2.4-2.6-1.9-1.8 2.6-.4L12 6z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-lg sm:text-xl font-black text-slate-800">قصة السيدة هاجر</span>
+            <span class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-mintKid/20 text-teal-800 border border-mintKid/40">إسلاميات | الصف الثالث</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 font-semibold">الحجم الساعي المُقتَرَح لإتمام الدرس: حصتان</p>
+        </div>
+      </div>
+
+      <!-- أزرار التحكم بالصوت والطباعة والتنقل السريع -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- زر تفعيل / كتم الأصوات التشجيعية والتصفيق -->
+        <button id="soundToggleBtn" type="button" onclick="toggleSoundSystem()"
+          class="kid-btn flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-mintKid text-slate-900 font-extrabold text-sm shadow-btn3d border-2 border-teal-600/30"
+          aria-pressed="true">
+          <span id="soundIcon" class="text-lg">🔊</span>
+          <span id="soundLabel">الأصوات: مفعّلة</span>
+        </button>
+
+        <!-- زر اختبار سريع للصوت التشجيعي والتصفيق -->
+        <button type="button" onclick="triggerCelebration('تشجيع', true)"
+          class="kid-btn flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-sun text-slate-900 font-extrabold text-sm shadow-btn3d border-2 border-amber-500/40">
+          <span>👏</span>
+          <span>تشجيع وتصفيق</span>
+        </button>
+
+        <!-- زر طباعة الصفحة بحجم A4 -->
+        <button type="button" onclick="window.print()"
+          class="kid-btn flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-skyKid text-white font-extrabold text-sm shadow-btn3d border-2 border-blue-700/30">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>طباعة A4</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط تنقل سريع بين أقسام الملخص والأسئلة (يُخفى عند الطباعة) -->
+    <nav class="bg-amber-50/90 border-t border-amber-200/80">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto text-xs sm:text-sm font-extrabold">
+        <a href="#sec-goals" class="shrink-0 px-3 py-1.5 rounded-xl bg-white text-violetKid border border-violetKid/25 hover:bg-violetKid hover:text-white transition">الأهداف والمخرجات</a>
+        <a href="#sec-warmup" class="shrink-0 px-3 py-1.5 rounded-xl bg-white text-tangerine border border-tangerine/25 hover:bg-tangerine hover:text-white transition">النشاط التحفيزي</a>
+        <a href="#sec-story" class="shrink-0 px-3 py-1.5 rounded-xl bg-white text-skyKid border border-skyKid/25 hover:bg-skyKid hover:text-white transition">أحداث القصة كاملة</a>
+        <a href="#sec-lessons" class="shrink-0 px-3 py-1.5 rounded-xl bg-white text-berry border border-berry/25 hover:bg-berry hover:text-white transition">ماذا نستفيد؟</a>
+        <a href="#sec-how-to-be" class="shrink-0 px-3 py-1.5 rounded-xl bg-white text-teal-700 border border-mintKid/40 hover:bg-mintKid hover:text-slate-900 transition">كيف نكون مثل هاجر؟</a>
+        <a href="#sec-quiz" class="shrink-0 px-3 py-1.5 rounded-xl bg-sun text-slate-900 border border-amber-400 hover:bg-amber-400 transition">الأسئلة التفاعلية والاختبار</a>
+        <a href="#sec-closing" class="shrink-0 px-3 py-1.5 rounded-xl bg-white text-slate-700 border border-slate-300 hover:bg-slate-800 hover:text-white transition">كفارة المجلس</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- لافتة التشجيع الصوتية والمرئية العائمة عند الإجابة الصحيحة أو التشجيع -->
+  <div id="praiseBanner" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw]">
+    <div class="bg-gradient-to-r from-violetKid via-berry to-tangerine text-white px-5 py-3.5 rounded-3xl shadow-2xl border-4 border-sun flex items-center gap-3 animate-pop">
+      <span id="praiseEmoji" class="text-3xl animate-bounce">🌟</span>
+      <div>
+        <div id="praiseText" class="text-lg sm:text-xl font-black tracking-wide"></div>
+        <div id="praiseSub" class="text-xs text-amber-100 font-bold">تصفيق حار ومريح لك يا بطل!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- الحاوية الرئيسية للورقة (متجاوبة على الشاشة ومنسقة لورقة A4 عند الطباعة) -->
+  <main class="print-container max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- ترويسة الدرس الرئيسية -->
+    <section class="avoid-break relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-100 via-white to-cyan-100 border-4 border-sun shadow-kid p-5 sm:p-8">
+      <!-- أشكال زخرفية SVG مناسبة لعمر 8 سنوات -->
+      <svg class="no-print absolute -top-6 -left-6 w-28 h-28 text-sun/40 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+        <circle cx="50" cy="50" r="45"></circle>
+      </svg>
+      <svg class="no-print absolute -bottom-8 -right-6 w-32 h-32 text-mintKid/25 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+        <polygon points="50,5 63,35 95,38 70,59 78,90 50,73 22,90 30,59 5,38 37,35"></polygon>
+      </svg>
+
+      <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="space-y-3 text-center lg:text-right max-w-3xl">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <span class="px-3.5 py-1 rounded-full bg-tangerine text-white text-xs sm:text-sm font-extrabold shadow-sm">
+              إسلاميات | الصف الثالث
+            </span>
+            <span class="px-3.5 py-1 rounded-full bg-skyKid text-white text-xs sm:text-sm font-extrabold shadow-sm">
+              الحجم الساعي المُقتَرَح لإتمام الدرس: حصتان
+            </span>
+            <span class="px-3.5 py-1 rounded-full bg-violetKid text-white text-xs sm:text-sm font-extrabold shadow-sm">
+              ملخص شامل كامل
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-tight">
+            قصة السيدة هاجر
+          </h1>
+          <p class="text-base sm:text-xl font-bold text-slate-700 leading-relaxed">
+            ملخص تفاعلي شامل لجميع عناصر الدرس وأهدافه ومخرجاته ونشاطاته وأحداثه وعبره وتطبيقاته وأسئلته وكفارة المجلس كما وردت في الملف.
+          </p>
+        </div>
+
+        <!-- رسمة توضيحية SVG لطيفة لرموز الدرس (الثقة بالله، السعي، ماء زمزم) -->
+        <div class="shrink-0 bg-white/90 border-3 border-skyKid/30 rounded-3xl p-4 shadow-md animate-float">
+          <svg class="w-36 h-36 sm:w-44 sm:h-44" viewBox="0 0 180 180" fill="none">
+            <!-- شمس مشرقة -->
+            <circle cx="138" cy="40" r="20" fill="#FFBE0B" />
+            <g stroke="#FB5607" stroke-width="4" stroke-linecap="round">
+              <line x1="138" y1="10" x2="138" y2="15" />
+              <line x1="138" y1="65" x2="138" y2="70" />
+              <line x1="108" y1="40" x2="113" y2="40" />
+              <line x1="163" y1="40" x2="168" y2="40" />
+            </g>
+            <!-- جبلان يرمزان للصفا والمروة -->
+            <path d="M12 135 L52 72 L92 135 Z" fill="#FDE68A" stroke="#D97706" stroke-width="3" stroke-linejoin="round" />
+            <path d="M88 135 L128 76 L168 135 Z" fill="#FCD34D" stroke="#B45309" stroke-width="3" stroke-linejoin="round" />
+            <!-- قطرات ماء زمزم المباركة -->
+            <path d="M90 112 C90 112 76 130 76 140 C76 148 82.5 154 90 154 C97.5 154 104 148 104 140 C104 130 90 112 90 112 Z" fill="#3A86FF" />
+            <circle cx="85" cy="139" r="3" fill="#BAE6FD" />
+            <!-- قلب صغير يرمز للرحمة والإيمان -->
+            <path d="M44 48 C44 42 36 38 32 44 C28 38 20 42 20 48 C20 56 32 63 32 63 C32 63 44 56 44 48 Z" fill="#FF006E" />
+          </svg>
+          <p class="text-center text-xs font-extrabold text-skyKid mt-1">ثقة بالله • صبر وسعي • ماء زمزم</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الأول: الأهداف التعليمية والمخرجات التعليمية -->
+    <section id="sec-goals" class="space-y-5">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-violetKid text-white flex items-center justify-center font-black text-lg shadow-btn3d">١</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">الأهداف التعليمية والمخرجات التعليمية</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- أهداف قيمية -->
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-berry/30 shadow-kid p-5">
+          <div class="flex items-center gap-2.5 mb-3 pb-2 border-b-2 border-pink-100">
+            <span class="w-9 h-9 rounded-xl bg-berry/15 text-berry flex items-center justify-center font-black text-lg">♥</span>
+            <h3 class="text-lg sm:text-xl font-black text-berry">أهداف قيمية</h3>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base font-bold text-slate-700 list-disc pr-5">
+            <li>أن يثق الطالب بالله في الشدائد كما فعلت السيدة هاجر.</li>
+            <li>أن يتعلم الصبر وعدم اليأس مهما كانت الظروف صعبة.</li>
+            <li>أن يقتدي بالأم الصالحة في الإيمان والسعي والاجتهاد.</li>
+          </ul>
+        </div>
+
+        <!-- أهداف معرفية -->
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-skyKid/30 shadow-kid p-5">
+          <div class="flex items-center gap-2.5 mb-3 pb-2 border-b-2 border-blue-100">
+            <span class="w-9 h-9 rounded-xl bg-skyKid/15 text-skyKid flex items-center justify-center font-black text-lg">📘</span>
+            <h3 class="text-lg sm:text-xl font-black text-skyKid">أهداف معرفية</h3>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base font-bold text-slate-700 list-disc pr-5">
+            <li>أن يسرد الطالب قصة السيدة هاجر بطريقة مبسطة.</li>
+            <li>أن يُميز أسباب ظهور ماء زمزم في قصة هاجر.</li>
+            <li>أن يُدرك أثر الإيمان في حياة الإنسان من خلال القصة.</li>
+          </ul>
+        </div>
+
+        <!-- أهداف مهارية -->
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-mintKid/50 shadow-kid p-5">
+          <div class="flex items-center gap-2.5 mb-3 pb-2 border-b-2 border-emerald-100">
+            <span class="w-9 h-9 rounded-xl bg-mintKid/25 text-teal-800 flex items-center justify-center font-black text-lg">🎨</span>
+            <h3 class="text-lg sm:text-xl font-black text-teal-800">أهداف مهارية</h3>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base font-bold text-slate-700 list-disc pr-5">
+            <li>أن يعبر الطالب عن القصة من خلال رسمة أو كلمات مفتاحية.</li>
+            <li>أن يطبق التوكل على الله في مواقف حياته اليومية.</li>
+            <li>أن يستنتج العبرة من مواقف السيدة هاجر في القصة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- المخرجات التعليمية -->
+      <div class="avoid-break rounded-3xl bg-gradient-to-r from-violetKid/10 via-skyKid/10 to-mintKid/15 border-3 border-violetKid/30 p-5 sm:p-6 shadow-sm">
+        <h3 class="text-lg sm:text-xl font-black text-violetKid mb-3 flex items-center gap-2">
+          <span>🎯</span>
+          <span>المخرجات التعليمية: في نهاية الدرس يكون الطالب متمكناً من:</span>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-white/90 rounded-2xl p-3.5 border border-violetKid/20 font-bold text-slate-800 text-sm sm:text-base">
+            ١. سرد أحداث القصة بأسلوبه الخاص.
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3.5 border border-skyKid/20 font-bold text-slate-800 text-sm sm:text-base">
+            ٢. التعبير عن القصة بطريقة فنية أو كتابية.
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3.5 border border-mintKid/40 font-bold text-slate-800 text-sm sm:text-base">
+            ٣. استخلاص القيم الإيمانية والتربوية من سيرة السيدة هاجر.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: النشاط التحفيزي / جذب الانتباه والمقدمة التمهيدية -->
+    <section id="sec-warmup" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-tangerine text-white flex items-center justify-center font-black text-lg shadow-btn3d">٢</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">النشاط التحفيزي / جذب الانتباه وتمهيد القصة</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- تساؤلات النشاط التحفيزي -->
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-tangerine/35 shadow-kid p-5 sm:p-6 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-tangerine/15 text-tangerine text-xs font-extrabold">النشاط التحفيزي / جذب الانتباه</span>
+          <p class="text-base sm:text-lg font-extrabold text-slate-800">• هل شعرت يومًا أنك وحدك ولا أحد معك ؟</p>
+          <p class="text-base sm:text-lg font-extrabold text-slate-800">• ماذا لو وجدت نفسك في مكان لا ماء فيه ولا طعام؟</p>
+          <p class="text-base sm:text-lg font-extrabold text-tangerine">• ماذا تفعل ؟</p>
+
+          <!-- بطاقة اختيار تفاعلية صغيرة للمساعدة في التفكير -->
+          <div class="no-print pt-2">
+            <p class="text-xs font-extrabold text-slate-500 mb-2">اختر تصرفًا إيجابيًا لتسمع التشجيع:</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="triggerCelebration('أَحْسَنْتْ! الثقة بالله والبحث عن الحل أمل ونور', false)"
+                class="kid-btn px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-sun text-slate-900 text-xs sm:text-sm font-extrabold border border-amber-300">
+                أدعو الله وأبحث عن مساعدة
+              </button>
+              <button type="button" onclick="triggerCelebration('رَائِعٌ جِدًّا! الصبر وعدم اليأس يفتح أبواب الرحمة', false)"
+                class="kid-btn px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-mintKid text-slate-900 text-xs sm:text-sm font-extrabold border border-emerald-300">
+                أصبر ولا أيأس أبدًا
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- مقدمة الدرس كما وردت في الملف -->
+        <div class="story-card avoid-break rounded-3xl bg-gradient-to-br from-amber-50 to-orange-50 border-3 border-sun shadow-kid p-5 sm:p-6 flex flex-col justify-center space-y-2.5 text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+          <p>• في حياتنا، نمر بأوقات صعبة نشعر فيها بالخوف أو الوحدة.</p>
+          <p>• لكن هناك أم عظيمة اسمها هاجر واجهت موقفًا صعبًا جدًا ، فلم تبك، ولم تغضب</p>
+          <p class="text-tangerine font-extrabold">• بل توكلت على الله ففتح الله لها بابا من الرحمة</p>
+          <p class="bg-white/80 rounded-2xl p-3 border border-amber-200 text-slate-900 font-black">
+            • قصتها تعلمنا أن الله لا ينسى من يثق به — لنستمع لقصتها معا
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: أحداث القصة كاملة كما وردت في الملف -->
+    <section id="sec-story" class="space-y-5">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-skyKid text-white flex items-center justify-center font-black text-lg shadow-btn3d">٣</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">أحداث قصة السيدة هاجر كاملة</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- مرحلة 1 -->
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-skyKid/30 shadow-kid p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-3 py-1 rounded-full bg-skyKid/15 text-skyKid text-xs font-black">الحدث ١: الأسرة المؤمنة</span>
+            <span class="text-xl">👨‍👩‍👦</span>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+            في قديم الزمان كان هناك نبي صالح اسمه إبراهيم عليه السلام، كان له زوجة طيبة مؤمنة اسمها هاجر، وكان عندهما طفل صغير جميل اسمه إسماعيل.
+          </p>
+        </div>
+
+        <!-- مرحلة 2 -->
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-sun/50 shadow-kid p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-3 py-1 rounded-full bg-sun/30 text-amber-900 text-xs font-black">الحدث ٢: الرحلة إلى الصحراء</span>
+            <span class="text-xl">🏜️</span>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+            وفي يوم من الأيام، أمر الله سيدنا إبراهيم أن يأخذ زوجته هاجر وابنها إسماعيل ويذهب بهم إلى مكان بعيد... مكان ليس فيه ناس ولا بيوت ولا أشجار، ولا حتى ماء! كان المكان صحراء كلها رمال وحجارة.
+          </p>
+        </div>
+
+        <!-- مرحلة 3 -->
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-mintKid/50 shadow-kid p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-3 py-1 rounded-full bg-mintKid/25 text-teal-900 text-xs font-black">الحدث ٣: الإيمان والتوكل والدعاء</span>
+            <span class="text-xl">🤲</span>
+          </div>
+          <div class="space-y-2 text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+            <p>وصلوا إلى هذا المكان، ثم قال إبراهيم لزوجته: "يا هاجر، سأتركك هنا مع الطفل" تعجبت هاجر وقالت: "الله أمرك ؟" فقال إبراهيم: "نعم".</p>
+            <p class="text-teal-900 font-extrabold">فقالت السيدة هاجر بكل إيمان: "إذا كان الله أمرك، فلن يضيعنا".</p>
+            <p class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-200 text-emerald-950 font-extrabold">
+              ورحل سيدنا إبراهيم وهو يدعو لهما: "ربنا إني أسكنت من ذريتي بواد غير ذي زرع".
+            </p>
+          </div>
+        </div>
+
+        <!-- مرحلة 4 -->
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-tangerine/35 shadow-kid p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-3 py-1 rounded-full bg-tangerine/15 text-tangerine text-xs font-black">الحدث ٤: السعي بين الصفا والمروة</span>
+            <span class="text-xl">⛰️</span>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+            مرت الأيام، ونفد الطعام والماء وبدأ إسماعيل يبكي من العطش. لم تجلس هاجر تبكي، بل قامت تركض وتبحث عن الماء. ركضت إلى جبل اسمه الصفا ثم نزلت وركضت إلى جبل اسمه المروة ثم عادت... وظلت تركض سبع مرات تبحث عن أي شيء تسقي به طفلها.
+          </p>
+        </div>
+
+        <!-- مرحلة 5 -->
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-skyKid/40 shadow-kid p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-black">الحدث ٥: تفجّر ماء زمزم</span>
+            <span class="text-xl">💧</span>
+          </div>
+          <div class="space-y-2 text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+            <p>وفجأة ... عند قدم إسماعيل ضرب جبريل عليه السلام الأرض بجناحه فخرج منها ماء يتفجّر !</p>
+            <p class="text-blue-900 font-extrabold">
+              فرحت السيدة هاجر وقالت بسعادة: "زم ... زم! " أي "تجمع! تجمع!" وصار هذا الماء اسمه ماء زمزم.
+            </p>
+          </div>
+        </div>
+
+        <!-- مرحلة 6 -->
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-violetKid/35 shadow-kid p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-3 py-1 rounded-full bg-violetKid/15 text-violetKid text-xs font-black">الحدث ٦: نشأة مدينة مكة</span>
+            <span class="text-xl">🕋</span>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+            وبعدها بدأ الناس يأتون من بعيد لأن هناك ماء في المكان وسكنوا هناك، وكبرت البلدة وأصبحت بعد سنوات مدينة مكة التي نعرفها اليوم.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الرابع: ماذا نستفيد من القصة؟ -->
+    <section id="sec-lessons" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-berry text-white flex items-center justify-center font-black text-lg shadow-btn3d">٤</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">ماذا نستفيد من القصة يا أصدقائي ؟</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="story-card avoid-break rounded-3xl bg-gradient-to-b from-pink-50 to-white border-3 border-berry/30 shadow-kid p-5 text-center space-y-2">
+          <div class="text-3xl">💖</div>
+          <p class="text-sm sm:text-base font-extrabold text-slate-800">
+            أن نكون مثل السيدة هاجر: نثق بالله نسعى ونجتهد، ولا نيأس أبدًا.
+          </p>
+        </div>
+
+        <div class="story-card avoid-break rounded-3xl bg-gradient-to-b from-sky-50 to-white border-3 border-skyKid/30 shadow-kid p-5 text-center space-y-2">
+          <div class="text-3xl">🌟</div>
+          <p class="text-sm sm:text-base font-extrabold text-slate-800">
+            أن الله لا ينسى عباده الصابرين.
+          </p>
+        </div>
+
+        <div class="story-card avoid-break rounded-3xl bg-gradient-to-b from-amber-50 to-white border-3 border-sun/60 shadow-kid p-5 text-center space-y-2">
+          <div class="text-3xl">🛡️</div>
+          <p class="text-sm sm:text-base font-extrabold text-slate-800">
+            الصبر عند الشدة
+          </p>
+        </div>
+
+        <div class="story-card avoid-break rounded-3xl bg-gradient-to-b from-emerald-50 to-white border-3 border-mintKid/50 shadow-kid p-5 text-center space-y-2">
+          <div class="text-3xl">🌷</div>
+          <p class="text-sm sm:text-base font-extrabold text-slate-800">
+            الأم الصالحة المؤمنة تصنع أمة عظيمة
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الخامس: كيف نكون مثل السيدة هاجر؟ والتأملات التطبيقية -->
+    <section id="sec-how-to-be" class="space-y-5">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-mintKid text-slate-900 flex items-center justify-center font-black text-lg shadow-btn3d">٥</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">كيف نكون مثل السيدة هاجر ؟</h2>
+      </div>
+
+      <!-- المواقف التطبيقية الثلاثة في الملف -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-violetKid/30 shadow-kid p-5 space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-violetKid/15 text-violetKid text-xs font-black">عند الخوف</span>
+          <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed bg-violet-50/70 p-3 rounded-2xl border border-violet-200">
+            أقول: "حَسْبِيَ اللهُ لا إِلَهَ إِلاَّ هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ".
+          </p>
+        </div>
+
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-skyKid/30 shadow-kid p-5 space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-skyKid/15 text-skyKid text-xs font-black">عند المشكلة</span>
+          <p class="text-sm sm:text-base font-extrabold text-slate-800 leading-relaxed bg-sky-50/70 p-3 rounded-2xl border border-sky-200">
+            لا أشتكي بسرعة، بل أحاول وأدعو الله.
+          </p>
+        </div>
+
+        <div class="story-card avoid-break rounded-3xl bg-white border-3 border-mintKid/50 shadow-kid p-5 space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-mintKid/25 text-teal-900 text-xs font-black">في البيت</span>
+          <p class="text-sm sm:text-base font-extrabold text-slate-800 leading-relaxed bg-emerald-50/70 p-3 rounded-2xl border border-emerald-200">
+            أساعد أمي وأصبر عندما لا أحصل على ما أريد
+          </p>
+        </div>
+      </div>
+
+      <!-- بطاقات التأمل (إذن يا أحباب، ماذا لو...) كما في الملف -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="story-card avoid-break rounded-3xl bg-gradient-to-br from-amber-50 to-white border-3 border-sun/60 shadow-kid p-5 space-y-2">
+          <p class="text-xs font-black text-tangerine">إذن يا أحباب</p>
+          <p class="text-sm sm:text-base font-extrabold text-slate-800">
+            ماذا لو صرت في كل موقف صعب تقول: "الله" لن يضيعني
+          </p>
+          <p class="text-sm sm:text-base font-bold text-teal-800 bg-emerald-50 p-3 rounded-2xl">
+            سأشعر بالراحة ولن أخاف لأن الله معي
+          </p>
+        </div>
+
+        <div class="story-card avoid-break rounded-3xl bg-gradient-to-br from-sky-50 to-white border-3 border-skyKid/35 shadow-kid p-5 space-y-2">
+          <p class="text-xs font-black text-skyKid">تأمل وسعي</p>
+          <p class="text-sm sm:text-base font-extrabold text-slate-800">
+            ماذا لو بدأت تتعلم من السيدة هاجر أن تحاول وتدعو بدل أن تغضب ؟
+          </p>
+          <p class="text-sm sm:text-base font-bold text-blue-900 bg-blue-50 p-3 rounded-2xl">
+            سأصبح أقوى وأعرف أن الحل يأتي بالسعي والدعاء
+          </p>
+        </div>
+
+        <div class="story-card avoid-break rounded-3xl bg-gradient-to-br from-pink-50 to-white border-3 border-berry/30 shadow-kid p-5 space-y-2">
+          <p class="text-xs font-black text-berry">ثقة وفرج</p>
+          <p class="text-sm sm:text-base font-extrabold text-slate-800">
+            ماذا لو وثقت بالله كما فعلت أمنا هاجر ؟
+          </p>
+          <p class="text-sm sm:text-base font-bold text-pink-900 bg-pink-50 p-3 rounded-2xl">
+            سأرى الفرج والعون من الله في كل أمر
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم السادس: التقييمات والأسئلة التفاعلية والاختبار (اختيار من متعدد، صح وخطأ، مطابقة — بدون أسئلة مقالية) -->
+    <section id="sec-quiz" class="page-break-before space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sun text-slate-900 flex items-center justify-center font-black text-lg shadow-btn3d">٦</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">التقييمات والأسئلة التفاعلية: هيا بنا الآن نختبر معلوماتنا</h2>
+        </div>
+
+        <!-- عداد النجوم المكتسبة -->
+        <div class="no-print flex items-center gap-2 bg-white border-3 border-sun px-4 py-2 rounded-2xl shadow-sm">
+          <span class="text-xl">⭐</span>
+          <span class="text-sm font-black text-slate-700">النجوم:</span>
+          <span id="scoreDisplay" class="text-lg font-black text-tangerine">0 / 8</span>
+          <button type="button" onclick="resetQuiz()" class="mr-2 text-xs font-extrabold px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+            إعادة المحاولة
+          </button>
+        </div>
+      </div>
+
+      <p class="text-sm sm:text-base font-bold text-slate-600 bg-white/80 rounded-2xl p-3.5 border border-amber-200">
+        أسئلة تفاعلية موضوعية شاملة لجميع أسئلة التقييمات والاختبار الواردة في الملف (اختيار من متعدد وصح أو خطأ) لتسمع عند الإجابة الصحيحة كلمات التشجيع والتصفيق المريح!
+      </p>
+
+      <!-- حاوية الأسئلة التفاعلية يُولّدها الجافاسكريبت من مصفوفة منظمة -->
+      <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- القسم السابع: كفارة المجلس والختام -->
+    <section id="sec-closing" class="avoid-break rounded-3xl bg-gradient-to-br from-emerald-100 via-white to-amber-100 border-4 border-mintKid shadow-kid p-6 sm:p-8 text-center space-y-4">
+      <span class="inline-block px-4 py-1 rounded-full bg-mintKid text-slate-900 text-xs sm:text-sm font-black">
+        كَفَّارَةُ المَجلِس
+      </span>
+      <p class="text-xl sm:text-3xl font-black text-slate-900 leading-loose">
+        سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button type="button" onclick="triggerCelebration('مُذْهِلٌ مَا شَاءَ اللَّهُ! بارك الله فيك على إتمام الدرس', true)"
+          class="no-print kid-btn px-5 py-2.5 rounded-2xl bg-mintKid text-slate-900 font-black text-sm sm:text-base shadow-btn3d border-2 border-teal-600/30">
+          🌸 ختم الدرس بتشجيع وتصفيق
+        </button>
+        <p class="text-xl sm:text-2xl font-black text-tangerine">شكراً لكم</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * نظام الصوت التشجيعي والتصفيق المريح باستخدام Tone.js
+     * يتضمن:
+     * 1. تصفيقاً مريحاً ناعماً ودافئاً (موجات ضوضاء قصيرة مرشحة بتردد مريح دون حدة)
+     * 2. نغمة تشجيعية لطيفة ومبهجة
+     * 3. نطقاً صوتياً واضحاً لعبارات التشجيع المطلوبة
+     */
+    const soundState = {
+      enabled: true,
+      ready: false
+    };
+
+    const praisePhrases = [
+      "بَارَكَ اللَّهُ فِيكْ!",
+      "أَحْسَنْتْ!",
+      "رَائِعٌ جِدًّا!",
+      "مُذْهِلٌ مَا شَاءَ اللَّهُ!"
+    ];
+
+    let praiseIndex = 0;
+
+    async function ensureAudioStarted() {
+      if (!soundState.enabled) return false;
+      try {
+        if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
+          await Tone.start();
+        }
+        soundState.ready = true;
+        return true;
+      } catch (err) {
+        console.warn("تعذر تهيئة الصوت التلقائي:", err);
+        return false;
+      }
+    }
+
+    function toggleSoundSystem() {
+      soundState.enabled = !soundState.enabled;
+      const btn = document.getElementById('soundToggleBtn');
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+
+      if (soundState.enabled) {
+        btn.setAttribute('aria-pressed', 'true');
+        btn.className = "kid-btn flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-mintKid text-slate-900 font-extrabold text-sm shadow-btn3d border-2 border-teal-600/30";
+        icon.textContent = "🔊";
+        label.textContent = "الأصوات: مفعّلة";
+        ensureAudioStarted().then(() => playGentleChime());
+      } else {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.className = "kid-btn flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-200 text-slate-700 font-extrabold text-sm shadow-btn3d border-2 border-slate-300";
+        icon.textContent = "🔇";
+        label.textContent = "الأصوات: متوقفة";
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+    }
+
+    // نغمة تشجيعية لطيفة ومبهجة
+    function playGentleChime() {
+      if (!soundState.enabled || typeof Tone === 'undefined') return;
+      try {
+        const synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: "triangle" },
+          envelope: { attack: 0.03, decay: 0.15, sustain: 0.2, release: 0.5 },
+          volume: -10
+        }).toDestination();
+
+        const now = Tone.now();
+        synth.triggerAttackRelease("C5", "16n", now);
+        synth.triggerAttackRelease("E5", "16n", now + 0.09);
+        synth.triggerAttackRelease("G5", "16n", now + 0.18);
+        synth.triggerAttackRelease("C6", "8n", now + 0.27);
+
+        setTimeout(() => {
+          synth.dispose();
+        }, 1200);
+      } catch (e) {
+        console.warn("خطأ في تشغيل النغمة:", e);
+      }
+    }
+
+    // تصفيق مريح وناعم بدون أصوات حادة مزعجة
+    function playSoftApplause() {
+      if (!soundState.enabled || typeof Tone === 'undefined') return;
+      try {
+        const filter = new Tone.Filter({
+          type: "bandpass",
+          frequency: 1150,
+          Q: 1.1
+        }).toDestination();
+
+        const gain = new Tone.Gain(-13, "decibels").connect(filter);
+
+        // نبضات تصفيق مريحة متتالية
+        const clapOffsets = [0, 0.14, 0.28, 0.42, 0.55, 0.67, 0.78, 0.89, 1.0];
+        clapOffsets.forEach((offset, idx) => {
+          const noise = new Tone.Noise("pink").connect(gain);
+          const env = new Tone.AmplitudeEnvelope({
+            attack: 0.012,
+            decay: 0.08,
+            sustain: 0.0,
+            release: 0.06
+          }).connect(filter);
+
+          // موازنة مستوى الصوت بين النبضات لتكون مريحة للأذن
+          const volFactor = idx > 4 ? 0.72 : 0.9;
+          filter.gain.value = volFactor;
+
+          const startTime = Tone.now() + offset;
+          noise.start(startTime);
+          env.triggerAttackRelease(0.085, startTime);
+          noise.stop(startTime + 0.16);
+
+          setTimeout(() => {
+            noise.dispose();
+            env.dispose();
+          }, (offset + 0.35) * 1000);
+        });
+
+        setTimeout(() => {
+          filter.dispose();
+          gain.dispose();
+        }, 1800);
+      } catch (e) {
+        console.warn("خطأ في تشغيل التصفيق المريح:", e);
+      }
+    }
+
+    // نطق عبارة التشجيع بصوت عربي واضح إن توفر في المتصفح
+    function speakPraise(arabicText) {
+      if (!soundState.enabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const cleanText = arabicText.replace(/[ًٌٍَُِّْ]/g, '');
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = 'ar-SA';
+        utter.rate = 0.95;
+        utter.pitch = 1.12;
+        utter.volume = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // تجاهل بهدوء إذا لم يدعم الجهاز النطق الصوتي
+      }
+    }
+
+    // إظهار لافتة التشجيع وتشغيل التصفيق والنغمة
+    async function triggerCelebration(customPhrase = null, withApplause = true) {
+      await ensureAudioStarted();
+
+      const chosenPhrase = customPhrase || praisePhrases[praiseIndex % praisePhrases.length];
+      praiseIndex++;
+
+      const banner = document.getElementById('praiseBanner');
+      const textEl = document.getElementById('praiseText');
+      const subEl = document.getElementById('praiseSub');
+      const emojiEl = document.getElementById('praiseEmoji');
+
+      const emojis = ["🌟", "👏", "🎉", "🌺"];
+      emojiEl.textContent = emojis[praiseIndex % emojis.length];
+      textEl.textContent = chosenPhrase;
+      subEl.textContent = soundState.enabled
+        ? "تصفيق مريح وتشجيع مستمر لك يا بطل!"
+        : "فعّل زر الأصوات بالأعلى لسماع التشجيع والتصفيق!";
+
+      banner.classList.remove('hidden');
+
+      if (soundState.enabled) {
+        playGentleChime();
+        if (withApplause) {
+          setTimeout(() => playSoftApplause(), 180);
+        }
+        setTimeout(() => speakPraise(chosenPhrase), 250);
+      }
+
+      clearTimeout(window.praiseHideTimer);
+      window.praiseHideTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3400);
+    }
+
+    /**
+     * الأسئلة التفاعلية غير المقالية (اختيار من متعدد وصح أو خطأ)
+     * مستمدة مباشرة من أسئلة التقييمات والاختبار في الملف
+     */
+    const quizQuestions = [
+      {
+        id: 1,
+        badge: "السؤال ١ • من هي السيدة هاجر ومن كان طفلها؟",
+        question: "من هي السيدة هاجر، ومن كان طفلها الصغير الجميل؟",
+        options: [
+          "زوجة النبي إبراهيم عليه السلام الطيبة المؤمنة، وطفلها إسماعيل",
+          "زوجة النبي نوح عليه السلام، وطفلها يونس",
+          "أخت النبي موسى عليه السلام، وطفلها يوسف"
+        ],
+        correctIndex: 0,
+        praise: "بَارَكَ اللَّهُ فِيكْ!",
+        explanation: "الإجابة الصحيحة: زوجة إبراهيم عليه السلام الطيبة المؤمنة، وطفلها إسماعيل."
+      },
+      {
+        id: 2,
+        badge: "السؤال ٢ • لماذا تركهم سيدنا إبراهيم في مكة؟",
+        question: "لماذا ترك سيدنا إبراهيم السيدة هاجر وابنها إسماعيل في ذلك المكان البعيد؟",
+        options: [
+          "لأن الله أمره بذلك، ورحل وهو يدعو لهما",
+          "لأن المكان كان مليئًا بالبيوت والأشجار الكثيرة",
+          "لأنهما لم يحبا السفر معًا"
+        ],
+        correctIndex: 0,
+        praise: "أَحْسَنْتْ!",
+        explanation: "الإجابة الصحيحة: لأن الله أمره بذلك، ورحل وهو يدعو لهما."
+      },
+      {
+        id: 3,
+        badge: "السؤال ٣ • كيف تصرفت هاجر عند نفاد الماء والطعام؟",
+        question: "ماذا فعلت السيدة هاجر عندما نفد الطعام والماء وبدأ إسماعيل يبكي من العطش؟",
+        options: [
+          "لم تجلس تبكي، بل قامت تركض سبع مرات بين الصفا والمروة تبحث عن الماء",
+          "جلست وغضبت وتركت البحث عن الماء",
+          "نامت ولم تتحرك أبدًا"
+        ],
+        correctIndex: 0,
+        praise: "رَائِعٌ جِدًّا!",
+        explanation: "الإجابة الصحيحة: قامت تركض بين الصفا والمروة سبع مرات تبحث عن الماء."
+      },
+      {
+        id: 4,
+        badge: "السؤال ٤ • ما العلاقة بين الصبر وظهور ماء زمزم؟",
+        question: "ما العلاقة بين صبر السيدة هاجر وسعيها وبين ظهور ماء زمزم؟",
+        options: [
+          "بصبرها وثقتها بالله وسعيها فتح الله لها باب رحمة فضرب جبريل الأرض بجناحه فخرج ماء زمزم",
+          "ظهر الماء فجأة دون أي دعاء أو سعي أو صبر",
+          "ظهر الماء في مكان بعيد جدًا عن قدم إسماعيل"
+        ],
+        correctIndex: 0,
+        praise: "مُذْهِلٌ مَا شَاءَ اللَّهُ!",
+        explanation: "الإجابة الصحيحة: الصبر والثقة بالله والسعي سبب لرحمة الله وتفجّر ماء زمزم عند قدم إسماعيل."
+      },
+      {
+        id: 5,
+        badge: "السؤال ٥ • ماذا قالت هاجر فرحة عند خروج الماء؟",
+        question: "ماذا قالت السيدة هاجر بسعادة عندما خرج الماء يتفجّر، وما معنى الكلمة؟",
+        options: [
+          "قالت: «زم ... زم!» ومعناها «تجمع! تجمع!»",
+          "قالت: «قف ... قف!» ومعناها «انتظر!»",
+          "قالت: «ارحل ... ارحل!» ومعناها «ابتعد!»"
+        ],
+        correctIndex: 0,
+        praise: "بَارَكَ اللَّهُ فِيكْ!",
+        explanation: "الإجابة الصحيحة: قالت «زم ... زم!» أي «تجمع! تجمع!» وصار اسمه ماء زمزم."
+      },
+      {
+        id: 6,
+        badge: "السؤال ٦ • ماذا أصبح المكان بعد ظهور ماء زمزم؟",
+        question: "ماذا حدث للمكان بعد خروج ماء زمزم وقدوم الناس إليه؟",
+        options: [
+          "سكن الناس هناك وكبرت البلدة وأصبحت بعد سنوات مدينة مكة التي نعرفها اليوم",
+          "بقي صحراء خالية ليس فيها أي ناس أو بيوت",
+          "تحول إلى بحيرة مالحة لا يسكنها أحد"
+        ],
+        correctIndex: 0,
+        praise: "أَحْسَنْتْ!",
+        explanation: "الإجابة الصحيحة: كبرت البلدة وأصبحت مدينة مكة التي نعرفها اليوم."
+      },
+      {
+        id: 7,
+        badge: "السؤال ٧ • هل تصرّف السيدة هاجر صحيح؟ ولماذا؟",
+        question: "هل تصرّف السيدة هاجر صحيح عندما قالت «إذا كان الله أمرك، فلن يضيعنا»؟",
+        options: [
+          "نعم صحيح؛ لأنها وثقت بالله وصبرت ولم تيأس، والله لا ينسى من يثق به",
+          "لا غير صحيح؛ لأن الإنسان يجب أن يغضب عند الشدة",
+          "لا غير صحيح؛ لأن التوكل على الله لا ينفع في الصعاب"
+        ],
+        correctIndex: 0,
+        praise: "رَائِعٌ جِدًّا!",
+        explanation: "الإجابة الصحيحة: نعم صحيح؛ لأنها وثقت بالله وصبرت، والله لا ينسى من يثق به."
+      },
+      {
+        id: 8,
+        badge: "السؤال ٨ • كيف أكون مثل السيدة هاجر في حياتي؟",
+        question: "إذا واجهت موقفًا صعبًا أو شعرت بالخوف، كيف أتصرف لأكون مثل السيدة هاجر؟",
+        options: [
+          "أثق بالله وأقول «الله لن يضيعني»، وأحاول وأدعو الله وأساعد أمي وأصبر",
+          "أغضب وأشتكي بسرعة وأستسلم لليأس",
+          "أرفض مساعدة أمي وأترك الدعاء"
+        ],
+        correctIndex: 0,
+        praise: "مُذْهِلٌ مَا شَاءَ اللَّهُ!",
+        explanation: "الإجابة الصحيحة: الثقة بالله والقول إن الله لن يضيعني والمحاولة والدعاء ومساعدة أمي والصبر."
+      }
+    ];
+
+    const solvedQuestions = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      quizQuestions.forEach((q) => {
+        const card = document.createElement('div');
+        card.className = "story-card avoid-break rounded-3xl bg-white border-3 border-skyKid/30 shadow-kid p-5 flex flex-col justify-between space-y-4";
+
+        const headerHtml = `
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black mb-2">${q.badge}</span>
+            <h3 class="text-base sm:text-lg font-black text-slate-900 leading-snug">${q.question}</h3>
+          </div>
+        `;
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = "space-y-2.5";
+
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.id = `feedback-${q.id}`;
+        feedbackDiv.className = "hidden rounded-2xl p-3 text-xs sm:text-sm font-extrabold";
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = "button";
+          btn.className = "kid-btn w-full text-right px-4 py-2.5 rounded-2xl bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-skyKid text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2.5";
+          btn.innerHTML = `
+            <span class="w-6 h-6 rounded-full bg-white border-2 border-skyKid/40 text-skyKid flex items-center justify-center text-xs font-black shrink-0">${idx + 1}</span>
+            <span>${optText}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            // إعادة ضبط أزرار هذا السؤال قبل تلوين الاختيار
+            const allBtns = optionsDiv.querySelectorAll('button');
+            allBtns.forEach((b) => {
+              b.className = "kid-btn w-full text-right px-4 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-xs sm:text-sm font-extrabold text-slate-700 flex items-center gap-2.5";
+            });
+
+            if (idx === q.correctIndex) {
+              btn.className = "kid-btn w-full text-right px-4 py-2.5 rounded-2xl bg-emerald-100 border-2 border-mintKid text-xs sm:text-sm font-black text-emerald-950 flex items-center gap-2.5";
+              feedbackDiv.className = "rounded-2xl p-3 text-xs sm:text-sm font-extrabold bg-emerald-50 border border-mintKid text-emerald-950 animate-pop";
+              feedbackDiv.textContent = `${q.praise} ${q.explanation}`;
+
+              if (!solvedQuestions.has(q.id)) {
+                solvedQuestions.add(q.id);
+                updateScoreDisplay();
+              }
+
+              // تشغيل التشجيع والتصفيق المريح
+              triggerCelebration(q.praise, true);
+            } else {
+              btn.className = "kid-btn w-full text-right px-4 py-2.5 rounded-2xl bg-rose-100 border-2 border-berry text-xs sm:text-sm font-extrabold text-rose-950 flex items-center gap-2.5";
+              feedbackDiv.className = "rounded-2xl p-3 text-xs sm:text-sm font-extrabold bg-amber-50 border border-amber-300 text-amber-950 animate-pop";
+              feedbackDiv.textContent = "حاول مرة أخرى يا بطل! تذكّر أحداث القصة جيدًا.";
+            }
+          });
+
+          optionsDiv.appendChild(btn);
+        });
+
+        // إجابة مرجعية تظهر تلقائياً عند الطباعة فقط
+        const printHint = document.createElement('div');
+        printHint.className = "print-answer-hint hidden text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2";
+        printHint.textContent = q.explanation;
+
+        card.innerHTML = headerHtml;
+        card.appendChild(optionsDiv);
+        card.appendChild(feedbackDiv);
+        card.appendChild(printHint);
+        container.appendChild(card);
+      });
+    }
+
+    function updateScoreDisplay() {
+      const display = document.getElementById('scoreDisplay');
+      display.textContent = `${solvedQuestions.size} / ${quizQuestions.length}`;
+    }
+
+    function resetQuiz() {
+      solvedQuestions.clear();
+      updateScoreDisplay();
+      renderQuiz();
+    }
+
+    // تهيئة الاختبار عند تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQuiz();
+      updateScoreDisplay();
+    });
+  </script>
+</body>
+</html>
