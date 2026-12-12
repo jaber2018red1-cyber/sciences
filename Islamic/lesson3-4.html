@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دروس التربية الإسلامية - الصف الثالث (صفحتان)</title>
+
+    <!-- خطوط عربية واضحة ومريحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- مكتبة التنسيق Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- مكتبة Tone.js للصوتيات التفاعلية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                        quran: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        brandTeal: '#00A896',
+                        brandOrange: '#F26430',
+                        brandYellow: '#FFD166',
+                        brandBlue: '#118AB2',
+                        brandGreen: '#06D6A0',
+                        brandPurple: '#9B5DE5',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* تنسيق عام وخلفية تعليمية هادئة */
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+            color: #1e293b;
+        }
+
+        .quran-text {
+            font-family: 'Amiri', serif;
+            line-height: 2.05;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            70% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popIn 0.35s ease-out forwards;
+        }
+
+        /* فاصل واضح بين الصفحتين على الشاشة */
+        .page-sheet {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
+            border: 3px solid #ffffff;
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #0f172a;
+            color: #fde047;
+            font-weight: 900;
+            font-size: 0.85rem;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            margin-bottom: 14px;
+        }
+
+        /* إعدادات الطباعة ليكون كل درس صفحة مستقلة على A4 */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-sheet {
+                display: block !important;
+                background: #ffffff !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            #page-1 {
+                break-after: page;
+                page-break-after: always;
+            }
+            #page-2 {
+                break-before: page;
+                page-break-before: always;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border-width: 1.5px !important;
+                margin-bottom: 8px !important;
+                padding: 10px 14px !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-reveal {
+                display: block !important;
+                opacity: 1 !important;
+            }
+            .mcq-correct {
+                background-color: #d1fae5 !important;
+                border-color: #10b981 !important;
+                color: #064e3b !important;
+                font-weight: 800 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-14">
+
+    <!-- شريط التحكم العلوي الموحد للتنقل بين الصفحتين والصوت والطباعة -->
+    <div class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-amber-400 shadow-md px-4 py-3">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- عداد النجوم وحالة الصوت -->
+            <div class="flex flex-wrap items-center gap-2.5">
+                <span class="text-2xl">🌟</span>
+                <span class="text-sm font-black text-amber-800 bg-amber-100 px-3.5 py-1 rounded-full border border-amber-300">
+                    نجوم التشجيع: <span id="starsCount" class="text-base text-orange-600">0</span> ⭐
+                </span>
+                <button type="button" onclick="toggleSound()" id="soundBtn" class="text-xs font-extrabold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 px-3.5 py-1.5 rounded-full border border-emerald-300 transition cursor-pointer">
+                    🔊 الصوت: مفعّل
+                </button>
+            </div>
+
+            <!-- أزرار التنقل بين الصفحتين -->
+            <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1 rounded-2xl border border-slate-200">
+                <button type="button" onclick="switchPage(1)" id="tab-page-1" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-sky-600 text-white shadow transition cursor-pointer">
+                    📄 الصفحة ١: مجيء قريش لأبي طالب
+                </button>
+                <button type="button" onclick="switchPage(2)" id="tab-page-2" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-slate-700 hover:bg-white transition cursor-pointer">
+                    📄 الصفحة ٢: الدعوة جهراً
+                </button>
+                <button type="button" onclick="showBothPagesOnScreen()" id="tab-page-all" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-slate-600 hover:bg-white transition cursor-pointer">
+                    عرض الصفحتين معًا
+                </button>
+            </div>
+
+            <!-- التشجيع والطباعة -->
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="triggerEncouragement()" class="bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow transition transform active:scale-95 cursor-pointer">
+                    👏 شجّعني!
+                </button>
+                <button type="button" onclick="window.print()" class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-extrabold text-xs sm:text-sm px-4 py-2 rounded-2xl shadow transition transform active:scale-95 cursor-pointer">
+                    🖨️ طباعة الصفحتين A4
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة التشجيع المنبثقة -->
+    <div id="encouragementToast" class="no-print hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 text-white px-7 py-4 rounded-3xl shadow-2xl border-4 border-yellow-300 flex items-center gap-3 animate-pop">
+        <span class="text-4xl">🎉</span>
+        <div>
+            <p id="encouragementText" class="text-xl font-black tracking-wide"></p>
+            <p id="encouragementSub" class="text-xs font-bold text-yellow-100">استمر يا بطل، أنت رائع!</p>
+        </div>
+        <span class="text-4xl">🌟</span>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+
+        <!-- ===================================================================== -->
+        <!-- الصفحة الأولى: درس مجيء قريش لأبي طالب - الصف الثالث                   -->
+        <!-- ===================================================================== -->
+        <section id="page-1" class="page-sheet space-y-5">
+            <div class="no-print flex flex-wrap items-center justify-between gap-2 border-b-2 border-sky-200 pb-3">
+                <span class="page-badge mb-0">📄 الصفحة الأولى من ٢ • درس: مجيء قريش لأبي طالب</span>
+                <button type="button" onclick="switchPage(2)" class="text-xs font-black bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-full shadow transition cursor-pointer">
+                    الانتقال إلى الصفحة الثانية (الدعوة جهراً) ←
+                </button>
+            </div>
+
+            <!-- 1. بطاقة العنوان الرئيسية (صفحة 1) -->
+            <header class="print-card bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white rounded-3xl p-6 shadow-xl border-4 border-yellow-300 relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+                    <div class="text-center sm:text-right space-y-2">
+                        <div class="inline-flex flex-wrap items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-extrabold text-yellow-200">
+                            <span>📚 المادة: التربية الإسلامية</span>
+                            <span>•</span>
+                            <span>🎒 الصف الثالث</span>
+                            <span>•</span>
+                            <span>⏱️ الحجم الساعي المقترح لإتمام الدرس: أسبوع</span>
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl font-black text-white drop-shadow">
+                            ✨ مجيء قريش لأبي طالب ✨
+                        </h1>
+                    </div>
+                    <div class="bg-white/20 p-3 rounded-3xl border-2 border-yellow-200 text-center shrink-0">
+                        <span class="text-5xl block">🕌</span>
+                        <span class="text-xs font-extrabold text-yellow-100 mt-1 block">سيرة النبي ﷺ</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 2. الأهداف التعليمية (صفحات 2 - 4) -->
+            <section class="print-card bg-white rounded-3xl p-5 shadow-lg border-4 border-sky-300 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-black text-sky-700 flex items-center gap-2">
+                        <span class="bg-sky-100 p-1.5 rounded-xl text-2xl">🎯</span>
+                        الأهداف التعليمية
+                    </h2>
+                    <button type="button" onclick="triggerEncouragement()" class="no-print text-xs font-bold bg-sky-100 hover:bg-sky-200 text-sky-800 px-3 py-1.5 rounded-xl transition cursor-pointer">
+                        قرأتُ الأهداف ⭐
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- الأهداف المعرفية -->
+                    <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200">
+                        <h3 class="font-black text-sky-800 text-base mb-2 flex items-center gap-1.5">
+                            <span>🧠</span> الأهداف المعرفية:
+                        </h3>
+                        <ul class="space-y-1.5 text-sm font-bold text-slate-700 list-disc list-inside">
+                            <li>أن يُعرّف الطالب موقف قريش من دعوة النبي ﷺ.</li>
+                            <li>أن يذكر الطالب ما قالته قريش لأبي طالب.</li>
+                            <li>أن يُلخّص الطالب موقف النبي ﷺ وعمه من طلب قريش.</li>
+                            <li>أن يستدل الطالب بآية أو حديث يُظهر ثبات النبي ﷺ على دعوته.</li>
+                        </ul>
+                    </div>
+
+                    <!-- الأهداف القيمية -->
+                    <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200">
+                        <h3 class="font-black text-amber-800 text-base mb-2 flex items-center gap-1.5">
+                            <span>💎</span> الأهداف القيمية:
+                        </h3>
+                        <ul class="space-y-1.5 text-sm font-bold text-slate-700 list-disc list-inside">
+                            <li>أن يستشعر الطالب قيمة الثبات على الحق في مواجهة الباطل.</li>
+                            <li>أن يُقدّر الطالب صبر النبي ﷺ وتحمله للأذى في سبيل نشر الإسلام.</li>
+                            <li>أن يتعلم الطالب من موقف النبي ﷺ الشجاعة في قول الحق.</li>
+                            <li>أن يحرص الطالب على احترام من يقف مع الحق وينصره.</li>
+                        </ul>
+                    </div>
+
+                    <!-- الأهداف المهارية -->
+                    <div class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200">
+                        <h3 class="font-black text-emerald-800 text-base mb-2 flex items-center gap-1.5">
+                            <span>🛠️</span> الأهداف المهارية:
+                        </h3>
+                        <ul class="space-y-1.5 text-sm font-bold text-slate-700 list-disc list-inside">
+                            <li>أن يُعيد الطالب سرد القصة بلغته الخاصة.</li>
+                            <li>أن يُمثل الطالب القصة في مشهد تمثيلي بسيط.</li>
+                            <li>أن يستخرج الطالب من النص العبارات التي تُعبّر عن الثبات والإصرار.</li>
+                            <li>أن يُشارك الطالب في مناقشة جماعية حول مواقف مشابهة في حياته.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. المخرجات التعليمية (صفحة 5) -->
+            <section class="print-card bg-white rounded-3xl p-5 shadow-lg border-4 border-emerald-300 space-y-3">
+                <h2 class="text-xl font-black text-emerald-700 flex items-center gap-2">
+                    <span class="bg-emerald-100 p-1.5 rounded-xl text-2xl">🏆</span>
+                    المخرجات التعليمية (في نهاية الدرس سيكون الطالب متمكّنًا من):
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-bold text-slate-700">
+                    <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 flex items-center gap-2">
+                        <span class="text-emerald-600 font-black">✔</span> تحديد سبب مجيء قريش إلى أبي طالب.
+                    </div>
+                    <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 flex items-center gap-2">
+                        <span class="text-emerald-600 font-black">✔</span> سرد حوار قريش مع أبي طالب، ورد النبي ﷺ عليه.
+                    </div>
+                    <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 flex items-center gap-2">
+                        <span class="text-emerald-600 font-black">✔</span> توضيح موقف النبي ﷺ الثابت والشجاع من دعوته.
+                    </div>
+                    <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 flex items-center gap-2">
+                        <span class="text-emerald-600 font-black">✔</span> استخلاص قيمة الصبر والثبات على المبادئ.
+                    </div>
+                    <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 flex items-center gap-2">
+                        <span class="text-emerald-600 font-black">✔</span> تمثيل القصة أو رسم مشهد يُعبّر عن الحدث.
+                    </div>
+                    <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 flex items-center gap-2">
+                        <span class="text-emerald-600 font-black">✔</span> ربط أحداث القصة بمواقف معاصرة في حياته اليومية (كالتمسك بالصلاة رغم التحديات).
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. النشاط التحفيزي / جذب الانتباه والتمهيد (صفحات 6 - 9) -->
+            <section class="print-card bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-5 shadow-lg border-4 border-amber-400 space-y-4">
+                <h2 class="text-xl font-black text-amber-800 flex items-center gap-2">
+                    <span class="bg-amber-200 p-1.5 rounded-xl text-2xl">💡</span>
+                    النشاط التحفيزي / جذب الانتباه
+                </h2>
+                <div class="bg-white rounded-2xl p-4 border-2 border-amber-200 space-y-3">
+                    <p class="text-base font-bold text-slate-800 leading-relaxed">
+                        تخيل أن هناك طفلًا في صفكم، يقول الحقيقة دائمًا، لكن زملاءه غاضبون منه لأنه لا يجاملهم بالكذب، وجاءوا إلى أخيه الكبير ليمنعه!
+                    </p>
+                    <p class="text-base font-black text-orange-700">
+                        🤔 لو كنت مكان هذا الطفل، هل تترك قول الحقيقة حتى يُرضى عنك الآخرون؟ أم تتمسك بالحق؟ ولماذا؟
+                    </p>
+
+                    <!-- خيارات تفاعلية للموقف -->
+                    <div class="pt-1">
+                        <p class="text-xs font-extrabold text-slate-500 mb-2">اختر البطاقة التي تمثل موقفك:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" onclick="selectStance('wrong')" id="stanceWrong" class="p-3.5 rounded-2xl border-2 border-rose-200 bg-rose-50 hover:bg-rose-100 text-right flex items-center gap-3 transition cursor-pointer">
+                                <span class="text-3xl">😟</span>
+                                <span class="font-extrabold text-rose-800 text-sm">سأتوقف حتى لا يغضب الناس مني</span>
+                            </button>
+                            <button type="button" onclick="selectStance('right')" id="stanceRight" class="p-3.5 rounded-2xl border-2 border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-right flex items-center gap-3 transition cursor-pointer">
+                                <span class="text-3xl">🦁</span>
+                                <span class="font-extrabold text-emerald-800 text-sm">أنا مع الحق حتى لو كنت وحدي</span>
+                            </button>
+                        </div>
+                        <p id="stanceFeedback" class="hidden mt-2 text-sm font-extrabold p-2.5 rounded-xl"></p>
+                    </div>
+                </div>
+
+                <!-- التمهيد (صفحة 9) -->
+                <div class="bg-sky-600 text-white rounded-2xl p-4 flex items-center gap-3 shadow">
+                    <span class="text-3xl">📖</span>
+                    <div>
+                        <span class="text-xs font-extrabold bg-yellow-300 text-sky-900 px-2.5 py-0.5 rounded-full">تمهيد</span>
+                        <p class="text-base font-extrabold mt-1">
+                            هذا شبيه بما حدث مع النبي محمد ﷺ عندما جاءته قريش تطلب منه أن يترك دعوته... هل تركها؟ دعونا نعرف ماذا حصل!
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. أحداث القصة كاملة (صفحات 10 - 19) -->
+            <section class="print-card bg-white rounded-3xl p-5 shadow-lg border-4 border-purple-300 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-black text-purple-700 flex items-center gap-2">
+                        <span class="bg-purple-100 p-1.5 rounded-xl text-2xl">📜</span>
+                        أحداث القصة: عزيمة النبي ﷺ في الدعوة
+                    </h2>
+                    <button type="button" onclick="triggerEncouragement()" class="no-print text-xs font-bold bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1.5 rounded-xl transition cursor-pointer">
+                        أكملتُ قراءة القصة 👏
+                    </button>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- 1. عزيمة النبي وذهاب قريش (صفحات 10 - 11) -->
+                    <div class="bg-indigo-50 rounded-2xl p-4 border-r-8 border-indigo-500">
+                        <span class="inline-block bg-indigo-600 text-white text-xs font-extrabold px-3 py-0.5 rounded-full mb-1">١. عزيمة النبي ﷺ في الدعوة</span>
+                        <p class="text-base font-bold text-slate-800 leading-relaxed">
+                            عندما رأت قُرَيْشٌ أَنَّ النبيَّ مُحَمَّدًا ﷺ لا يَتَوَقَّفُ عن دَعْوَتِهِ إلى الإسلام، وأَنَّ عَمَّهُ أَبَا طَالِبٍ يُدَافِعُ عنه، اجتمعوا وذهبوا إلى أبي طالب لِيَطْلُبُوا منه أن يمنعه.
+                        </p>
+                    </div>
+
+                    <!-- 2. شكوى قريش (صفحات 12 - 13) -->
+                    <div class="bg-rose-50 rounded-2xl p-4 border-r-8 border-rose-500">
+                        <span class="inline-block bg-rose-600 text-white text-xs font-extrabold px-3 py-0.5 rounded-full mb-1">٢. شكوى قريش</span>
+                        <p class="text-sm font-bold text-rose-900 mb-1">قالت قُرَيْش لأبي طالب:</p>
+                        <blockquote class="bg-white p-3 rounded-xl border border-rose-200 text-base font-black text-rose-800 leading-relaxed">
+                            «إِنَّا لا نَصْبِرُ عَلَى شَتْمِ آبَائِنَا، وَتَسْفِيهِ عُقُولِنَا، وَعَيْبِ آلِهَتِنَا، فَإِمَّا أَنْ تَمْنَعَ ابْنَ أَخِيكَ، وَإِمَّا أَنْ تَأْذَنَ لَنَا بِمَنْعِهِ!»
+                        </blockquote>
+                    </div>
+
+                    <!-- 3. موقف أبي طالب مع النبي (صفحات 14 - 15) -->
+                    <div class="bg-amber-50 rounded-2xl p-4 border-r-8 border-amber-500">
+                        <span class="inline-block bg-amber-600 text-white text-xs font-extrabold px-3 py-0.5 rounded-full mb-1">٣. موقف أبي طالب مع النبي ﷺ</span>
+                        <p class="text-sm font-bold text-amber-900 mb-1">فدعاه أبو طالب، وقال له يخاف عليه من قريش:</p>
+                        <blockquote class="bg-white p-3 rounded-xl border border-amber-200 text-base font-black text-amber-900 leading-relaxed">
+                            «يَا ابْنَ أَخِي، احْفَظْ نَفْسَكَ، وَلا تُحَمِّلْنِي مَا لا أُطِيقُ!»
+                        </blockquote>
+                    </div>
+
+                    <!-- 4. شجاعة وثبات النبي (صفحات 16 - 17) -->
+                    <div class="bg-emerald-50 rounded-2xl p-4 border-r-8 border-emerald-500">
+                        <span class="inline-block bg-emerald-600 text-white text-xs font-extrabold px-3 py-0.5 rounded-full mb-1">٤. شجاعة وثبات النبي ﷺ</span>
+                        <p class="text-sm font-bold text-emerald-900 mb-1">لكن النبي ﷺ أَبَى أَن يَتْرُكَ دَعْوَتَه، وقال بكل شجاعة:</p>
+                        <blockquote class="bg-white p-3 rounded-xl border-2 border-emerald-300 text-base font-black text-emerald-900 leading-relaxed">
+                            «وَاللَّهِ يَا عَمِّ، لَوْ وَضَعُوا الشَّمْسَ فِي يَمِينِي، وَالْقَمَرَ فِي شِمَالِي، عَلَى أَنْ أَتْرُكَ هَذَا الأَمْرَ، مَا تَرَكْتُهُ، حَتَّى يُظْهِرَهُ اللَّهُ أَوْ أَهْلِكَ دُونَهُ.»
+                        </blockquote>
+                        <p class="text-xs font-bold text-emerald-700 mt-1.5">📚 رواه ابن هشام في السيرة، وهو حديث مشهور في كتب السيرة.</p>
+                    </div>
+
+                    <!-- 5. رد أبي طالب (صفحات 18 - 19) -->
+                    <div class="bg-sky-50 rounded-2xl p-4 border-r-8 border-sky-500">
+                        <span class="inline-block bg-sky-600 text-white text-xs font-extrabold px-3 py-0.5 rounded-full mb-1">٥. رد أبي طالب</span>
+                        <p class="text-sm font-bold text-sky-900 mb-1">أُعجِبَ أبو طالب بثبات النبي ﷺ، وقال له:</p>
+                        <blockquote class="bg-white p-3 rounded-xl border border-sky-200 text-base font-black text-sky-900 leading-relaxed">
+                            «اذْهَبْ يَا ابْنَ أَخِي، فَقُلْ مَا أَحْبَبْتَ، فَوَ اللَّهِ لا أُسْلِمُكَ أَبَدًا!»
+                        </blockquote>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. استدلالات من الوحي والخلاصة (صفحات 20 - 24) -->
+            <section class="print-card bg-white rounded-3xl p-5 shadow-lg border-4 border-teal-300 space-y-4">
+                <h2 class="text-xl font-black text-teal-700 flex items-center gap-2">
+                    <span class="bg-teal-100 p-1.5 rounded-xl text-2xl">📖</span>
+                    استدلالات من الوحي (القرآن الكريم والسنة النبوية)
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- الآية الأولى (صفحة 21) -->
+                    <div class="bg-teal-50 rounded-2xl p-4 border-2 border-teal-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-black bg-teal-600 text-white px-2.5 py-0.5 rounded-full">من القرآن الكريم (١)</span>
+                            <p class="text-base font-black text-teal-950 mt-2 leading-relaxed">
+                                قال الله تعالى: ﴿فَاصْدَعْ بِمَا تُؤْمَرُ وَأَعْرِضْ عَنِ الْمُشْرِكِينَ﴾
+                            </p>
+                            <p class="text-xs font-bold text-teal-700 mt-1">[سورة الحجر: ٩٤]</p>
+                        </div>
+                        <p class="text-xs font-extrabold text-slate-700 bg-white p-2 rounded-xl mt-3 border border-teal-200">
+                            💡 أي: أعلن دعوتك ولا تخف، وابتعد عن أذاهم.
+                        </p>
+                    </div>
+
+                    <!-- الآية الثانية (صفحة 22) -->
+                    <div class="bg-cyan-50 rounded-2xl p-4 border-2 border-cyan-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-black bg-cyan-600 text-white px-2.5 py-0.5 rounded-full">من القرآن الكريم (٢)</span>
+                            <p class="text-base font-black text-cyan-950 mt-2 leading-relaxed">
+                                وقال الله تعالى: ﴿وَاصْبِرْ عَلَى مَا يَقُولُونَ وَاهْجُرْهُمْ هَجْرًا جَمِيلًا﴾
+                            </p>
+                            <p class="text-xs font-bold text-cyan-700 mt-1">[سورة المزمل: ١٠]</p>
+                        </div>
+                        <p class="text-xs font-extrabold text-slate-700 bg-white p-2 rounded-xl mt-3 border border-cyan-200">
+                            💡 دعوة النبي ﷺ كانت تواجه أذى كثيرًا، لكن الله أمره بالصبر الجميل.
+                        </p>
+                    </div>
+
+                    <!-- الحديث الشريف (صفحة 23) -->
+                    <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-black bg-amber-600 text-white px-2.5 py-0.5 rounded-full">من السنة النبوية</span>
+                            <p class="text-base font-black text-amber-950 mt-2 leading-relaxed">
+                                عن النبي ﷺ: «أفضل الجهاد كلمة عدل عند سلطان جائر».
+                            </p>
+                            <p class="text-xs font-bold text-amber-700 mt-1">[رواه أبو داود]</p>
+                        </div>
+                        <p class="text-xs font-extrabold text-slate-700 bg-white p-2 rounded-xl mt-3 border border-amber-200">
+                            💡 والنبي ﷺ جاهد بكلمة الحق أمام قريش الظالمة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- الخلاصة (صفحة 24) -->
+                <div class="bg-gradient-to-r from-yellow-100 via-amber-100 to-orange-100 rounded-2xl p-4 border-2 border-amber-400">
+                    <h3 class="text-lg font-black text-amber-900 flex items-center gap-2 mb-1">
+                        <span>🌟</span> الخلاصة:
+                    </h3>
+                    <p class="text-base font-extrabold text-slate-800 leading-relaxed">
+                        مشت قريش إلى أبي طالب لتمنع النبي ﷺ عن دعوته، لكنه رفض أن يتوقف، وأصر على تبليغ رسالة الله، وسانده عمه رغم كونه على دين قريش، فكان النبي ﷺ ثابتًا صادقًا شجاعًا، وهذه قدوة لنا في الثبات على الحق.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 7. أسئلة وتدريبات (فهم واستيعاب) التفاعلية - اختيار من متعدد (صفحات 25 - 30) -->
+            <section class="print-card bg-white rounded-3xl p-5 shadow-lg border-4 border-pink-400 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl font-black text-pink-700 flex items-center gap-2">
+                        <span class="bg-pink-100 p-1.5 rounded-xl text-2xl">🎯</span>
+                        أسئلة وتدريبات (فهم واستيعاب - اختر الإجابة الصحيحة)
+                    </h2>
+                    <button type="button" onclick="resetQuiz()" class="no-print bg-pink-600 hover:bg-pink-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+                        🔄 إعادة المحاولة
+                    </button>
+                </div>
+
+                <div class="space-y-4" id="questionsList">
+                    <!-- سؤال 1 -->
+                    <div class="bg-pink-50/60 rounded-2xl p-3.5 border-2 border-pink-200 space-y-2.5" id="qcard-1">
+                        <p class="font-black text-slate-800 text-base">١. لماذا مشت قريش إلى أبي طالب؟</p>
+                        <div class="grid grid-cols-1 gap-2">
+                            <button type="button" onclick="checkMCQ(1, this, false)" class="mcq-opt-1 text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-pink-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                أ) ليطلبوا منه أن يسافر معهم للتجارة.
+                            </button>
+                            <button type="button" onclick="checkMCQ(1, this, true)" class="mcq-opt-1 mcq-correct text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-pink-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                ب) ليطلبوا منه أن يمنع النبي محمدًا ﷺ عن دعوته إلى الإسلام.
+                            </button>
+                            <button type="button" onclick="checkMCQ(1, this, false)" class="mcq-opt-1 text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-pink-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                ج) ليقدموا له الهدايا والأموال الكثيرة.
+                            </button>
+                        </div>
+                        <div id="fb-1" class="hidden text-xs font-extrabold p-2 rounded-xl"></div>
+                    </div>
+
+                    <!-- سؤال 2 -->
+                    <div class="bg-sky-50/60 rounded-2xl p-3.5 border-2 border-sky-200 space-y-2.5" id="qcard-2">
+                        <p class="font-black text-slate-800 text-base">٢. ماذا قالوا له؟</p>
+                        <div class="grid grid-cols-1 gap-2">
+                            <button type="button" onclick="checkMCQ(2, this, true)" class="mcq-opt-2 mcq-correct text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                أ) «إِنَّا لا نَصْبِرُ عَلَى شَتْمِ آبَائِنَا، وَتَسْفِيهِ عُقُولِنَا، وَعَيْبِ آلِهَتِنَا، فَإِمَّا أَنْ تَمْنَعَ ابْنَ أَخِيكَ، وَإِمَّا أَنْ تَأْذَنَ لَنَا بِمَنْعِهِ!»
+                            </button>
+                            <button type="button" onclick="checkMCQ(2, this, false)" class="mcq-opt-2 text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                ب) «نحن موافقون على دعوته وسنتبعه جميعًا.»
+                            </button>
+                            <button type="button" onclick="checkMCQ(2, this, false)" class="mcq-opt-2 text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                ج) «اتركه يدعو الناس كما يشاء ولن نتعرض له.»
+                            </button>
+                        </div>
+                        <div id="fb-2" class="hidden text-xs font-extrabold p-2 rounded-xl"></div>
+                    </div>
+
+                    <!-- سؤال 3 -->
+                    <div class="bg-amber-50/60 rounded-2xl p-3.5 border-2 border-amber-200 space-y-2.5" id="qcard-3">
+                        <p class="font-black text-slate-800 text-base">٣. هل منعه عمه؟</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button type="button" onclick="checkMCQ(3, this, false)" class="mcq-opt-3 text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-amber-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                أ) نعم، منعه وأجبره على ترك الدعوة.
+                            </button>
+                            <button type="button" onclick="checkMCQ(3, this, true)" class="mcq-opt-3 mcq-correct text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-amber-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                ب) لا، لم يمنعه بل أُعجب بثباته وسانده.
+                            </button>
+                        </div>
+                        <div id="fb-3" class="hidden text-xs font-extrabold p-2 rounded-xl"></div>
+                    </div>
+
+                    <!-- سؤال 4 -->
+                    <div class="bg-purple-50/60 rounded-2xl p-3.5 border-2 border-purple-200 space-y-2.5" id="qcard-4">
+                        <p class="font-black text-slate-800 text-base">٤. بماذا أجاب الرسول ﷺ؟</p>
+                        <div class="grid grid-cols-1 gap-2">
+                            <button type="button" onclick="checkMCQ(4, this, false)" class="mcq-opt-4 text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-purple-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                أ) قال: سأتوقف عن الدعوة خوفًا من قريش.
+                            </button>
+                            <button type="button" onclick="checkMCQ(4, this, true)" class="mcq-opt-4 mcq-correct text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-purple-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                ب) قال بكل شجاعة: «وَاللَّهِ يَا عَمِّ، لَوْ وَضَعُوا الشَّمْسَ فِي يَمِينِي، وَالْقَمَرَ فِي شِمَالِي، عَلَى أَنْ أَتْرُكَ هَذَا الأَمْرَ، مَا تَرَكْتُهُ، حَتَّى يُظْهِرَهُ اللَّهُ أَوْ أَهْلِكَ دُونَهُ.»
+                            </button>
+                            <button type="button" onclick="checkMCQ(4, this, false)" class="mcq-opt-4 text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-purple-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                ج) قال: سأخرج من مكة وأترك دعوة الإسلام.
+                            </button>
+                        </div>
+                        <div id="fb-4" class="hidden text-xs font-extrabold p-2 rounded-xl"></div>
+                    </div>
+
+                    <!-- سؤال 5 -->
+                    <div class="bg-teal-50/60 rounded-2xl p-3.5 border-2 border-teal-200 space-y-2.5" id="qcard-5">
+                        <p class="font-black text-slate-800 text-base">٥. بماذا أجابه عمه؟</p>
+                        <div class="grid grid-cols-1 gap-2">
+                            <button type="button" onclick="checkMCQ(5, this, false)" class="mcq-opt-5 text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-teal-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                أ) قال: لن أدافع عنك بعد اليوم.
+                            </button>
+                            <button type="button" onclick="checkMCQ(5, this, false)" class="mcq-opt-5 text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-teal-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                ب) قال: اذهب واعتذر لقريش.
+                            </button>
+                            <button type="button" onclick="checkMCQ(5, this, true)" class="mcq-opt-5 mcq-correct text-right p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-teal-50 font-bold text-sm text-slate-700 transition cursor-pointer">
+                                ج) قال: «اذْهَبْ يَا ابْنَ أَخِي، فَقُلْ مَا أَحْبَبْتَ، فَوَ اللَّهِ لا أُسْلِمُكَ أَبَدًا!»
+                            </button>
+                        </div>
+                        <div id="fb-5" class="hidden text-xs font-extrabold p-2 rounded-xl"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. كفارة المجلس والختام (صفحات 31 - 32) -->
+            <footer class="print-card bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-3xl p-5 shadow-lg border-4 border-yellow-300 text-center space-y-2">
+                <h2 class="text-lg font-black text-yellow-200">🤲 كَفَّارَةُ المَجلِس</h2>
+                <p class="text-base sm:text-lg font-extrabold leading-relaxed">
+                    «سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ»
+                </p>
+                <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                    <span class="bg-white/20 px-4 py-1 rounded-full text-sm font-black text-yellow-100">
+                        🌷 شكرًا لكم 🌷
+                    </span>
+                    <button type="button" onclick="triggerEncouragement()" class="no-print bg-yellow-400 hover:bg-yellow-300 text-emerald-950 font-black text-xs px-4 py-1.5 rounded-full shadow transition cursor-pointer">
+                        🎉 أنهيتُ الدرس بنجاح!
+                    </button>
+                </div>
+            </footer>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- الصفحة الثانية: درس الدعوة جهراً - الصف الثالث                          -->
+        <!-- ===================================================================== -->
+        <section id="page-2" class="page-sheet hidden space-y-6">
+            <div class="no-print flex flex-wrap items-center justify-between gap-2 border-b-2 border-teal-200 pb-3">
+                <span class="page-badge mb-0">📄 الصفحة الثانية من ٢ • درس: الدعوة جهراً</span>
+                <button type="button" onclick="switchPage(1)" class="text-xs font-black bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-full shadow transition cursor-pointer">
+                    → العودة إلى الصفحة الأولى (مجيء قريش لأبي طالب)
+                </button>
+            </div>
+
+            <!-- ترويسة الدرس (الصفحة 1) -->
+            <header class="print-card bg-gradient-to-l from-teal-500 via-emerald-500 to-cyan-600 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-white relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+                    <div class="text-center sm:text-right">
+                        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-bold mb-3">
+                            <span>الفرقان العالمية</span>
+                            <span>•</span>
+                            <span>المادة: التربية الإسلامية | الصف الثالث</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl font-black drop-shadow-md mb-2">الدَّعْوَةُ جَهْرًا</h1>
+                        <p class="text-teal-50 font-bold text-lg">الحجم الساعي المقترح لإتمام الدرس: أسبوع</p>
+                    </div>
+                    <!-- رسم توضيحي SVG رمزي لجبل الصفا والشمس المشرقة -->
+                    <div class="w-28 h-28 bg-white rounded-3xl p-3 shadow-lg flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <circle cx="72" cy="26" r="14" fill="#FFD166"/>
+                            <path d="M10 85 L42 35 L65 65 L78 48 L95 85 Z" fill="#00A896"/>
+                            <path d="M42 35 L53 50 L32 52 Z" fill="#FFFFFF" opacity="0.6"/>
+                            <circle cx="28" cy="24" r="5" fill="#F26430"/>
+                        </svg>
+                    </div>
+                </div>
+            </header>
+
+            <!-- القسم 1: الأهداف والمخرجات التعليمية (الصفحات 2 - 5) -->
+            <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-sky-300">
+                <div class="flex items-center justify-between mb-4 border-b-2 border-sky-100 pb-3">
+                    <h2 class="text-2xl font-black text-sky-700 flex items-center gap-2">
+                        <span class="bg-sky-100 text-sky-600 w-10 h-10 rounded-2xl flex items-center justify-center"><i class="fa-solid fa-bullseye"></i></span>
+                        <span>الأهداف والمخرجات التعليمية</span>
+                    </h2>
+                    <button type="button" onclick="rewardSection(this, 'أحسنت يا بطل!')" class="no-print bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold px-3 py-1.5 rounded-full text-sm transition flex items-center gap-1 cursor-pointer">
+                        <i class="fa-regular fa-star"></i> قرأت الأهداف
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- الأهداف المعرفية -->
+                    <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200">
+                        <h3 class="font-extrabold text-sky-800 text-lg mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-brain text-sky-500"></i> أهداف معرفية:
+                        </h3>
+                        <ul class="space-y-1.5 text-slate-700 font-medium list-disc list-inside">
+                            <li>أن يعرف الطالب معنى الدعوة الجهرية.</li>
+                            <li>أن يحدد متى بدأت الدعوة الجهرية.</li>
+                            <li>أن يستنتج ما واجهه النبي ﷺ من أذى عند الجهر بالدعوة.</li>
+                        </ul>
+                    </div>
+
+                    <!-- الأهداف القيمية -->
+                    <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200">
+                        <h3 class="font-extrabold text-amber-800 text-lg mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-heart text-amber-500"></i> أهداف قيمية:
+                        </h3>
+                        <ul class="space-y-1.5 text-slate-700 font-medium list-disc list-inside">
+                            <li>أن يعتز الطالب بدينه ولا يخجل منه.</li>
+                            <li>أن يُدرك شجاعة النبي ﷺ ويقتدي به.</li>
+                            <li>أن يتعلم الصبر والثبات على الحق.</li>
+                        </ul>
+                    </div>
+
+                    <!-- الأهداف المهارية -->
+                    <div class="bg-purple-50 rounded-2xl p-4 border-2 border-purple-200">
+                        <h3 class="font-extrabold text-purple-800 text-lg mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-purple-500"></i> أهداف مهارية:
+                        </h3>
+                        <ul class="space-y-1.5 text-slate-700 font-medium list-disc list-inside">
+                            <li>أن يُقدم عرضًا أو تسجيلاً صوتيًا يُعرّف فيه بالدعوة الجهرية.</li>
+                            <li>أن يُعبّر عن معنى الدعوة بلغة بسيطة.</li>
+                            <li>أن يعيد سرد القصة النبوية بترتيب وتسلسل.</li>
+                        </ul>
+                    </div>
+
+                    <!-- المخرجات التعليمية -->
+                    <div class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200">
+                        <h3 class="font-extrabold text-emerald-800 text-lg mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap text-emerald-600"></i> المخرجات التعليمية (في نهاية الدرس):
+                        </h3>
+                        <ul class="space-y-1.5 text-slate-700 font-medium list-disc list-inside">
+                            <li>تعريف الدعوة الجهرية.</li>
+                            <li>شرح بداية الدعوة الجهرية.</li>
+                            <li>وصف شجاعة النبي ﷺ في الدعوة.</li>
+                            <li>الاعتزاز بالإسلام والدفاع عنه بثقة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم 2: النشاط التحفيزي / القصة المشوقة والتمهيد (الصفحات 6 - 11) -->
+            <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-amber-300">
+                <div class="flex items-center justify-between mb-4 border-b-2 border-amber-100 pb-3">
+                    <h2 class="text-2xl font-black text-amber-700 flex items-center gap-2">
+                        <span class="bg-amber-100 text-amber-600 w-10 h-10 rounded-2xl flex items-center justify-center"><i class="fa-solid fa-book-open-reader"></i></span>
+                        <span>النشاط التحفيزي: قصة الصبي الشجاع</span>
+                    </h2>
+                    <button type="button" onclick="rewardSection(this, 'رائع ومذهل!')" class="no-print bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold px-3 py-1.5 rounded-full text-sm transition flex items-center gap-1 cursor-pointer">
+                        <i class="fa-regular fa-star"></i> قرأت القصة
+                    </button>
+                </div>
+
+                <div class="space-y-4 text-lg leading-relaxed text-slate-800 bg-amber-50/70 p-5 rounded-2xl border-2 border-amber-200">
+                    <p>في أحد الأيام، كان هناك صبي صغير يُحب الصلاة كثيرًا. وكان في المدرسة يُصلي لوحده إذا سمع الأذان، حتى لو لم يُصل معه أحد.</p>
+                    <p>ضحك عليه بعض زملائه، وقالوا له: <strong>لماذا تصلي وحدك؟ لا أحد يراك!</strong></p>
+                    <div class="bg-white p-4 rounded-2xl border-r-4 border-brandTeal shadow-sm font-bold text-teal-900">
+                        فردّ الصبي وهو يبتسم بثقة: <br>
+                        <span class="text-brandOrange text-xl">"أنا لا أصلي حتى يراني الناس، بل أصلي لأن الله يراني. وأنا لا أخجل من ديني."</span>
+                    </div>
+                    <p>وفي يوم من الأيام، رأى أحد زملائه هذا الصبي وهو يصلي فاقترب منه، وقال: <strong>"علمني كيف أصلي، لقد أحببت شجاعتك."</strong></p>
+                    <p>ابتسم الصبي وقال: <strong>"سأعلمك، وأدعوك أن تصلي معي دائمًا."</strong></p>
+                </div>
+
+                <!-- التمهيد (الصفحات 10 - 11) -->
+                <div class="mt-4 bg-gradient-to-r from-orange-100 to-amber-100 p-4 rounded-2xl border-2 border-orange-300 flex items-start gap-3">
+                    <div class="text-3xl">🌟</div>
+                    <div>
+                        <h3 class="font-black text-orange-800 text-lg mb-1">التمهيد:</h3>
+                        <p class="text-slate-800 font-medium">
+                            يا أبطال، في هذه القصة القصيرة رأينا كيف كان الصبي شجاعًا ويفتخر بدينه. اليوم سنتعرف على أعظم شخص عرفه العالم كله... شخص كان شجاعًا جدًا وصابرًا جدًا... وهو <strong>نبينا محمد ﷺ</strong>. هل أنتم مستعدون لتعرفوا ماذا فعل عندما أمره الله أن يدعو الناس إلى الإسلام علنًا؟ هيا بنا!
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم 3: بداية الدعوة الجهرية والنداء على جبل الصفا (الصفحات 12 - 18) -->
+            <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-emerald-300">
+                <div class="flex items-center justify-between mb-4 border-b-2 border-emerald-100 pb-3">
+                    <h2 class="text-2xl font-black text-emerald-700 flex items-center gap-2">
+                        <span class="bg-emerald-100 text-emerald-600 w-10 h-10 rounded-2xl flex items-center justify-center"><i class="fa-solid fa-bullhorn"></i></span>
+                        <span>بداية الدعوة الجهرية وموقف جبل الصفا</span>
+                    </h2>
+                    <button type="button" onclick="rewardSection(this, 'بارك الله فيك!')" class="no-print bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold px-3 py-1.5 rounded-full text-sm transition flex items-center gap-1 cursor-pointer">
+                        <i class="fa-regular fa-star"></i> فهمت القصة
+                    </button>
+                </div>
+
+                <!-- الآية الكريمة وبداية الجهر -->
+                <div class="bg-emerald-50 rounded-2xl p-5 border-2 border-emerald-200 mb-4 text-center">
+                    <p class="font-bold text-emerald-800 mb-1">قال الله تعالى:</p>
+                    <p class="quran-text text-3xl font-bold text-emerald-950 bg-white inline-block px-6 py-2 rounded-2xl border border-emerald-300 shadow-sm my-2">
+                        ﴿ وَأَنذِرْ عَشِيرَتَكَ الْأَقْرَبِينَ ﴾
+                    </p>
+                    <p class="text-lg font-bold text-slate-800 mt-2">
+                        بدأ النبي ﷺ بعد هذه الآية يدعو الناس <span class="text-brandOrange underline">علنًا</span> بعدما كان يدعوهم <span class="text-sky-700">سرًا</span>.
+                    </p>
+                </div>
+
+                <!-- حديث ابن عباس رضي الله عنهما (الصفحات 13 - 14) -->
+                <div class="bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 mb-4">
+                    <h3 class="font-black text-teal-800 text-lg mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-scroll text-teal-600"></i> حديث ابن عباس رضي الله عنهما:
+                    </h3>
+                    <p class="text-slate-800 leading-relaxed text-lg">
+                        عن ابن عباس رضي الله عنهما قال: لما نزلت <span class="quran-text font-bold text-emerald-900">﴿وَأَنذِرْ عَشِيرَتَكَ الْأَقْرَبِينَ﴾</span> نادى رسول الله ﷺ في قريش بطنًا بطنًا، فقال:
+                        <span class="font-bold text-sky-900">«أرأيتم لو قلت لكم إن خيلًا بسفح هذا الجبل، أكنتم مصدّقي؟»</span>
+                        قالوا: <span class="font-bold text-emerald-700">نعم، ما جربنا عليك كذبًا قط.</span>
+                        قال: <span class="font-bold text-sky-900">«فإني نذير لكم بين يدي عذاب شديد».</span>
+                        فقال أبو لهب: تبًّا لك، ألهذا جمعتنا؟! فأنزل الله تعالى: <span class="quran-text font-bold text-rose-800">﴿تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ﴾</span> إلى آخر السورة.
+                    </p>
+                </div>
+
+                <!-- رواية الإمام مسلم (الصفحات 15 - 16) -->
+                <div class="bg-teal-50 rounded-2xl p-5 border-2 border-teal-200 mb-4">
+                    <h3 class="font-black text-teal-900 text-lg mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-mountain text-teal-600"></i> في رواية الإمام مسلم (عند جبل الصفا):
+                    </h3>
+                    <p class="text-slate-800 leading-relaxed text-lg">
+                        أن النبي ﷺ صعد الصفا فنادى:
+                        <span class="font-bold text-teal-950">«يا معشر قريش، اشتروا أنفسكم من الله، لا أغني عنكم من الله شيئًا، يا بني عبد المطلب، لا أغني عنكم من الله شيئًا، يا عباس بن عبد المطلب، لا أغني عنك من الله شيئًا، يا صفية عمة رسول الله، لا أغني عنك من الله شيئًا، يا فاطمة بنت رسول الله، سليني بما شئت، لا أغني عنك من الله شيئًا».</span>
+                    </p>
+                </div>
+
+                <!-- مواصلة النبي للدعوة (الصفحات 17 - 18) -->
+                <div class="bg-gradient-to-l from-amber-100 to-yellow-50 rounded-2xl p-4 border-2 border-amber-300 flex items-center gap-3">
+                    <span class="text-3xl">☀️🌙</span>
+                    <p class="font-bold text-amber-950 text-lg">
+                        وانطلق النبي ﷺ بعدها يدعو إلى الله تعالى <strong>ليلًا ونهارًا، سرًا وجهارًا</strong>، لا يصرفه عن ذلك صارف، ولا يردّه عن ذلك راد، ولا يصده صاد.
+                    </p>
+                </div>
+            </section>
+
+            <!-- القسم 4: ما لقيه النبي ﷺ من أذى المشركين (الصفحات 19 - 21) -->
+            <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-rose-300">
+                <div class="flex items-center justify-between mb-4 border-b-2 border-rose-100 pb-3">
+                    <h2 class="text-2xl font-black text-rose-700 flex items-center gap-2">
+                        <span class="bg-rose-100 text-rose-600 w-10 h-10 rounded-2xl flex items-center justify-center"><i class="fa-solid fa-shield-heart"></i></span>
+                        <span>ما لقيه النبي ﷺ من أذى المشركين</span>
+                    </h2>
+                    <button type="button" onclick="rewardSection(this, 'مذهل يا بطل!')" class="no-print bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold px-3 py-1.5 rounded-full text-sm transition flex items-center gap-1 cursor-pointer">
+                        <i class="fa-regular fa-star"></i> قرأت الموقف
+                    </button>
+                </div>
+
+                <div class="bg-rose-50/80 rounded-2xl p-5 border-2 border-rose-200 text-lg leading-relaxed text-slate-800">
+                    <p class="mb-2">
+                        وعن عروة بن الزبير، قال: سألت عبد الله بن عمرو بن العاص: <strong>أخبرني بأشد شيء صنعه المشركون بالنبي ﷺ.</strong>
+                    </p>
+                    <p>
+                        قال: بينا النبي ﷺ يصلي في حجر الكعبة؛ إذ أقبل <strong>عقبة بن أبي معيط</strong>، فوضع ثوبه في عنقه، فخنقه خنقًا شديدًا، فأقبل <strong>أبو بكر الصديق رضي الله عنه</strong> حتى أخذ بمنكبه، ودفعه عن النبي ﷺ، وقال:
+                        <span class="quran-text font-bold text-xl text-rose-900 block mt-2 bg-white p-3 rounded-xl border border-rose-200 text-center">
+                            ﴿ أَتَقْتُلُونَ رَجُلًا أَن يَقُولَ رَبِّيَ اللَّهُ ﴾
+                        </span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- القسم 5: دروس وعبر (الصفحات 22 - 23) -->
+            <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-purple-300">
+                <div class="flex items-center justify-between mb-4 border-b-2 border-purple-100 pb-3">
+                    <h2 class="text-2xl font-black text-purple-700 flex items-center gap-2">
+                        <span class="bg-purple-100 text-purple-600 w-10 h-10 rounded-2xl flex items-center justify-center"><i class="fa-solid fa-lightbulb"></i></span>
+                        <span>دروس وعبر مستفادة</span>
+                    </h2>
+                    <button type="button" onclick="rewardSection(this, 'أحسنت يا بطل الإسلام!')" class="no-print bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-3 py-1.5 rounded-full text-sm transition flex items-center gap-1 cursor-pointer">
+                        <i class="fa-regular fa-star"></i> تعلمت الدروس
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-purple-50 p-4 rounded-2xl border-2 border-purple-200 flex items-start gap-3">
+                        <span class="bg-purple-600 text-white font-black w-9 h-9 rounded-xl flex items-center justify-center shrink-0">01</span>
+                        <div>
+                            <h3 class="font-black text-purple-900 text-lg">ثبات النبي ﷺ:</h3>
+                            <p class="text-slate-700 font-medium">بدأ يدعو الناس سرًا، ثم أعلن الدعوة بقوة.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200 flex items-start gap-3">
+                        <span class="bg-sky-600 text-white font-black w-9 h-9 rounded-xl flex items-center justify-center shrink-0">02</span>
+                        <div>
+                            <h3 class="font-black text-sky-900 text-lg">شجاعة في الدعوة:</h3>
+                            <p class="text-slate-700 font-medium">لم يخف من قريش، وقال الحق.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex items-start gap-3">
+                        <span class="bg-amber-600 text-white font-black w-9 h-9 rounded-xl flex items-center justify-center shrink-0">03</span>
+                        <div>
+                            <h3 class="font-black text-amber-900 text-lg">أذى وصبر:</h3>
+                            <p class="text-slate-700 font-medium">صبر النبي ﷺ وأصحابه على الأذى الشديد.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50 p-4 rounded-2xl border-2 border-emerald-200 flex items-start gap-3">
+                        <span class="bg-emerald-600 text-white font-black w-9 h-9 rounded-xl flex items-center justify-center shrink-0">04</span>
+                        <div>
+                            <h3 class="font-black text-emerald-900 text-lg">قدوة للمسلمين:</h3>
+                            <p class="text-slate-700 font-medium">المسلم يجب أن يثبت ويدافع عن دينه بأدب وشجاعة.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم 6: هيا بنا نختبر معلوماتنا - أسئلة الفهم والاستيعاب التفاعلية (الصفحات 24 - 30) -->
+            <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-brandTeal">
+                <div class="flex items-center justify-between mb-4 border-b-2 border-teal-100 pb-3">
+                    <h2 class="text-2xl font-black text-teal-700 flex items-center gap-2">
+                        <span class="bg-teal-100 text-teal-600 w-10 h-10 rounded-2xl flex items-center justify-center"><i class="fa-solid fa-circle-question"></i></span>
+                        <span>أسئلة فهم واستيعاب (هيا نختبر معلوماتنا)</span>
+                    </h2>
+                    <button type="button" onclick="showAllAnswers()" class="no-print bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-1.5 rounded-full text-sm shadow transition cursor-pointer">
+                        إظهار جميع الإجابات النموذجية
+                    </button>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- السؤال 1 (صفحة 26) -->
+                    <div class="bg-teal-50/60 p-4 rounded-2xl border-2 border-teal-200">
+                        <label class="block font-black text-teal-950 text-lg mb-2">1. ما معنى الدعوة الجهرية؟</label>
+                        <input type="text" placeholder="اكتب إجابتك هنا يا بطل..." class="w-full p-3 rounded-xl border-2 border-teal-300 bg-white focus:outline-none focus:border-brandOrange font-bold text-slate-800 mb-2">
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button type="button" onclick="checkQuestion(1, 'بارك الله فيك!')" class="bg-brandTeal hover:bg-teal-600 text-white font-bold px-4 py-1.5 rounded-full text-sm shadow transition cursor-pointer">
+                                تحقق وشاهد الإجابة
+                            </button>
+                        </div>
+                        <div id="ans-1" class="hidden print-reveal mt-2 p-3 bg-emerald-100 border-r-4 border-emerald-600 rounded-xl text-emerald-950 font-bold">
+                            الإجابة النموذجية: هي دعوة الناس إلى الإسلام علنًا أمام الجميع دون خوف، بعد أن كانت الدعوة سرًا.
+                        </div>
+                    </div>
+
+                    <!-- السؤال 2 (صفحة 27) -->
+                    <div class="bg-sky-50/60 p-4 rounded-2xl border-2 border-sky-200">
+                        <label class="block font-black text-sky-950 text-lg mb-2">2. ماذا قال النبي ﷺ عندما صعد على جبل الصفا؟</label>
+                        <input type="text" placeholder="اكتب إجابتك هنا..." class="w-full p-3 rounded-xl border-2 border-sky-300 bg-white focus:outline-none focus:border-brandOrange font-bold text-slate-800 mb-2">
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button type="button" onclick="checkQuestion(2, 'رائع يا بطل!')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-1.5 rounded-full text-sm shadow transition cursor-pointer">
+                                تحقق وشاهد الإجابة
+                            </button>
+                        </div>
+                        <div id="ans-2" class="hidden print-reveal mt-2 p-3 bg-emerald-100 border-r-4 border-emerald-600 rounded-xl text-emerald-950 font-bold">
+                            الإجابة النموذجية: نادى قريشًا وأقاربه: «أرأيتم لو قلت لكم إن خيلًا بسفح هذا الجبل، أكنتم مصدّقي؟... فإني نذير لكم بين يدي عذاب شديد»، وقال: «يا معشر قريش، اشتروا أنفسكم من الله، لا أغني عنكم من الله شيئًا...».
+                        </div>
+                    </div>
+
+                    <!-- السؤال 3 (صفحة 28) -->
+                    <div class="bg-amber-50/60 p-4 rounded-2xl border-2 border-amber-200">
+                        <label class="block font-black text-amber-950 text-lg mb-2">3. من الذي أنقذ النبي ﷺ من الخنق في الكعبة؟</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-2 no-print">
+                            <button type="button" onclick="selectChoice(this, false, 3)" class="p-2.5 rounded-xl border-2 border-amber-300 bg-white hover:bg-amber-100 font-bold text-slate-800 transition cursor-pointer">أبو لهب</button>
+                            <button type="button" onclick="selectChoice(this, true, 3)" class="p-2.5 rounded-xl border-2 border-amber-300 bg-white hover:bg-amber-100 font-bold text-slate-800 transition cursor-pointer">أبو بكر الصديق رضي الله عنه</button>
+                            <button type="button" onclick="selectChoice(this, false, 3)" class="p-2.5 rounded-xl border-2 border-amber-300 bg-white hover:bg-amber-100 font-bold text-slate-800 transition cursor-pointer">عقبة بن أبي معيط</button>
+                        </div>
+                        <input type="text" id="input-3" placeholder="اكتب اسم الصحابي الجليل..." class="w-full p-3 rounded-xl border-2 border-amber-300 bg-white focus:outline-none focus:border-brandOrange font-bold text-slate-800 mb-2">
+                        <div id="ans-3" class="hidden print-reveal mt-2 p-3 bg-emerald-100 border-r-4 border-emerald-600 rounded-xl text-emerald-950 font-bold">
+                            الإجابة النموذجية: الصحابي الجليل أبو بكر الصديق رضي الله عنه، حيث دفع عقبة بن أبي معيط وقال: ﴿أَتَقْتُلُونَ رَجُلًا أَن يَقُولَ رَبِّيَ اللَّهُ﴾.
+                        </div>
+                    </div>
+
+                    <!-- السؤال 4 (صفحة 29) -->
+                    <div class="bg-rose-50/60 p-4 rounded-2xl border-2 border-rose-200">
+                        <label class="block font-black text-rose-950 text-lg mb-2">4. ما موقف النبي ﷺ بعد الأذى؟ هل توقف؟</label>
+                        <input type="text" placeholder="اكتب إجابتك هنا..." class="w-full p-3 rounded-xl border-2 border-rose-300 bg-white focus:outline-none focus:border-brandOrange font-bold text-slate-800 mb-2">
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button type="button" onclick="checkQuestion(4, 'أحسنت ومذهل!')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-1.5 rounded-full text-sm shadow transition cursor-pointer">
+                                تحقق وشاهد الإجابة
+                            </button>
+                        </div>
+                        <div id="ans-4" class="hidden print-reveal mt-2 p-3 bg-emerald-100 border-r-4 border-emerald-600 rounded-xl text-emerald-950 font-bold">
+                            الإجابة النموذجية: لا، لم يتوقف النبي ﷺ، بل صبر وثبت وواصل الدعوة إلى الله تعالى ليلًا ونهارًا، سرًا وجهارًا.
+                        </div>
+                    </div>
+
+                    <!-- السؤال 5 (صفحة 30) -->
+                    <div class="bg-purple-50/60 p-4 rounded-2xl border-2 border-purple-200">
+                        <label class="block font-black text-purple-950 text-lg mb-2">5. هل تخجل من دينك؟ ولماذا؟</label>
+                        <input type="text" placeholder="عبّر عن اعتزازك بدينك هنا..." class="w-full p-3 rounded-xl border-2 border-purple-300 bg-white focus:outline-none focus:border-brandOrange font-bold text-slate-800 mb-2">
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button type="button" onclick="checkQuestion(5, 'بارك الله فيك يا بطل!')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-4 py-1.5 rounded-full text-sm shadow transition cursor-pointer">
+                                تحقق وشاهد الإجابة
+                            </button>
+                        </div>
+                        <div id="ans-5" class="hidden print-reveal mt-2 p-3 bg-emerald-100 border-r-4 border-emerald-600 rounded-xl text-emerald-950 font-bold">
+                            الإجابة النموذجية: لا أخجل من ديني أبدًا؛ بل أعتز وأفتخر بالإسلام لأنه دين الحق، وأقتدي بشجاعة نبينا محمد ﷺ.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم 7: النشاط الإبداعي والتطبيقي (الصفحة 31) -->
+            <section class="print-card bg-gradient-to-br from-yellow-50 via-amber-50 to-orange-50 rounded-3xl p-6 shadow-md border-4 border-orange-300">
+                <h2 class="text-2xl font-black text-orange-800 mb-3 flex items-center gap-2">
+                    <span class="bg-orange-200 text-orange-700 w-10 h-10 rounded-2xl flex items-center justify-center"><i class="fa-solid fa-microphone-lines"></i></span>
+                    <span>مهمة البطل (اختر واحدة مما يلي وسجلها بصوتك أو قدمها في الدرس القادم):</span>
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    <label class="flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-orange-200 cursor-pointer hover:border-orange-500 transition">
+                        <input type="checkbox" onchange="if(this.checked) rewardSection(this, 'رائع! اختيار موفق')" class="w-5 h-5 accent-orange-500">
+                        <span class="font-bold text-slate-800">تعريف الدعوة الجهرية، ومتى بدأت.</span>
+                    </label>
+                    <label class="flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-orange-200 cursor-pointer hover:border-orange-500 transition">
+                        <input type="checkbox" onchange="if(this.checked) rewardSection(this, 'مذهل! قصة رائعة')" class="w-5 h-5 accent-orange-500">
+                        <span class="font-bold text-slate-800">سرد قصة النبي ﷺ عند جبل الصفا.</span>
+                    </label>
+                    <label class="flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-orange-200 cursor-pointer hover:border-orange-500 transition">
+                        <input type="checkbox" onchange="if(this.checked) rewardSection(this, 'أحسنت يا شجاع!')" class="w-5 h-5 accent-orange-500">
+                        <span class="font-bold text-slate-800">الحديث عن موقف شجاع لك دافعت فيه عن الإسلام.</span>
+                    </label>
+                    <label class="flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-orange-200 cursor-pointer hover:border-orange-500 transition">
+                        <input type="checkbox" onchange="if(this.checked) rewardSection(this, 'بارك الله فيك!')" class="w-5 h-5 accent-orange-500">
+                        <span class="font-bold text-slate-800">التعبير بجملة واحدة: "أنا أعتز بديني لأن..."</span>
+                    </label>
+                </div>
+                <div class="bg-white p-3 rounded-2xl border-2 border-dashed border-orange-300">
+                    <span class="font-bold text-orange-800 block mb-1">مساحة كتابة جملتك الجميلة:</span>
+                    <input type="text" value="أنا أعتز بديني لأن " class="w-full p-2 font-bold text-slate-800 focus:outline-none">
+                </div>
+            </section>
+
+            <!-- القسم 8: كفارة المجلس والختام (الصفحات 32 - 33) -->
+            <footer class="print-card bg-gradient-to-r from-teal-600 to-emerald-600 text-white rounded-3xl p-6 text-center shadow-lg border-4 border-white">
+                <h3 class="text-xl font-black text-amber-200 mb-2">✨ كَفَّارَةُ المَجْلِس ✨</h3>
+                <p class="quran-text text-2xl sm:text-3xl font-bold leading-relaxed mb-3">
+                    «سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ»
+                </p>
+                <div class="inline-block bg-white/20 px-6 py-1.5 rounded-full font-extrabold text-lg">
+                    شُكْرًا لَكُمْ يَا أَبْطَال 🌟
+                </div>
+            </footer>
+        </section>
+
+    </div>
+
+    <script>
+        // الحالة العامة للنجوم والصوت والتنقل بين الصفحتين
+        let stars = 0;
+        let soundEnabled = true;
+        let phraseIndex = 0;
+        let audioCtx = null;
+        let toastTimeout = null;
+
+        const encouragementPhrases = [
+            { title: "بَارَكَ اللَّهُ فِيكْ!", sub: "استمر يا بطل، أنت رائع!" },
+            { title: "أَحْسَنْتْ!", sub: "إجابة رائعة وتفكير ذكي 🌟" },
+            { title: "رَائِعٌ جِدًّا!", sub: "واصل التقدم والتألق 👏" },
+            { title: "مُذْهِلٌ مَا شَاءَ اللَّهُ!", sub: "نفتخر بك وبحرصك على التعلم ✨" }
+        ];
+
+        // تبديل عرض الصفحتين (افتراضيًا يعرض صفحة واحدة ويسهل التنقل للثانية، مع إمكانية عرضهما معًا أو طباعتهما كصفحتين)
+        function switchPage(pageNum) {
+            const p1 = document.getElementById('page-1');
+            const p2 = document.getElementById('page-2');
+            const t1 = document.getElementById('tab-page-1');
+            const t2 = document.getElementById('tab-page-2');
+            const tAll = document.getElementById('tab-page-all');
+
+            if (!p1 || !p2 || !t1 || !t2 || !tAll) return;
+
+            t1.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-slate-700 hover:bg-white transition cursor-pointer";
+            t2.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-slate-700 hover:bg-white transition cursor-pointer";
+            tAll.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold text-slate-600 hover:bg-white transition cursor-pointer";
+
+            if (pageNum === 1) {
+                p1.classList.remove('hidden');
+                p2.classList.add('hidden');
+                t1.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-sky-600 text-white shadow transition cursor-pointer";
+            } else {
+                p1.classList.add('hidden');
+                p2.classList.remove('hidden');
+                t2.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-teal-600 text-white shadow transition cursor-pointer";
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showBothPagesOnScreen() {
+            const p1 = document.getElementById('page-1');
+            const p2 = document.getElementById('page-2');
+            const t1 = document.getElementById('tab-page-1');
+            const t2 = document.getElementById('tab-page-2');
+            const tAll = document.getElementById('tab-page-all');
+
+            if (!p1 || !p2 || !t1 || !t2 || !tAll) return;
+
+            p1.classList.remove('hidden');
+            p2.classList.remove('hidden');
+
+            t1.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-slate-700 hover:bg-white transition cursor-pointer";
+            t2.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-slate-700 hover:bg-white transition cursor-pointer";
+            tAll.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-white shadow transition cursor-pointer";
+        }
+
+        // تفعيل أو كتم الصوت
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundBtn');
+            if (!btn) return;
+
+            if (soundEnabled) {
+                btn.textContent = "🔊 الصوت: مفعّل";
+                btn.className = "text-xs font-extrabold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 px-3.5 py-1.5 rounded-full border border-emerald-300 transition cursor-pointer";
+            } else {
+                btn.textContent = "🔇 الصوت: مكتوم";
+                btn.className = "text-xs font-extrabold bg-slate-200 text-slate-700 hover:bg-slate-300 px-3.5 py-1.5 rounded-full border border-slate-300 transition cursor-pointer";
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            }
+        }
+
+        // تشغيل نغمة وتصفيق تشجيعي مريح
+        async function playGentleApplauseAndChime(mode = 'fanfare') {
+            if (!soundEnabled) return;
+
+            try {
+                if (typeof Tone !== 'undefined') {
+                    await Tone.start();
+                    if (mode === 'tryAgain') {
+                        const synth = new Tone.Synth({
+                            oscillator: { type: "sine" },
+                            envelope: { attack: 0.02, decay: 0.2, sustain: 0.1, release: 0.3 }
+                        }).toDestination();
+                        const now = Tone.now();
+                        synth.triggerAttackRelease("E4", "8n", now);
+                        synth.triggerAttackRelease("C4", "4n", now + 0.18);
+                        return;
+                    }
+                }
+
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    await audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+                    gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.09 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.35);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.09);
+                    osc.stop(now + idx * 0.09 + 0.36);
+                });
+
+                const duration = 1.0;
+                const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+
+                for (let i = 0; i < bufferSize; i++) {
+                    const t = i / audioCtx.sampleRate;
+                    const clapPulse = Math.pow(Math.abs(Math.sin(t * Math.PI * 8.5)), 3);
+                    const fadeOut = Math.max(0, 1 - (t / duration));
+                    data[i] = (Math.random() * 2 - 1) * clapPulse * fadeOut * 0.22;
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1100;
+                filter.Q.value = 0.9;
+
+                const masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.3;
+
+                noise.connect(filter);
+                filter.connect(masterGain);
+                masterGain.connect(audioCtx.destination);
+                noise.start(now + 0.05);
+            } catch (e) {
+                // تجاهل أخطاء الصوت في المتصفحات المقيدة
+            }
+        }
+
+        // نطق العبارة التشجيعية بالعربية إن أمكن
+        function speakArabicEncouragement(phrase) {
+            if (!soundEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(phrase);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.95;
+                utterance.pitch = 1.15;
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                // تجاهل أخطاء النطق
+            }
+        }
+
+        // إطلاق رسالة التشجيع وزيادة النجوم
+        function triggerEncouragement(customTitle = null, customSub = null, mode = 'fanfare') {
+            stars += 1;
+            const starsEl = document.getElementById('starsCount');
+            if (starsEl) starsEl.textContent = stars;
+
+            const item = encouragementPhrases[phraseIndex % encouragementPhrases.length];
+            phraseIndex++;
+
+            const titleToShow = customTitle || item.title;
+            const subToShow = customSub || item.sub;
+
+            const toast = document.getElementById('encouragementToast');
+            const textEl = document.getElementById('encouragementText');
+            const subEl = document.getElementById('encouragementSub');
+
+            if (toast && textEl && subEl) {
+                textEl.textContent = titleToShow;
+                subEl.textContent = subToShow;
+                toast.classList.remove('hidden');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 2800);
+            }
+
+            playGentleApplauseAndChime(mode);
+            speakArabicEncouragement(titleToShow);
+        }
+
+        // تفاعلات الصفحة الأولى (مجيء قريش لأبي طالب)
+        function selectStance(choice) {
+            const fb = document.getElementById('stanceFeedback');
+            const rightBtn = document.getElementById('stanceRight');
+            const wrongBtn = document.getElementById('stanceWrong');
+            if (!fb || !rightBtn || !wrongBtn) return;
+
+            fb.classList.remove('hidden');
+
+            if (choice === 'right') {
+                rightBtn.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-100');
+                wrongBtn.classList.remove('ring-4', 'ring-rose-400');
+                fb.className = "mt-2 text-sm font-extrabold p-2.5 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300";
+                fb.textContent = "🌟 اختيار بطولي! المسلم يتمسك بالحق والصدق دائمًا ولا يخاف في الله لومة لائم.";
+                triggerEncouragement();
+            } else {
+                wrongBtn.classList.add('ring-4', 'ring-rose-400');
+                rightBtn.classList.remove('ring-4', 'ring-emerald-400', 'bg-emerald-100');
+                fb.className = "mt-2 text-sm font-extrabold p-2.5 rounded-xl bg-rose-100 text-rose-900 border border-rose-300";
+                fb.textContent = "💭 فكّر مرة أخرى يا بطل! هل نترك قول الحقيقة لإرضاء الناس أم نتمسك بالحق؟";
+            }
+        }
+
+        const answeredSet = new Set();
+
+        function checkMCQ(qNum, btnElement, isCorrect) {
+            const options = document.querySelectorAll('.mcq-opt-' + qNum);
+            const fb = document.getElementById('fb-' + qNum);
+            if (!fb) return;
+            fb.classList.remove('hidden');
+
+            if (isCorrect) {
+                options.forEach(opt => {
+                    opt.classList.remove('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    if (opt !== btnElement) {
+                        opt.classList.add('opacity-60');
+                    }
+                });
+                btnElement.classList.remove('bg-white', 'border-slate-200', 'opacity-60');
+                btnElement.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950', 'font-black');
+                if (!btnElement.textContent.includes('✅')) {
+                    btnElement.textContent = '✅ ' + btnElement.textContent.trim();
+                }
+
+                fb.className = 'text-xs font-extrabold p-2 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300';
+                fb.textContent = '🌟 إجابة صحيحة! بَارَكَ اللَّهُ فِيكْ يا بطل.';
+
+                if (!answeredSet.has(qNum)) {
+                    answeredSet.add(qNum);
+                    triggerEncouragement();
+                } else {
+                    playGentleApplauseAndChime();
+                }
+            } else {
+                btnElement.classList.remove('bg-white', 'border-slate-200');
+                btnElement.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                fb.className = 'text-xs font-extrabold p-2 rounded-xl bg-rose-100 text-rose-800 border border-rose-300';
+                fb.textContent = '💡 إجابة غير صحيحة، حاول مرة أخرى يا بطل!';
+            }
+        }
+
+        function resetQuiz() {
+            answeredSet.clear();
+            for (let i = 1; i <= 5; i++) {
+                const options = document.querySelectorAll('.mcq-opt-' + i);
+                options.forEach(opt => {
+                    opt.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-950', 'font-black', 'bg-rose-100', 'border-rose-400', 'text-rose-900', 'opacity-60');
+                    opt.classList.add('bg-white', 'border-slate-200');
+                    opt.textContent = opt.textContent.replace('✅ ', '');
+                });
+                const fb = document.getElementById('fb-' + i);
+                if (fb) fb.classList.add('hidden');
+            }
+        }
+
+        // تفاعلات الصفحة الثانية (الدعوة جهراً)
+        function rewardSection(btnElement, customPraise) {
+            if (!btnElement.dataset.rewarded) {
+                btnElement.dataset.rewarded = "true";
+                btnElement.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i> تم الإنجاز!';
+                triggerEncouragement(customPraise);
+            } else {
+                triggerEncouragement(customPraise);
+            }
+        }
+
+        function checkQuestion(qNum, praiseText) {
+            const ansBox = document.getElementById(`ans-${qNum}`);
+            if (ansBox) ansBox.classList.remove('hidden');
+            triggerEncouragement(praiseText);
+        }
+
+        function selectChoice(btn, isCorrect, qNum) {
+            if (isCorrect) {
+                btn.classList.remove('bg-white', 'border-amber-300');
+                btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+                const inputEl = document.getElementById(`input-${qNum}`);
+                if (inputEl) inputEl.value = "أبو بكر الصديق رضي الله عنه";
+                const ansEl = document.getElementById(`ans-${qNum}`);
+                if (ansEl) ansEl.classList.remove('hidden');
+                triggerEncouragement('رائع ومذهل! إجابة صحيحة');
+            } else {
+                btn.classList.add('bg-rose-100', 'border-rose-400');
+                playGentleApplauseAndChime('tryAgain');
+                triggerEncouragement("حاول مرة أخرى يا بطل!", "تذكر اسم صديق النبي ﷺ في الغار 💡", 'tryAgain');
+            }
+        }
+
+        function showAllAnswers() {
+            for (let i = 1; i <= 5; i++) {
+                const el = document.getElementById(`ans-${i}`);
+                if (el) el.classList.remove('hidden');
+            }
+            triggerEncouragement('بارك الله فيك! أحسنت المراجعة');
+        }
+    </script>
+</body>
+</html>
