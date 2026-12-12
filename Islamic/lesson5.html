@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- عنوان مناسب دون وضع عبارات التشجيع في التبويب كما طُلب -->
+    <title>إسلاميات الصف الثالث - شرح حديث: لا يؤمن أحدكم حتى يحب لأخيه</title>
+    
+    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب والجميل -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- تحميل خط عربي مناسب للأطفال (Tajawal & Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #1e293b;
+        }
+        h1, h2, h3, .hadith-font {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* تأثيرات حركية جذابة للأطفال */
+        @keyframes bounce-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-bounce-gentle {
+            animation: bounce-gentle 2.5s infinite ease-in-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* تنسيق الطباعة بحجم ورقة A4 */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                font-size: 11pt;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+            }
+            .card-section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 2px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                margin-bottom: 12px !important;
+                padding: 12px !important;
+            }
+            /* إظهار جميع التبويبات عند الطباعة */
+            .tab-content {
+                display: block !important;
+            }
+            .print-header-only {
+                display: flex !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <!-- شريط التحكم العلوي (يختفي عند الطباعة) -->
+    <div class="no-print sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-sky-300 shadow-sm px-4 py-3">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-white text-xl shadow-md">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-sky-600 bg-sky-100 px-2.5 py-0.5 rounded-full">إسلاميات | الصف الثالث</span>
+                    <h1 class="text-base sm:text-lg font-extrabold text-slate-800">درس: شَرْحُ حَدِيثِ "لَا يُؤْمِنُ أَحَدُكُمْ..."</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- عداد النجوم للأطفال -->
+                <div class="flex items-center gap-2 bg-amber-100 border-2 border-amber-300 px-3.5 py-1.5 rounded-2xl shadow-sm">
+                    <i class="fa-solid fa-star text-amber-500 text-lg animate-spin" style="animation-duration: 8s;"></i>
+                    <span class="font-extrabold text-amber-800 text-sm sm:text-base">نجومي: <span id="star-count">0</span></span>
+                </div>
+
+                <!-- زر تفعيل الصوت -->
+                <button id="sound-toggle" onclick="toggleSound()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-700 border-2 border-emerald-300 p-2.5 rounded-2xl transition flex items-center gap-1.5 font-bold text-sm" title="تفعيل أو كتم الصوت">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    <span class="hidden sm:inline">الصوت مفعل</span>
+                </button>
+
+                <!-- زر الطباعة A4 -->
+                <button onclick="window.print()" class="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold px-4 py-2.5 rounded-2xl shadow-md hover:shadow-lg transition flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة (A4)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة التشجيع المنبثقة (تظهر عند الإجابة الصحيحة) -->
+    <div id="cheer-overlay" class="no-print fixed inset-0 pointer-events-none z-50 flex items-center justify-center hidden">
+        <div id="cheer-card" class="bg-white/95 border-4 border-amber-400 rounded-3xl px-8 py-6 shadow-2xl text-center transform scale-90 transition-all">
+            <div class="text-5xl mb-2">🌟👏🎉</div>
+            <p id="cheer-text" class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500 py-1"></p>
+            <p class="text-sm font-bold text-amber-600 mt-1">+1 نجمة ذهبية!</p>
+        </div>
+    </div>
+
+    <!-- الحاوية الرئيسية القابلة للطباعة -->
+    <main class="print-container max-w-5xl mx-auto px-4 pt-6 space-y-6">
+
+        <!-- ترويسة الدرس الملونة -->
+        <header class="card-section bg-gradient-to-l from-sky-500 via-blue-500 to-indigo-500 rounded-3xl p-6 text-white shadow-lg border-4 border-white relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
+                <div class="text-center md:text-right space-y-2">
+                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-bold">
+                        <span>📖 إسلاميات | الصف الثالث</span>
+                        <span>•</span>
+                        <span>⏱️ الحجم الساعي المقترح لإتمام الدرس: 100د</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                        شَرْحُ حَدِيث: «لَا يُؤْمِنُ أَحَدُكُم حَتَّى يُحِبَّ لِأَخِيهِ ...»
+                    </h1>
+                    <p class="text-sky-100 text-base sm:text-lg font-medium">
+                        السّلام عليكم ورحمة الله وبركاته، حياكم الله أصدقائي! كَيفَ حَالُكُم اليوم؟
+                    </p>
+                </div>
+                <!-- رسم SVG معبر عن المحبة والأخوة -->
+                <div class="w-28 h-28 sm:w-32 sm:h-32 bg-white/20 rounded-full flex items-center justify-center p-3 shrink-0 animate-bounce-gentle">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="50" r="45" fill="#FEF3C7"/>
+                        <path d="M50 78 C50 78 20 58 20 38 C20 27 29 20 38 20 C44 20 48 24 50 28 C52 24 56 20 62 20 C71 20 80 27 80 38 C80 58 50 78 50 78 Z" fill="#F43F5E"/>
+                        <circle cx="38" cy="36" r="4" fill="#FFF" opacity="0.6"/>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- أزرار التنقل السريع (تختفي في الطباعة) -->
+        <nav class="no-print flex flex-wrap justify-center gap-2 bg-white p-2.5 rounded-3xl shadow-sm border-2 border-sky-100">
+            <button onclick="scrollToSection('sec-hadith')" class="px-4 py-2 rounded-2xl font-bold text-sm bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">📜 نص الحديث والراوي</button>
+            <button onclick="scrollToSection('sec-meaning')" class="px-4 py-2 rounded-2xl font-bold text-sm bg-amber-100 text-amber-800 hover:bg-amber-200 transition">💡 شرح الحديث</button>
+            <button onclick="scrollToSection('sec-benefits')" class="px-4 py-2 rounded-2xl font-bold text-sm bg-purple-100 text-purple-800 hover:bg-purple-200 transition">✨ فوائد الحديث والخلاصة</button>
+            <button onclick="scrollToSection('sec-goals')" class="px-4 py-2 rounded-2xl font-bold text-sm bg-sky-100 text-sky-800 hover:bg-sky-200 transition">🎯 الأهداف والمخرجات</button>
+            <button onclick="scrollToSection('sec-quiz')" class="px-4 py-2 rounded-2xl font-bold text-sm bg-rose-100 text-rose-800 hover:bg-rose-200 transition">🎮 التدريبات التفاعلية</button>
+        </nav>
+
+        <!-- القسم 1: النشاط التحفيزي ونص الحديث الشريف -->
+        <section id="sec-hadith" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- النشاط التحفيزي / جذب الانتباه -->
+            <div class="card-section bg-amber-50 border-4 border-amber-300 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 text-white flex items-center justify-center font-bold text-lg">🌟</span>
+                        <h2 class="text-xl font-extrabold text-amber-900">النشاط التحفيزي / جذب الانتباه</h2>
+                    </div>
+                    <ul class="space-y-2.5 text-slate-700 font-bold text-sm sm:text-base">
+                        <li class="bg-white p-3 rounded-2xl border border-amber-200">👋 السّلام عليكم ورحمة الله وبركاته، حياكم الله أصدقائي، كَيفَ حَالُكُم اليوم؟</li>
+                        <li class="bg-white p-3 rounded-2xl border border-amber-200">😴 هيا أخبروني يا أحبابي هل نمتم اليوم جيدًا؟</li>
+                        <li class="bg-white p-3 rounded-2xl border border-amber-200">🎁 هل يمكن أن تخبروني ما هي الأشياء التي تحبون أن تكون لكم؟ <span class="text-amber-700">(مثل: لعبة، حلوى....)</span></li>
+                        <li class="bg-white p-3 rounded-2xl border border-amber-200">🤝 هل تحب أن يحصل عليه صديقك أيضًا؟ تعالوا نتعرف اليوم ماذا قال النبي ﷺ عن هذا الأمر...</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- نص الحديث الشريف -->
+            <div class="card-section lg:col-span-2 bg-gradient-to-br from-emerald-50 to-teal-50 border-4 border-emerald-400 rounded-3xl p-6 shadow-md flex flex-col justify-center items-center text-center">
+                <div class="inline-flex items-center gap-2 bg-emerald-600 text-white px-5 py-1.5 rounded-full font-extrabold text-base mb-4 shadow">
+                    <i class="fa-solid fa-book-quran"></i>
+                    <span>نَصُّ الحَدِيثِ الشَّرِيفِ (مُحَمَّدٌ ﷺ قُدْوَتُنَا)</span>
+                </div>
+                
+                <p class="text-lg sm:text-xl font-bold text-slate-700 mb-3">
+                    عَنْ أَنَسٍ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ:
+                </p>
+                
+                <div class="bg-white border-4 border-dashed border-emerald-400 rounded-3xl p-5 sm:p-6 my-2 w-full shadow-inner">
+                    <p class="hadith-font text-2xl sm:text-3xl font-extrabold text-emerald-800 leading-relaxed">
+                        « لاَ يُؤْمِنُ أَحَدُكُمْ ، حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ »
+                    </p>
+                </div>
+                
+                <div class="mt-3 bg-emerald-200/70 text-emerald-900 font-extrabold px-5 py-1.5 rounded-2xl text-base">
+                    📚 رواه البخاري ومسلم.
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم 2: ترجمة راوي الحديث (أنس بن مالك) -->
+        <section class="card-section bg-white border-4 border-sky-300 rounded-3xl p-6 shadow-md">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-xl shadow">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <h2 class="text-2xl font-extrabold text-sky-900">تَرْجَمَةُ رَاوِي الحَدِيثِ (أنس بن مالك الأنصاري رضي الله عنه)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-2xl">🕌</span>
+                    <div>
+                        <h3 class="font-extrabold text-sky-900 text-base">نشأته وإسلامه:</h3>
+                        <p class="text-slate-700 font-bold text-sm mt-1">أنس بن مالك الأنصاري هو صحابي جليل، ولد بالمدينة، وأسلم صغيرًا.</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-2xl">🏷️</span>
+                    <div>
+                        <h3 class="font-extrabold text-amber-900 text-base">كنيته:</h3>
+                        <p class="text-slate-700 font-bold text-sm mt-1">كناه الرسول محمد ﷺ بـ <span class="text-amber-700 font-extrabold">أبي حمزة</span>.</p>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-2xl">🤝</span>
+                    <div>
+                        <h3 class="font-extrabold text-emerald-900 text-base">خدمته للنبي ﷺ ولقبه:</h3>
+                        <p class="text-slate-700 font-bold text-sm mt-1">خدم الرسول عليه الصلاة والسلام في بيته وهو ابن <span class="text-emerald-700 font-extrabold">10 سنين</span>، فلقب بـ <span class="text-emerald-700 font-extrabold">خادم الرسول</span>.</p>
+                    </div>
+                </div>
+
+                <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-2xl">📜</span>
+                    <div>
+                        <h3 class="font-extrabold text-purple-900 text-base">روايته للأحاديث:</h3>
+                        <p class="text-slate-700 font-bold text-sm mt-1">روى عن النبي ﷺ ما يزيد على <span class="text-purple-700 font-extrabold">2200 من الأحاديث</span>.</p>
+                    </div>
+                </div>
+
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 flex items-start gap-3 sm:col-span-2 lg:col-span-2">
+                    <span class="text-2xl">⏳</span>
+                    <div>
+                        <h3 class="font-extrabold text-rose-900 text-base">وفاته:</h3>
+                        <p class="text-slate-700 font-bold text-sm mt-1">كان <span class="text-rose-700 font-extrabold">آخر الصحابة وفاة</span> رضي الله عنه.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم 3: شَرْحُ الحَدِيثِ (مقسم إلى 3 فقرات كما في الملف تماماً) -->
+        <section id="sec-meaning" class="card-section bg-gradient-to-r from-amber-50 via-orange-50 to-yellow-50 border-4 border-orange-300 rounded-3xl p-6 shadow-md">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-xl shadow">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <h2 class="text-2xl font-extrabold text-orange-900">شَرحُ الحَدِيثِ</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- الفقرة الأولى -->
+                <div class="bg-white border-4 border-sky-300 rounded-3xl p-5 shadow-sm flex flex-col">
+                    <div class="bg-sky-500 text-white font-extrabold text-lg px-4 py-2 rounded-2xl text-center mb-3 shadow-sm">
+                        « لَا يُؤْمِنُ أَحَدُكُمْ »
+                    </div>
+                    <div class="space-y-2 text-slate-700 font-bold text-base flex-1">
+                        <p>🔹 معناه أن إيمان المسلم ناقص، غير مكتمل.</p>
+                        <p class="bg-sky-50 p-3 rounded-2xl border border-sky-200 text-sky-900">
+                            ⭐ والإيمان الكامل هو الذي يظهر في <span class="underline decoration-sky-400">القول</span> و<span class="underline decoration-sky-400">العمل</span> و<span class="underline decoration-sky-400">المشاعر</span>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- الفقرة الثانية -->
+                <div class="bg-white border-4 border-purple-300 rounded-3xl p-5 shadow-sm flex flex-col">
+                    <div class="bg-purple-500 text-white font-extrabold text-lg px-4 py-2 rounded-2xl text-center mb-3 shadow-sm">
+                        « حَتَّى يُحِبَّ لِأَخِيهِ »
+                    </div>
+                    <div class="space-y-2 text-slate-700 font-bold text-base flex-1">
+                        <p>🔹 المقصود بـ <span class="text-purple-700 font-extrabold">"أخيه"</span> ليس فقط أخوه في الدم والقرابة، بل <span class="bg-purple-100 text-purple-900 px-2 py-0.5 rounded-lg">أخوه في الدين</span>.</p>
+                    </div>
+                </div>
+
+                <!-- الفقرة الثالثة -->
+                <div class="bg-white border-4 border-emerald-300 rounded-3xl p-5 shadow-sm flex flex-col">
+                    <div class="bg-emerald-500 text-white font-extrabold text-lg px-4 py-2 rounded-2xl text-center mb-3 shadow-sm">
+                        « مَا يُحِبُّ لِنَفْسِهِ »
+                    </div>
+                    <div class="space-y-2 text-slate-700 font-bold text-base flex-1">
+                        <p>🔹 أي كل الأشياء الطيبة التي تتمناها لنفسك:</p>
+                        <div class="flex flex-wrap gap-1.5 my-2">
+                            <span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-xl text-xs font-extrabold">😊 الفرح</span>
+                            <span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-xl text-xs font-extrabold">🕊️ السلام</span>
+                            <span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-xl text-xs font-extrabold">🏆 النجاح</span>
+                            <span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-xl text-xs font-extrabold">🧸 اللعب</span>
+                            <span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-xl text-xs font-extrabold">🤝 الاحترام</span>
+                            <span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-xl text-xs font-extrabold">🌴 ودخول الجنة...</span>
+                        </div>
+                        <p class="text-emerald-900">يجب أن تتمناها لأخيك المسلم.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم 4: من فوائد الحديث + الخلاصة -->
+        <section id="sec-benefits" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- من فوائد الحديث -->
+            <div class="card-section bg-purple-50 border-4 border-purple-300 rounded-3xl p-6 shadow-md">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-lg shadow">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-purple-900">مِنْ فَوَائِدِ الحَدِيثِ</h2>
+                </div>
+
+                <div class="space-y-3 font-bold text-slate-800 text-base">
+                    <div class="bg-white p-3.5 rounded-2xl border-2 border-purple-200 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-extrabold shrink-0">1</span>
+                        <p>فيه الحث على محبة الخير للمؤمنين.</p>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border-2 border-purple-200 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-extrabold shrink-0">2</span>
+                        <p>تقوية الروابط بين المؤمنين.</p>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border-2 border-purple-200 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-extrabold shrink-0">3</span>
+                        <p>إن من خصال الإيمان أن يحب الإنسان لأخيه ما يحب لنفسه.</p>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border-2 border-purple-200 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-extrabold shrink-0">4</span>
+                        <div>
+                            <p>الحديث يدل على أن الإيمان يزيد وينقص:</p>
+                            <div class="flex flex-wrap gap-2 mt-1.5 text-sm">
+                                <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-xl">📈 يزيد بالطاعة وفعل الخيرات</span>
+                                <span class="bg-rose-100 text-rose-800 px-3 py-1 rounded-xl">📉 وينقص بالمعصية</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخلاصة -->
+            <div class="card-section bg-teal-50 border-4 border-teal-300 rounded-3xl p-6 shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-lg shadow">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-teal-900">الخُلَاصَةُ</h2>
+                    </div>
+
+                    <div class="space-y-4 font-bold text-slate-800 text-base leading-relaxed">
+                        <div class="bg-white p-4 rounded-2xl border-2 border-teal-200 shadow-sm">
+                            <p class="text-teal-900">
+                                ✨ نبينا محمد ﷺ يُعلمنا أن الإيمان الحقيقي ليس فقط في الصلاة والصيام، بل أيضًا في حب الخير لإخوتنا المسلمين.
+                            </p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border-2 border-teal-200 shadow-sm">
+                            <p class="text-teal-900">
+                                💖 ويعلمنا أن تحب لأخيك ما تحب لنفسك، يعني أن تتمنى له السعادة، الفوز، الصحة، والفرح، تمامًا كما تتمناها لنفسك.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دعاء كفارة المجلس في ختام الدرس -->
+                <div class="mt-4 bg-gradient-to-r from-teal-600 to-emerald-600 text-white p-4 rounded-2xl text-center shadow">
+                    <p class="text-xs font-bold text-teal-100 mb-1">🤲 كَفَّارَةُ المَجْلِسِ</p>
+                    <p class="font-extrabold text-sm sm:text-base">
+                        « سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ »
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم 5: الأهداف والمخرجات التعليمية (كاملة كما وردت في الصفحات 2-5) -->
+        <section id="sec-goals" class="card-section bg-white border-4 border-indigo-200 rounded-3xl p-6 shadow-md">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-indigo-500 text-white flex items-center justify-center text-lg shadow">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-indigo-900">الأهداف والمخرجات التعليمية للدرس</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm font-bold">
+                <!-- الأهداف المعرفية -->
+                <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4">
+                    <h3 class="font-extrabold text-blue-900 mb-2 border-b border-blue-200 pb-1">🧠 الأهداف المعرفية (المعلومات والفهم)</h3>
+                    <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                        <li>أن يتعرف إلى نص الحديث الشريف.</li>
+                        <li>أن يتعرف إلى راوي الحديث "أنس بن مالك".</li>
+                        <li>أن يتعرف إلى معنى الحديث وأهم مضامينه.</li>
+                    </ul>
+                </div>
+
+                <!-- الأهداف المهارية -->
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <h3 class="font-extrabold text-emerald-900 mb-2 border-b border-emerald-200 pb-1">🛠️ الأهداف المهارية (التطبيق والتحليل)</h3>
+                    <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                        <li>أن يطبق مفهوم الحديث في مواقف حياتية.</li>
+                        <li>أن يميز بين التصرفات الإيمانية وغير الإيمانية.</li>
+                        <li>أن يحلل فقرات الحديث ويستنتج معانيها.</li>
+                    </ul>
+                </div>
+
+                <!-- الأهداف الوجدانية -->
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+                    <h3 class="font-extrabold text-rose-900 mb-2 border-b border-rose-200 pb-1">❤️ الأهداف الوجدانية (الاتجاهات والقيم)</h3>
+                    <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                        <li>أن يظهر محبة الخير لإخوانه المسلمين.</li>
+                        <li>أن يتبنى مواقف إيجابية من الرحمة والمودة.</li>
+                        <li>أن يقتدي بالنبي ﷺ في حبه لإخوانه.</li>
+                    </ul>
+                </div>
+
+                <!-- المخرجات التعليمية -->
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <h3 class="font-extrabold text-amber-900 mb-2 border-b border-amber-200 pb-1">🎓 المخرجات التعليمية</h3>
+                    <p class="text-xs text-amber-800 mb-1">في نهاية الدرس يكون الطالب متمكناً من:</p>
+                    <ul class="space-y-1 text-slate-700 list-disc list-inside">
+                        <li>شرح معنى الحديث الشريف شرحًا مبسطًا.</li>
+                        <li>توضيح المقصود بـ "يحب لأخيه ما يحب لنفسه".</li>
+                        <li>تمييز التصرفات التي تدل على الإيمان الكامل.</li>
+                        <li>التعبير عن أهمية محبة الخير للآخرين.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم 6: التدريبات التفاعلية (غير مقالية: اختيار من متعدد + صح وخطأ + مواقف) -->
+        <section id="sec-quiz" class="card-section bg-gradient-to-b from-rose-50 to-pink-50 border-4 border-rose-300 rounded-3xl p-6 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-2xl shadow">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-rose-900">تَدْرِيبَاتٌ وَمُسَابَقَةٌ تَفَاعُلِيَّةٌ</h2>
+                        <p class="text-sm font-bold text-rose-700">اختر الإجابة الصحيحة واجمع النجوم الذهبية مع الأصوات التشجيعية!</p>
+                    </div>
+                </div>
+                <button onclick="resetQuiz()" class="no-print bg-white hover:bg-rose-100 text-rose-700 border-2 border-rose-300 font-bold px-4 py-2 rounded-2xl text-sm transition">
+                    <i class="fa-solid fa-rotate-right ml-1"></i> إعادة التدريبات
+                </button>
+            </div>
+
+            <!-- التدريب الأول: اختر الإجابة الصحيحة (يشمل أسئلة الملف 1 و 2 و 4 + أسئلة تثبيت شاملة) -->
+            <div class="space-y-5">
+                <h3 class="text-lg font-extrabold text-slate-800 bg-white inline-block px-4 py-1.5 rounded-2xl border-2 border-rose-200">
+                    أولاً: اختر الإجابة الصحيحة من بين الخيارات:
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="mcq-container">
+                    <!-- سؤال 1 من الملف -->
+                    <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm" data-qid="q1">
+                        <p class="font-extrabold text-slate-800 text-base mb-3">1. قال رسول الله ﷺ: "لا يؤمن أحدكم حتى..."</p>
+                        <div class="space-y-2">
+                            <button onclick="checkMCQ(this, false, 'q1')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">أ) يصلي كثيرًا</button>
+                            <button onclick="checkMCQ(this, true, 'q1')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ب) يحب لأخيه ما يحب لنفسه</button>
+                            <button onclick="checkMCQ(this, false, 'q1')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ج) يأكل كثيرًا</button>
+                        </div>
+                    </div>
+
+                    <!-- سؤال 2 و 4 من الملف (تم تحويل السؤال 4 إلى موضوعي كما طلب المستخدم) -->
+                    <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm" data-qid="q2">
+                        <p class="font-extrabold text-slate-800 text-base mb-3">2. إذا رأيت زميلك حزينًا، فما التصرف الصحيح؟</p>
+                        <div class="space-y-2">
+                            <button onclick="checkMCQ(this, false, 'q2')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">أ) تتركه وشأنه</button>
+                            <button onclick="checkMCQ(this, false, 'q2')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ب) تسخر منه</button>
+                            <button onclick="checkMCQ(this, true, 'q2')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ج) تحاول أن تفرحه وتواسيه</button>
+                        </div>
+                    </div>
+
+                    <!-- سؤال 3 عن راوي الحديث -->
+                    <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm" data-qid="q3">
+                        <p class="font-extrabold text-slate-800 text-base mb-3">3. من هو راوي الحديث الشريف الملقب بـ (خادم الرسول)؟</p>
+                        <div class="space-y-2">
+                            <button onclick="checkMCQ(this, true, 'q3')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">أ) أنس بن مالك الأنصاري رضي الله عنه</button>
+                            <button onclick="checkMCQ(this, false, 'q3')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ب) أبو هريرة رضي الله عنه</button>
+                            <button onclick="checkMCQ(this, false, 'q3')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ج) عبدالله بن عمر رضي الله عنهما</button>
+                        </div>
+                    </div>
+
+                    <!-- سؤال 4 عن تفاصيل راوي الحديث -->
+                    <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm" data-qid="q4">
+                        <p class="font-extrabold text-slate-800 text-base mb-3">4. كم كان عمر أنس بن مالك عندما خدم النبي ﷺ في بيته؟ وما كنيته؟</p>
+                        <div class="space-y-2">
+                            <button onclick="checkMCQ(this, false, 'q4')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">أ) 15 سنة - أبو بكر</button>
+                            <button onclick="checkMCQ(this, true, 'q4')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ب) 10 سنين - أبو حمزة</button>
+                            <button onclick="checkMCQ(this, false, 'q4')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ج) 7 سنين - أبو عبدالله</button>
+                        </div>
+                    </div>
+
+                    <!-- سؤال 5 عن معنى "أخيه" -->
+                    <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm" data-qid="q5">
+                        <p class="font-extrabold text-slate-800 text-base mb-3">5. المقصود بـ "أخيه" في الحديث الشريف:</p>
+                        <div class="space-y-2">
+                            <button onclick="checkMCQ(this, false, 'q5')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">أ) أخوه في الدم والقرابة فقط</button>
+                            <button onclick="checkMCQ(this, true, 'q5')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ب) أخوه في الدين (كل مسلم)</button>
+                            <button onclick="checkMCQ(this, false, 'q5')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ج) جاره في المنزل فقط</button>
+                        </div>
+                    </div>
+
+                    <!-- سؤال 6 عن زيادة الإيمان ونقصانه -->
+                    <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm" data-qid="q6">
+                        <p class="font-extrabold text-slate-800 text-base mb-3">6. كيف يزيد الإيمان وكيف ينقص؟</p>
+                        <div class="space-y-2">
+                            <button onclick="checkMCQ(this, true, 'q6')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">أ) يزيد بالطاعة وفعل الخيرات، وينقص بالمعصية</button>
+                            <button onclick="checkMCQ(this, false, 'q6')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ب) الإيمان ثابت لا يزيد ولا ينقص</button>
+                            <button onclick="checkMCQ(this, false, 'q6')" class="quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition">ج) يزيد باللعب وينقص بالنوم</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التدريب الثاني: ضع علامة (✔) أمام العبارة الصحيحة وعلامة (✘) أمام العبارة الخاطئة (من الصفحة 31) -->
+            <div class="mt-8 space-y-4">
+                <h3 class="text-lg font-extrabold text-slate-800 bg-white inline-block px-4 py-1.5 rounded-2xl border-2 border-rose-200">
+                    ثانياً: ضَعْ إشارة (✔) أَمَامَ العبارة الصّحيحة، وإشارة (✘) أَمَامَ العبارة الخاطئة:
+                </h3>
+
+                <div class="space-y-3" id="tf-container">
+                    <!-- عبارة 1 من الملف -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-tfid="tf1">
+                        <p class="font-bold text-slate-800 text-base">1. المسلم يحب لأخيه ما لا يحب لنفسه.</p>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="checkTF(this, false, 'tf1')" class="tf-btn px-5 py-2 rounded-xl border-2 border-slate-200 font-extrabold text-emerald-700 hover:bg-emerald-50 transition">✔ صح</button>
+                            <button onclick="checkTF(this, true, 'tf1')" class="tf-btn px-5 py-2 rounded-xl border-2 border-slate-200 font-extrabold text-rose-700 hover:bg-rose-50 transition">✘ خطأ</button>
+                        </div>
+                    </div>
+
+                    <!-- عبارة 2 من الملف -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-tfid="tf2">
+                        <p class="font-bold text-slate-800 text-base">2. من الإيمان أن أساعد الآخرين وأحب لهم الخير.</p>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="checkTF(this, true, 'tf2')" class="tf-btn px-5 py-2 rounded-xl border-2 border-slate-200 font-extrabold text-emerald-700 hover:bg-emerald-50 transition">✔ صح</button>
+                            <button onclick="checkTF(this, false, 'tf2')" class="tf-btn px-5 py-2 rounded-xl border-2 border-slate-200 font-extrabold text-rose-700 hover:bg-rose-50 transition">✘ خطأ</button>
+                        </div>
+                    </div>
+
+                    <!-- عبارة 3 من الملف -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-tfid="tf3">
+                        <p class="font-bold text-slate-800 text-base">3. لا يجب أن أحب لأخي ما أحب لنفسي.</p>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="checkTF(this, false, 'tf3')" class="tf-btn px-5 py-2 rounded-xl border-2 border-slate-200 font-extrabold text-emerald-700 hover:bg-emerald-50 transition">✔ صح</button>
+                            <button onclick="checkTF(this, true, 'tf3')" class="tf-btn px-5 py-2 rounded-xl border-2 border-slate-200 font-extrabold text-rose-700 hover:bg-rose-50 transition">✘ خطأ</button>
+                        </div>
+                    </div>
+
+                    <!-- عبارة 4 من الملف -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-tfid="tf4">
+                        <p class="font-bold text-slate-800 text-base">4. الحديث يعلمنا التعاون والمحبة.</p>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="checkTF(this, true, 'tf4')" class="tf-btn px-5 py-2 rounded-xl border-2 border-slate-200 font-extrabold text-emerald-700 hover:bg-emerald-50 transition">✔ صح</button>
+                            <button onclick="checkTF(this, false, 'tf4')" class="tf-btn px-5 py-2 rounded-xl border-2 border-slate-200 font-extrabold text-rose-700 hover:bg-rose-50 transition">✘ خطأ</button>
+                        </div>
+                    </div>
+
+                    <!-- عبارة 5 إضافية لتثبيت معلومة الحديث -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-tfid="tf5">
+                        <p class="font-bold text-slate-800 text-base">5. روى أنس بن مالك أكثر من 2200 حديث، وكان آخر الصحابة وفاة رضي الله عنه.</p>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="checkTF(this, true, 'tf5')" class="tf-btn px-5 py-2 rounded-xl border-2 border-slate-200 font-extrabold text-emerald-700 hover:bg-emerald-50 transition">✔ صح</button>
+                            <button onclick="checkTF(this, false, 'tf5')" class="tf-btn px-5 py-2 rounded-xl border-2 border-slate-200 font-extrabold text-rose-700 hover:bg-rose-50 transition">✘ خطأ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- تذييل الصفحة -->
+        <footer class="text-center text-slate-600 font-bold text-sm pt-2">
+            <p>🌟 شُكْرًا لَكُمْ يَا أَبْطَالَ الصَّفِّ الثَّالِثِ - بَارَكَ اللَّهُ فِيكُمْ 🌟</p>
+        </footer>
+    </main>
+
+    <!-- مكتبة Tone.js لتوليد أصوات موسيقية وتصفيق مريح دون الحاجة لملفات خارجية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        // قائمة العبارات التشجيعية المطلوبة
+        const cheerPhrases = [
+            "بَارَكَ اللَّهُ فِيكْ!",
+            "أَحْسَنْتْ!",
+            "رَائِعٌ جِدًّا!",
+            "مُذْهِلٌ مَا شَاءَ اللَّهُ!"
+        ];
+
+        let soundEnabled = true;
+        let starScore = 0;
+        const answeredQuestions = new Set();
+
+        // تفعيل وكتم الصوت
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const btn = document.getElementById('sound-toggle');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                btn.classList.replace('bg-slate-200', 'bg-emerald-100');
+                btn.classList.replace('text-slate-600', 'text-emerald-700');
+                btn.querySelector('span').textContent = 'الصوت مفعل';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark';
+                btn.classList.replace('bg-emerald-100', 'bg-slate-200');
+                btn.classList.replace('text-emerald-700', 'text-slate-600');
+                btn.querySelector('span').textContent = 'الصوت مكتوم';
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        // التمرير السلس للأقسام
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // توليد صوت تصفيق مريح ونغمة فرح عبر Web Audio / Tone.js
+        async function playApplauseAndChime() {
+            if (!soundEnabled) return;
+            try {
+                await Tone.start();
+                
+                // 1. نغمة نجاح لطيفة (أكورديون/ماريمبا مبهج)
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.2, sustain: 0.1, release: 0.5 }
+                }).toDestination();
+                synth.volume.value = -8;
+                
+                const now = Tone.now();
+                synth.triggerAttackRelease("C5", "16n", now);
+                synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                synth.triggerAttackRelease("C6", "8n", now + 0.3);
+
+                // 2. محاكاة تصفيق مريح ودافئ (Soft Applause)
+                const noise = new Tone.Noise("pink");
+                const filter = new Tone.Filter(1200, "bandpass");
+                const gain = new Tone.Gain(0).toDestination();
+                
+                noise.connect(filter);
+                filter.connect(gain);
+                noise.start(now + 0.15);
+
+                // نبضات تصفيق متتالية ناعمة
+                for (let i = 0; i < 9; i++) {
+                    const t = now + 0.15 + (i * 0.14);
+                    const peak = 0.18 * (1 - i / 12);
+                    gain.gain.setValueAtTime(0.001, t);
+                    gain.gain.linearRampToValueAtTime(peak, t + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+                }
+                noise.stop(now + 1.5);
+            } catch (e) {
+                console.warn("Audio playback skipped:", e);
+            }
+        }
+
+        // صوت لطيف للمحاولة مرة أخرى عند الخطأ
+        async function playTryAgainSound() {
+            if (!soundEnabled) return;
+            try {
+                await Tone.start();
+                const synth = new Tone.Synth({
+                    oscillator: { type: "sine" },
+                    envelope: { attack: 0.02, decay: 0.2, sustain: 0, release: 0.2 }
+                }).toDestination();
+                synth.volume.value = -10;
+                const now = Tone.now();
+                synth.triggerAttackRelease("E4", "16n", now);
+                synth.triggerAttackRelease("C4", "8n", now + 0.15);
+            } catch (e) {}
+        }
+
+        // نطق العبارة التشجيعية بالعربية
+        function speakCheer(text) {
+            if (!soundEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.95;
+                utterance.pitch = 1.15;
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {}
+        }
+
+        // إظهار بطاقة التشجيع وإضافة النجمة
+        function triggerCelebration(questionId) {
+            const phrase = cheerPhrases[Math.floor(Math.random() * cheerPhrases.length)];
+            
+            // زيادة النجوم مرة واحدة لكل سؤال
+            if (!answeredQuestions.has(questionId)) {
+                answeredQuestions.add(questionId);
+                starScore++;
+                document.getElementById('star-count').textContent = starScore;
+            }
+
+            // تشغيل الصوت والتصفيق
+            playApplauseAndChime();
+            speakCheer(phrase);
+
+            // عرض البطاقة المنبثقة
+            const overlay = document.getElementById('cheer-overlay');
+            const card = document.getElementById('cheer-card');
+            document.getElementById('cheer-text').textContent = phrase;
+            
+            overlay.classList.remove('hidden');
+            card.classList.add('pop-in');
+
+            clearTimeout(window.cheerTimeout);
+            window.cheerTimeout = setTimeout(() => {
+                overlay.classList.add('hidden');
+                card.classList.remove('pop-in');
+            }, 2200);
+        }
+
+        // التحقق من أسئلة الاختيار من متعدد
+        function checkMCQ(btn, isCorrect, qId) {
+            const parent = btn.closest('[data-qid]');
+            const allBtns = parent.querySelectorAll('.quiz-btn');
+
+            if (isCorrect) {
+                allBtns.forEach(b => {
+                    b.disabled = true;
+                    b.classList.remove('border-rose-400', 'bg-rose-50', 'text-rose-700');
+                });
+                btn.classList.remove('border-slate-200', 'text-slate-700');
+                btn.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'ring-2', 'ring-emerald-300');
+                btn.innerHTML += ' <span class="float-left text-emerald-600">✔</span>';
+                triggerCelebration(qId);
+            } else {
+                btn.classList.remove('border-slate-200');
+                btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-700');
+                playTryAgainSound();
+            }
+        }
+
+        // التحقق من أسئلة الصح والخطأ
+        function checkTF(btn, isCorrect, tfId) {
+            const parent = btn.closest('[data-tfid]');
+            const allBtns = parent.querySelectorAll('.tf-btn');
+
+            if (isCorrect) {
+                allBtns.forEach(b => {
+                    b.disabled = true;
+                    b.classList.remove('bg-rose-100', 'border-rose-400');
+                });
+                btn.classList.remove('border-slate-200');
+                btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600', 'shadow-md');
+                triggerCelebration(tfId);
+            } else {
+                btn.classList.remove('border-slate-200');
+                btn.classList.add('bg-rose-100', 'border-rose-400');
+                playTryAgainSound();
+            }
+        }
+
+        // إعادة ضبط التدريبات
+        function resetQuiz() {
+            starScore = 0;
+            answeredQuestions.clear();
+            document.getElementById('star-count').textContent = '0';
+
+            document.querySelectorAll('.quiz-btn').forEach(btn => {
+                btn.disabled = false;
+                btn.className = 'quiz-btn w-full text-right p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold text-slate-700 transition';
+                btn.innerHTML = btn.innerHTML.replace(/ <span class="float-left text-emerald-600">✔<\/span>/g, '');
+            });
+
+            document.querySelectorAll('.tf-btn').forEach((btn, idx) => {
+                btn.disabled = false;
+                const isTrueBtn = idx % 2 === 0;
+                btn.className = `tf-btn px-5 py-2 rounded-xl border-2 border-slate-200 font-extrabold ${isTrueBtn ? 'text-emerald-700 hover:bg-emerald-50' : 'text-rose-700 hover:bg-rose-50'} transition`;
+            });
+        }
+    </script>
+</body>
+</html>
