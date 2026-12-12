@@ -1,175 +1,687 @@
-
-
-
-ج
-جابر رضوان
-
-
-ملخصات_الإسلاميات_التفاعلية_المجمعة
-
-تصدير
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ملخصات دروس الإسلاميات التفاعلية</title>
+    <!-- تم اختيار عنوان بسيط للتبويب بدون كلمات التقييم كما طُلب -->
+    <title>الرضا والقناعة - مادة الإسلاميات</title>
+    
+    <!-- استدعاء خط تجوال المناسب للأطفال والوضوح في القراءة -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS للتنسيق -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة Tone.js لتوليد الأصوات الموسيقية والتصفيق المريح بدون روابط خارجية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <!-- مكتبة Confetti للاحتفال البصري عند الإجابة الصحيحة -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        html, body {
-            height: 100%;
-            width: 100%;
+        body {
             font-family: 'Tajawal', sans-serif;
-            background-color: #f1f5f9;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#FDE68A 1.5px, transparent 1.5px), radial-gradient(#BAE6FD 1.5px, #FFFDF7 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: #1E293B;
         }
-        .master-nav {
-            background: linear-gradient(135deg, #065f46 0%, #0f766e 50%, #0369a1 100%);
-            color: #ffffff;
-            padding: 10px 20px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            z-index: 1000;
-            border-bottom: 3px solid #fbbf24;
+
+        /* حركات لطيفة للأطفال */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
         }
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 1.15rem;
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
         }
-        .nav-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
         }
-        .tab-btn {
-            font-family: 'Tajawal', sans-serif;
-            background: rgba(255, 255, 255, 0.15);
-            color: #ffffff;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            padding: 8px 18px;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+        .pop-in {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
-        .tab-btn:hover {
-            background: rgba(255, 255, 255, 0.28);
-            transform: translateY(-1px);
-        }
-        .tab-btn.active {
-            background: #ffffff;
-            color: #065f46;
-            border-color: #fbbf24;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-        }
-        .print-active-btn {
-            font-family: 'Tajawal', sans-serif;
-            background: #fbbf24;
-            color: #1e293b;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-        }
-        .print-active-btn:hover {
-            background: #f59e0b;
-        }
-        .frames-wrapper {
-            flex: 1;
-            position: relative;
-            width: 100%;
-            height: 100%;
-        }
-        iframe.lesson-frame {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: none;
-        }
-        iframe.lesson-frame.active {
-            display: block;
-        }
+
+        /* تنسيق خاص للطباعة على ورق A4 */
         @media print {
-            html, body {
-                height: auto !important;
-                overflow: visible !important;
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
             }
-            .master-nav {
+            body {
+                background: #FFFFFF !important;
+                background-image: none !important;
+                font-size: 11pt !important;
+                color: #000000 !important;
+            }
+            .no-print {
                 display: none !important;
             }
-            .frames-wrapper {
-                position: static !important;
-                height: auto !important;
+            .print-only {
+                display: block !important;
             }
-            iframe.lesson-frame.active {
-                position: static !important;
-                height: 100vh !important;
+            .print-card {
+                box-shadow: none !important;
+                border: 1.5px solid #CBD5E1 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 10px !important;
+                padding: 12px !important;
+            }
+            /* إظهار الإجابات المخفية أو تهيئة الفراغات للطباعة */
+            .answer-reveal {
+                display: block !important;
+                border: 1px dashed #64748B !important;
+                background-color: #F8FAFC !important;
+            }
+            input[type="text"], textarea {
+                border: none !important;
+                border-bottom: 1.5px dashed #334155 !important;
+                background: transparent !important;
+                border-radius: 0 !important;
             }
         }
     </style>
 </head>
-<body>
+<body class="min-h-screen pb-16">
 
-    <nav class="master-nav">
-        <div class="nav-brand">
-            <span>📚</span>
-            <span>بطاقات التعلم التفاعلية - مادة الإسلاميات</span>
+    <!-- نافذة التشجيع المنبثقة (تظهر عند التفاعل والإجابة الصحيحة) -->
+    <div id="encouragement-toast" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 hidden no-print">
+        <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white px-8 py-4 rounded-full shadow-2xl border-4 border-white flex items-center gap-3 pop-in">
+            <span id="toast-emoji" class="text-4xl">🌟</span>
+            <span id="toast-text" class="text-2xl font-black tracking-wide">بارك الله فيك!</span>
         </div>
-
-        <div class="nav-tabs">
-            <button id="btn-lesson-1" class="tab-btn active" onclick="switchLesson(1)">
-                <span>🌿</span>
-                <span>1. حديث شكر النعمة</span>
-            </button>
-            <button id="btn-lesson-2" class="tab-btn" onclick="switchLesson(2)">
-                <span>💎</span>
-                <span>2. الرضا والقناعة</span>
-            </button>
-        </div>
-
-        <button class="print-active-btn" onclick="printCurrentLesson()">
-            <span>🖨️</span>
-            <span>طباعة الدرس الحالي</span>
-        </button>
-    </nav>
-
-    <div class="frames-wrapper">
-        <iframe id="frame-1" class="lesson-frame active" title="ملخص حديث شكر النعمة التفاعلي"></iframe>
-        <iframe id="frame-2" class="lesson-frame" title="الرضا والقناعة - ملخص تفاعلي"></iframe>
     </div>
 
-    <script>
-        const lesson1HTML = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>\u0645\u0644\u062e\u0635 \u062f\u0631\u0633: \u062d\u062f\u064a\u062b \u0634\u0643\u0631 \u0627\u0644\u0646\u0639\u0645\u0629 - \u0627\u0644\u0635\u0641 \u0627\u0644\u062b\u0627\u0644\u062b</title>\n    <!-- \u0627\u0633\u062a\u062f\u0639\u0627\u0621 \u062e\u0637 \u062a\u062c\u0648\u0644 \u0648\u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0644\u0644\u0648\u0636\u0648\u062d \u0648\u0627\u0644\u062c\u0645\u0627\u0644 \u0641\u064a \u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629 -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n    <link href=\"https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap\" rel=\"stylesheet\">\n    <!-- \u0645\u0643\u062a\u0628\u0629 Tailwind CSS \u0644\u0644\u062a\u0635\u0645\u064a\u0645 \u0627\u0644\u0645\u062a\u062c\u0627\u0648\u0628 \u0648\u0627\u0644\u062d\u062f\u064a\u062b -->\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <!-- \u0645\u0643\u062a\u0628\u0629 Tone.js \u0644\u062a\u0648\u0644\u064a\u062f \u0623\u0635\u0648\u0627\u062a \u0627\u0644\u062a\u0635\u0641\u064a\u0642 \u0648\u0627\u0644\u0645\u0624\u062b\u0631\u0627\u062a \u0627\u0644\u0635\u0648\u062a\u064a\u0629 \u0627\u0644\u0645\u0631\u064a\u062d\u0629 \u0628\u0631\u0645\u062c\u064a\u0627\u064b -->\n    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js\"></script>\n    \n    <style>\n        body {\n            font-family: 'Tajawal', sans-serif;\n            background-color: #f4f7f6;\n            color: #1e293b;\n        }\n        .quran-hadith-font {\n            font-family: 'Amiri', serif;\n        }\n        /* \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0637\u0628\u0627\u0639\u0629 \u0628\u062d\u062c\u0645 A4 \u0628\u062f\u0642\u0629 \u0639\u0627\u0644\u064a\u0629 */\n        @media print {\n            @page {\n                size: A4 portrait;\n                margin: 10mm;\n            }\n            body {\n                background-color: #ffffff !important;\n                color: #000000 !important;\n                -webkit-print-color-adjust: exact !important;\n                print-color-adjust: exact !important;\n                font-size: 11pt;\n            }\n            .no-print {\n                display: none !important;\n            }\n            .a4-container {\n                width: 100% !important;\n                max-width: 100% !important;\n                box-shadow: none !important;\n                margin: 0 !important;\n                padding: 0 !important;\n                border: none !important;\n            }\n            .page-break-avoid {\n                break-inside: avoid;\n                page-break-inside: avoid;\n            }\n            .print-border {\n                border: 1px solid #cbd5e1 !important;\n            }\n            input[type=\"text\"] {\n                border-bottom: 1.5px dashed #000 !important;\n                background: transparent !important;\n            }\n        }\n        /* \u062a\u0623\u062b\u064a\u0631\u0627\u062a \u062a\u0641\u0627\u0639\u0644\u064a\u0629 */\n        .card-hover {\n            transition: transform 0.2s ease, box-shadow 0.2s ease;\n        }\n        .card-hover:hover {\n            transform: translateY(-2px);\n            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);\n        }\n        @keyframes popIn {\n            0% { transform: scale(0.8); opacity: 0; }\n            100% { transform: scale(1); opacity: 1; }\n        }\n        .animate-pop {\n            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;\n        }\n    </style>\n</head>\n<body class=\"pb-12\">\n\n    <!-- \u0634\u0631\u064a\u0637 \u0627\u0644\u062a\u062d\u0643\u0645 \u0627\u0644\u0639\u0644\u0648\u064a (\u0644\u0627 \u064a\u0638\u0647\u0631 \u0641\u064a \u0627\u0644\u0637\u0628\u0627\u0639\u0629) -->\n    <div class=\"no-print sticky top-0 z-50 bg-emerald-800 text-white shadow-lg px-4 py-3 mb-6\">\n        <div class=\"max-w-5xl mx-auto flex items-center justify-between gap-3\">\n            <div class=\"flex items-center gap-2\">\n                <span class=\"text-2xl\">\ud83c\udf1f</span>\n                <span class=\"font-bold text-lg\">\u0627\u0644\u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u062a\u0641\u0627\u0639\u0644\u064a\u0629 \u0627\u0644\u0634\u0627\u0645\u0644\u0629 - \u062d\u062f\u064a\u062b \u0634\u0643\u0631 \u0627\u0644\u0646\u0639\u0645\u0629</span>\n            </div>\n            \n            <!-- \u0632\u0631 \u0627\u0644\u0637\u0628\u0627\u0639\u0629 \u0627\u0644\u0645\u0641\u0639\u0644 -->\n            <div>\n                <button type=\"button\" id=\"print-btn\" onclick=\"triggerPrint()\" class=\"bg-white hover:bg-emerald-50 active:scale-95 text-emerald-900 font-extrabold py-2 px-5 rounded-xl text-sm transition shadow-md flex items-center gap-2 border-2 border-emerald-300 cursor-pointer\">\n                    <span>\ud83d\udda8\ufe0f</span>\n                    <span>\u0637\u0628\u0627\u0639\u0629 \u0627\u0644\u0635\u0641\u062d\u0629 (A4)</span>\n                </button>\n            </div>\n        </div>\n    </div>\n\n    <!-- \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062a\u0634\u062c\u064a\u0639 \u0627\u0644\u0645\u0646\u0628\u062b\u0642\u0629 -->\n    <div id=\"toast-container\" class=\"no-print fixed bottom-6 left-6 z-50 pointer-events-none\"></div>\n\n    <!-- \u0627\u0644\u062d\u0627\u0648\u064a\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0627\u0644\u0645\u0635\u0645\u0645\u0629 \u0628\u0645\u0642\u0627\u0633 A4 -->\n    <div class=\"a4-container max-w-[210mm] mx-auto bg-white shadow-2xl rounded-2xl overflow-hidden border border-slate-200 p-6 sm:p-8\">\n\n        <!-- \u0627\u0644\u062a\u0631\u0648\u064a\u0633\u0629 (\u0635\u0641\u062d\u0629 1) -->\n        <header class=\"bg-gradient-to-l from-emerald-700 to-teal-600 text-white rounded-xl p-5 mb-6 shadow-sm page-break-avoid\">\n            <div class=\"flex flex-col sm:flex-row justify-between items-center gap-4\">\n                <div>\n                    <div class=\"inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold mb-2\">\n                        \u0627\u0644\u0641\u0631\u0642\u0627\u0646 \u0627\u0644\u0639\u0627\u0644\u0645\u064a\u0629 | \u0625\u0633\u0644\u0627\u0645\u064a\u0627\u062a | \u0627\u0644\u0635\u0641 03\n                    </div>\n                    <h1 class=\"text-3xl sm:text-4xl font-extrabold tracking-wide\">\u062d\u064e\u062f\u0650\u064a\u062b\u064f \u0634\u064f\u0643\u0652\u0631\u0650 \u0627\u0644\u0646\u0650\u0651\u0639\u0652\u0645\u064e\u0629\u0650</h1>\n                </div>\n                <div class=\"bg-white/15 rounded-xl p-3 text-center border border-white/20\">\n                    <p class=\"text-xs text-emerald-100\">\u0627\u0644\u062d\u062c\u0645 \u0627\u0644\u0633\u0627\u0639\u064a \u0627\u0644\u0645\u0642\u062a\u0631\u062d \u0644\u0625\u062a\u0645\u0627\u0645 \u0627\u0644\u062f\u0631\u0633</p>\n                    <p class=\"text-xl font-bold mt-0.5\">100 \u062f</p>\n                </div>\n            </div>\n        </header>\n\n        <!-- \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0623\u0648\u0644: \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0648\u0627\u0644\u0645\u062e\u0631\u062c\u0627\u062a \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u064a\u0629 (\u0635\u0641\u062d\u0627\u062a 2 - 5) -->\n        <section class=\"mb-6 page-break-avoid\">\n            <h2 class=\"text-lg font-extrabold text-emerald-800 border-b-2 border-emerald-500 pb-1 mb-3 flex items-center gap-2\">\n                <span>\ud83c\udfaf</span> \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0648\u0627\u0644\u0645\u062e\u0631\u062c\u0627\u062a \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u064a\u0629 \u0644\u0644\u062f\u0631\u0633\n            </h2>\n            <div class=\"grid grid-cols-1 md:grid-cols-2 gap-3 text-sm\">\n                <!-- \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0645\u0639\u0631\u0641\u064a\u0629 -->\n                <div class=\"bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200 print-border\">\n                    <h3 class=\"font-bold text-emerald-900 mb-1.5 flex items-center gap-1\">\ud83d\udcd8 \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0645\u0639\u0631\u0641\u064a\u0629:</h3>\n                    <ul class=\"list-disc list-inside space-y-1 text-slate-700\">\n                        <li>\u0623\u0646 \u064a\u0633\u062a\u0646\u062a\u062c \u0627\u0644\u0637\u0627\u0644\u0628 \u0641\u0636\u0644 \u062d\u0645\u062f \u0627\u0644\u0644\u0647 \u0628\u0639\u062f \u0627\u0644\u0623\u0643\u0644 \u0648\u0627\u0644\u0634\u0631\u0628.</li>\n                        <li>\u0623\u0646 \u064a\u0630\u0643\u0631 \u0627\u0644\u0637\u0627\u0644\u0628 \u0646\u0635 \u0627\u0644\u062d\u062f\u064a\u062b \u0627\u0644\u0634\u0631\u064a\u0641 \u0627\u0644\u0630\u064a \u064a\u062f\u0644 \u0639\u0644\u0649 \u0631\u0636\u0627 \u0627\u0644\u0644\u0647 \u0639\u0646 \u0639\u0628\u062f\u0647 \u0627\u0644\u062d\u0627\u0645\u062f.</li>\n                    </ul>\n                </div>\n                <!-- \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0645\u0647\u0627\u0631\u064a\u0629 -->\n                <div class=\"bg-amber-50/70 p-3.5 rounded-xl border border-amber-200 print-border\">\n                    <h3 class=\"font-bold text-amber-900 mb-1.5 flex items-center gap-1\">\ud83d\udee0\ufe0f \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0645\u0647\u0627\u0631\u064a\u0629:</h3>\n                    <ul class=\"list-disc list-inside space-y-1 text-slate-700\">\n                        <li>\u0623\u0646 \u064a\u0637\u0628\u0642 \u0627\u0644\u0637\u0627\u0644\u0628 \u0633\u0644\u0648\u0643 \u062d\u0645\u062f \u0627\u0644\u0644\u0647 \u0628\u0639\u062f \u062a\u0646\u0627\u0648\u0644 \u0627\u0644\u0637\u0639\u0627\u0645 \u0648\u0627\u0644\u0634\u0631\u0627\u0628.</li>\n                        <li>\u0623\u0646 \u064a\u0634\u0627\u0631\u0643 \u0627\u0644\u0637\u0627\u0644\u0628 \u0641\u064a \u062a\u0645\u062b\u064a\u0644 \u0645\u0648\u0642\u0641 \u062a\u0637\u0628\u064a\u0642\u064a \u0644\u0642\u0648\u0644 \"\u0627\u0644\u062d\u0645\u062f \u0644\u0644\u0647\" \u0628\u0639\u062f \u0627\u0644\u0623\u0643\u0644 \u0623\u0648 \u0627\u0644\u0634\u0631\u0628.</li>\n                    </ul>\n                </div>\n                <!-- \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0648\u062c\u062f\u0627\u0646\u064a\u0629 -->\n                <div class=\"bg-sky-50/70 p-3.5 rounded-xl border border-sky-200 print-border\">\n                    <h3 class=\"font-bold text-sky-900 mb-1.5 flex items-center gap-1\">\u2764\ufe0f \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0648\u062c\u062f\u0627\u0646\u064a\u0629:</h3>\n                    <ul class=\"list-disc list-inside space-y-1 text-slate-700\">\n                        <li>\u0623\u0646 \u064a\u0638\u0647\u0631 \u0627\u0644\u0637\u0627\u0644\u0628 \u062a\u0642\u062f\u064a\u0631\u0647 \u0644\u0646\u0639\u0645\u0629 \u0627\u0644\u0637\u0639\u0627\u0645 \u0648\u0627\u0644\u0634\u0631\u0627\u0628 \u0645\u0646 \u062e\u0644\u0627\u0644 \u062d\u0645\u062f \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647\u0627.</li>\n                        <li>\u0623\u0646 \u064a\u062d\u0631\u0635 \u0627\u0644\u0637\u0627\u0644\u0628 \u0639\u0644\u0649 \u0634\u0643\u0631 \u0627\u0644\u0644\u0647 \u0641\u064a \u0643\u0644 \u062d\u0627\u0644 \u0627\u0642\u062a\u062f\u0627\u0621 \u0628\u0633\u0646\u0629 \u0627\u0644\u0646\u0628\u064a \ufdfa.</li>\n                    </ul>\n                </div>\n                <!-- \u0627\u0644\u0645\u062e\u0631\u062c\u0627\u062a \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u064a\u0629 -->\n                <div class=\"bg-purple-50/70 p-3.5 rounded-xl border border-purple-200 print-border\">\n                    <h3 class=\"font-bold text-purple-900 mb-1.5 flex items-center gap-1\">\ud83c\udf93 \u0627\u0644\u0645\u062e\u0631\u062c\u0627\u062a \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u064a\u0629 (\u0633\u064a\u0643\u0648\u0646 \u0627\u0644\u0637\u0627\u0644\u0628 \u0645\u062a\u0645\u0643\u0646\u0627\u064b \u0645\u0646):</h3>\n                    <ul class=\"list-disc list-inside space-y-1 text-slate-700\">\n                        <li>\u0623\u0646 \u064a\u062f\u0631\u0643 \u0627\u0644\u0645\u062a\u0639\u0644\u0645 \u0623\u0646 \u0634\u0643\u0631 \u0627\u0644\u0644\u0647 \u0639\u0644\u0649 \u0627\u0644\u0646\u0639\u0645 \u0633\u0628\u0628 \u0644\u0631\u0636\u0627\u0647 \u0633\u0628\u062d\u0627\u0646\u0647\u060c \u0648\u064a\u062d\u0631\u0635 \u0639\u0644\u0649 \u0630\u0644\u0643 \u0641\u064a \u0633\u0644\u0648\u0643\u0647 \u0627\u0644\u064a\u0648\u0645\u064a.</li>\n                        <li>\u0623\u0646 \u064a\u0642\u062a\u062f\u064a \u0627\u0644\u0645\u062a\u0639\u0644\u0645 \u0628\u0633\u0646\u0629 \u0627\u0644\u0646\u0628\u064a \ufdfa \u0641\u064a \u062d\u0645\u062f \u0627\u0644\u0644\u0647 \u0628\u0639\u062f \u0627\u0644\u0623\u0643\u0644 \u0648\u0627\u0644\u0634\u0631\u0628\u060c \u0648\u064a\u063a\u0631\u0633 \u0647\u0630\u0647 \u0627\u0644\u0639\u0627\u062f\u0629 \u0641\u064a \u062d\u064a\u0627\u062a\u0647.</li>\n                    </ul>\n                </div>\n            </div>\n        </section>\n\n        <!-- \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u062b\u0627\u0646\u064a: \u0627\u0644\u062a\u0645\u0647\u064a\u062f \u0648\u0633\u0624\u0627\u0644 \u0627\u0644\u062a\u0641\u0643\u064a\u0631 (\u0635\u0641\u062d\u0627\u062a 6 - 11) -->\n        <section class=\"mb-6 bg-amber-50 rounded-xl p-4 border border-amber-200 print-border page-break-avoid\">\n            <h2 class=\"text-lg font-extrabold text-amber-900 mb-2 flex items-center gap-2\">\n                <span>\ud83d\udca1</span> \u062a\u0645\u0647\u064a\u062f \u0648\u0633\u0624\u0627\u0644 \u0644\u0644\u062a\u0641\u0643\u064a\u0631\n            </h2>\n            <div class=\"space-y-2 text-sm text-slate-800\">\n                <p><strong class=\"text-amber-800\">\u0633\u0624\u0627\u0644:</strong> \u0647\u064e\u0644\u0652 \u062a\u064e\u0639\u0652\u0631\u0650\u0641\u064f\u0648\u0646\u064e \u0645\u064e\u0627\u0630\u064e\u0627 \u0646\u064e\u0642\u064f\u0648\u0644\u064f \u0639\u0650\u0646\u0652\u062f\u064e\u0645\u064e\u0627 \u0646\u064e\u0630\u0652\u0643\u064f\u0631\u064f \u0623\u064e\u062d\u064e\u062f\u064b\u0627 \u0645\u0650\u0646\u0652 \u0623\u064e\u0635\u0652\u062d\u064e\u0627\u0628\u0650 \u0627\u0644\u0646\u064e\u0651\u0628\u0650\u064a\u0650\u0651 \ufdfa\u061f</p>\n                <p><strong class=\"text-emerald-800\">\u0627\u0644\u0625\u062c\u0627\u0628\u0629:</strong> \u0646\u064e\u0642\u064f\u0648\u0644\u064f: <strong>\u0631\u064e\u0636\u0650\u064a\u064e \u0627\u0644\u0644\u064e\u0651\u0647\u064f \u0639\u064e\u0646\u0652\u0647\u064f</strong>\u060c \u0645\u064e\u062b\u064e\u0644\u064b\u0627:\n                    <span class=\"inline-block bg-white px-2 py-0.5 rounded border border-amber-300 mx-1\">\u0623\u064e\u0628\u064f\u0648 \u0628\u064e\u0643\u0652\u0631\u064d \u0627\u0644\u0635\u0650\u0651\u062f\u0650\u0651\u064a\u0642\u064f \u0631\u064e\u0636\u0650\u064a\u064e \u0627\u0644\u0644\u064e\u0651\u0647\u064f \u0639\u064e\u0646\u0652\u0647\u064f</span>\n                    <span class=\"inline-block bg-white px-2 py-0.5 rounded border border-amber-300 mx-1\">\u062d\u064e\u0641\u0652\u0635\u064e\u0629\u064f \u0628\u0650\u0646\u0652\u062a\u064f \u0639\u064f\u0645\u064e\u0631\u064e \u0631\u064e\u0636\u0650\u064a\u064e \u0627\u0644\u0644\u064e\u0651\u0647\u064f \u0639\u064e\u0646\u0652\u0647\u064e\u0627</span>\n                </p>\n                <div class=\"grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2 pt-2 border-t border-amber-200/70\">\n                    <div class=\"bg-white p-3 rounded-lg border border-amber-200\">\n                        <p class=\"font-bold text-emerald-800 mb-1\">\u0647\u064e\u0644\u0652 \u062a\u064e\u0639\u0652\u0631\u0650\u0641\u064f\u0648\u0646\u064e \u0645\u064e\u0639\u0652\u0646\u064e\u0649: \"\u0631\u064e\u0636\u0650\u064a\u064e \u0627\u0644\u0644\u064e\u0651\u0647\u064f \u0639\u064e\u0646\u0652\u0647\u064f\"\u061f</p>\n                        <p class=\"text-slate-700\">\u064a\u064e\u0639\u0652\u0646\u0650\u064a \u0623\u064e\u0646\u064e\u0651 \u0627\u0644\u0644\u064e\u0651\u0647\u064e \u0623\u064e\u062d\u064e\u0628\u064e\u0651\u0647\u064f \u0648\u064e\u0642\u064e\u0628\u0650\u0644\u064e \u0639\u064e\u0645\u064e\u0644\u064e\u0647\u064f \u0627\u0644\u0635\u064e\u0651\u0627\u0644\u0650\u062d\u064e \u0648\u064e\u0641\u064e\u0631\u0650\u062d\u064e \u0628\u0650\u0637\u064e\u0627\u0639\u064e\u0627\u062a\u0650\u0647\u0650 \u0643\u064e\u0627\u0644\u0635\u064e\u0651\u0644\u064e\u0627\u0629\u0650\u060c \u0648\u064e\u0627\u0644\u062f\u064f\u0651\u0639\u064e\u0627\u0621\u0650\u060c \u0648\u064e\u0627\u0644\u062a\u064e\u0651\u0633\u0652\u0628\u0650\u064a\u062d\u0650\u060c \u0648\u064e\u0628\u0650\u0631\u0650\u0651 \u0627\u0644\u0652\u0648\u064e\u0627\u0644\u0650\u062f\u064e\u064a\u0652\u0646\u0650...</p>\n                    </div>\n                    <div class=\"bg-white p-3 rounded-lg border border-amber-200\">\n                        <p class=\"font-bold text-emerald-800 mb-1\">\u0645\u064e\u0627 \u0646\u064e\u062a\u0650\u064a\u062c\u064e\u0629\u064f \u0631\u0650\u0636\u064e\u0649 \u0627\u0644\u0644\u064e\u0651\u0647\u0650\u061f (\u0645\u0646 \u0645\u0646\u0643\u0645 \u064a\u0631\u064a\u062f \u0646\u064a\u0644 \u0631\u0636\u0649 \u0627\u0644\u0644\u0647\u061f)</p>\n                        <div class=\"grid grid-cols-2 gap-1.5 text-xs font-bold text-slate-700 mt-1\">\n                            <span class=\"bg-emerald-50 p-1.5 rounded text-center border border-emerald-200\">\u2728 \u0633\u064e\u0639\u064e\u0627\u062f\u064e\u0629\u064c \u0641\u0650\u064a \u0627\u0644\u062f\u064f\u0651\u0646\u0652\u064a\u064e\u0627</span>\n                            <span class=\"bg-emerald-50 p-1.5 rounded text-center border border-emerald-200\">\ud83d\udd4a\ufe0f \u0637\u064f\u0645\u064e\u0623\u0652\u0646\u0650\u064a\u0646\u064e\u0629\u064c \u0641\u0650\u064a \u0627\u0644\u0652\u0642\u064e\u0644\u0652\u0628\u0650</span>\n                            <span class=\"bg-emerald-50 p-1.5 rounded text-center border border-emerald-200\">\ud83d\udee1\ufe0f \u0627\u0644\u0646\u064e\u0651\u062c\u064e\u0627\u0629\u064f \u0645\u0650\u0646\u064e \u0627\u0644\u0646\u064e\u0651\u0627\u0631\u0650</span>\n                            <span class=\"bg-emerald-50 p-1.5 rounded text-center border border-emerald-200\">\ud83c\udf34 \u0627\u0644\u0652\u062c\u064e\u0646\u064e\u0651\u0629\u064f \u0641\u0650\u064a \u0627\u0644\u0652\u0622\u062e\u0650\u0631\u064e\u0629\u0650</span>\n                        </div>\n                    </div>\n                </div>\n                <p class=\"text-center font-bold text-emerald-800 pt-1\">\n                    \"\u062a\u0639\u0627\u0644\u0648\u0627 \u0645\u0639\u064a \u0646\u064e\u062a\u064e\u0639\u064e\u0631\u064e\u0651\u0641\u064f \u0639\u064e\u0644\u064e\u0649 \u0639\u0650\u0628\u064e\u0627\u062f\u064e\u0629\u064d \u064a\u064e\u0633\u0650\u064a\u0631\u064e\u0629\u064d \u062c\u0650\u062f\u064b\u0651\u0627 \u0646\u064e\u0641\u0652\u0639\u064e\u0644\u064f\u0647\u064e\u0627 \u0643\u064f\u0644\u064e\u0651 \u064a\u064e\u0648\u0652\u0645\u064d \u0648\u064e\u0644\u064e\u0643\u0650\u0646\u064e\u0651\u0647\u064e\u0627 \u0633\u064e\u0628\u064e\u0628\u064c \u0641\u0650\u064a \u0631\u0650\u0636\u064e\u0649 \u0627\u0644\u0644\u064e\u0651\u0647\u0650 \u0639\u064e\u0646\u064e\u0651\u0627\"\n                </p>\n            </div>\n        </section>\n\n        <!-- \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u062b\u0627\u0644\u062b: \u0646\u0635 \u0627\u0644\u062d\u062f\u064a\u062b \u0627\u0644\u0646\u0628\u0648\u064a \u0627\u0644\u0634\u0631\u064a\u0641 (\u0635\u0641\u062d\u0629 12) -->\n        <section class=\"mb-6 page-break-avoid\">\n            <div class=\"bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white rounded-2xl p-6 text-center shadow-md relative overflow-hidden\">\n                <div class=\"inline-block bg-amber-400 text-slate-900 font-extrabold text-xs px-4 py-1 rounded-full mb-3\">\n                    \ud83d\udcdc \u0627\u0644\u062d\u062f\u064a\u062b \u0627\u0644\u0646\u0628\u0648\u064a \u0627\u0644\u0634\u0631\u064a\u0641\n                </div>\n                <p class=\"text-sm text-emerald-200 mb-2\">\u0642\u0627\u0644 \u0631\u0633\u0648\u0644 \u0627\u0644\u0644\u0647 \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645:</p>\n                <blockquote class=\"quran-hadith-font text-2xl sm:text-3xl font-bold leading-relaxed text-amber-200 my-2 px-2\">\n                    \u00ab\u0625\u0650\u0646\u064e\u0651 \u0627\u0644\u0644\u064e\u0651\u0647\u064e \u0644\u064e\u064a\u064e\u0631\u0652\u0636\u064e\u0649 \u0639\u064e\u0646\u0650 \u0627\u0644\u0652\u0639\u064e\u0628\u0652\u062f\u0650 \u0623\u064e\u0646\u0652 \u064a\u064e\u0623\u0652\u0643\u064f\u0644\u064e \u0627\u0644\u0623\u064e\u0643\u0652\u0644\u064e\u0629\u064e \u0641\u064e\u064a\u064e\u062d\u0652\u0645\u064e\u062f\u064e\u0647\u064f \u0639\u064e\u0644\u064e\u064a\u0652\u0647\u064e\u0627\u060c \u0623\u064e\u0648\u0652 \u064a\u064e\u0634\u0652\u0631\u064e\u0628\u064e \u0627\u0644\u0634\u064e\u0651\u0631\u0652\u0628\u064e\u0629\u064e \u0641\u064e\u064a\u064e\u062d\u0652\u0645\u064e\u062f\u064e\u0647\u064f \u0639\u064e\u0644\u064e\u064a\u0652\u0647\u064e\u0627\u00bb\n                </blockquote>\n                <p class=\"text-sm font-bold text-emerald-100 mt-3\">\n                    \u0631\u064e\u0648\u064e\u0627\u0647\u064f \u0645\u064f\u0633\u0652\u0644\u0650\u0645\u064c \u0639\u064e\u0646\u0652 \u0623\u064e\u0646\u064e\u0633\u0650 \u0628\u0652\u0646\u0650 \u0645\u064e\u0627\u0644\u0650\u0643\u064d \u0631\u064e\u0636\u0650\u064a\u064e \u0627\u0644\u0644\u064e\u0651\u0647\u064f \u0639\u064e\u0646\u0652\u0647\u064f\n                </p>\n                <button onclick=\"encourage('\u0645\u0627 \u0634\u0627\u0621 \u0627\u0644\u0644\u0647! \u0642\u0631\u0627\u0621\u0629 \u0631\u0627\u0626\u0639\u0629 \u0644\u0644\u062d\u062f\u064a\u062b \u0627\u0644\u0634\u0631\u064a\u0641!')\" class=\"no-print mt-3 bg-white/20 hover:bg-white/30 text-white text-xs font-bold py-1.5 px-4 rounded-full transition\">\n                    \ud83d\udd0a \u0627\u0636\u063a\u0637 \u0628\u0639\u062f \u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u062d\u062f\u064a\u062b \u0644\u0644\u062a\u0634\u062c\u064a\u0639\n                </button>\n            </div>\n        </section>\n\n        <!-- \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0631\u0627\u0628\u0639: \u0634\u0631\u062d \u0627\u0644\u0645\u0641\u0631\u062f\u0627\u062a (\u0635\u0641\u062d\u0627\u062a 13 - 15) -->\n        <section class=\"mb-6 page-break-avoid\">\n            <h2 class=\"text-lg font-extrabold text-emerald-800 border-b-2 border-emerald-500 pb-1 mb-3 flex items-center gap-2\">\n                <span>\ud83d\udcd6</span> \u0634\u0631\u062d \u0627\u0644\u0645\u0641\u0631\u062f\u0627\u062a\n            </h2>\n            <div class=\"grid grid-cols-1 sm:grid-cols-3 gap-3\">\n                <div class=\"bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center card-hover print-border\">\n                    <div class=\"text-2xl mb-1\">\ud83c\udf4e</div>\n                    <h3 class=\"font-extrabold text-emerald-800 text-base\">\u0627\u0644\u0623\u064e\u0643\u0652\u0644\u064e\u0629\u064f</h3>\n                    <p class=\"text-sm text-slate-700 mt-1\">\u0644\u064f\u0642\u0652\u0645\u064e\u0629\u064c \u0646\u064e\u0623\u0652\u0643\u064f\u0644\u064f\u0647\u064e\u0627.</p>\n                </div>\n                <div class=\"bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center card-hover print-border\">\n                    <div class=\"text-2xl mb-1\">\ud83e\udd5b</div>\n                    <h3 class=\"font-extrabold text-emerald-800 text-base\">\u0627\u0644\u0634\u064e\u0651\u0631\u0652\u0628\u064e\u0629\u064f</h3>\n                    <p class=\"text-sm text-slate-700 mt-1\">\u062c\u064f\u0631\u0652\u0639\u064e\u0629\u064f \u0645\u064e\u0627\u0621\u064d \u0623\u064e\u0648\u0652 \u0644\u064e\u0628\u064e\u0646\u064d \u0646\u064e\u0634\u0652\u0631\u064e\u0628\u064f\u0647\u064e\u0627.</p>\n                </div>\n                <div class=\"bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center card-hover print-border\">\n                    <div class=\"text-2xl mb-1\">\ud83e\udd32</div>\n                    <h3 class=\"font-extrabold text-emerald-800 text-base\">\u0641\u064e\u064a\u064e\u062d\u0652\u0645\u064e\u062f\u064e\u0647\u064f \u0639\u064e\u0644\u064e\u064a\u0652\u0647\u064e\u0627</h3>\n                    <p class=\"text-sm text-slate-700 mt-1\">\u0623\u064e\u064a\u0652 \u064a\u064e\u0642\u064f\u0648\u0644\u064f \"\u0627\u0644\u0652\u062d\u064e\u0645\u0652\u062f\u064f \u0644\u0650\u0644\u064e\u0651\u0647\u0650\" \u0628\u064e\u0639\u0652\u062f\u064e \u0627\u0644\u0623\u064e\u0643\u0652\u0644\u0650 \u0623\u064e\u0648\u0650 \u0627\u0644\u0634\u064f\u0651\u0631\u0652\u0628\u0650.</p>\n                </div>\n            </div>\n        </section>\n\n        <!-- \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u062e\u0627\u0645\u0633: \u0634\u0631\u062d \u0627\u0644\u062d\u062f\u064a\u062b \u0627\u0644\u0634\u0631\u064a\u0641 \u0648\u062f\u0639\u0627\u0621 \u0627\u0644\u0623\u0643\u0644 (\u0635\u0641\u062d\u0627\u062a 16 - 24) -->\n        <section class=\"mb-6 grid grid-cols-1 md:grid-cols-2 gap-4 page-break-avoid\">\n            <!-- \u0634\u0631\u062d \u0627\u0644\u062d\u062f\u064a\u062b -->\n            <div class=\"bg-sky-50/60 p-4 rounded-xl border border-sky-200 print-border\">\n                <h2 class=\"text-base font-extrabold text-sky-900 border-b border-sky-200 pb-1.5 mb-2.5 flex items-center gap-1.5\">\n                    <span>\u2728</span> \u0634\u064e\u0631\u0652\u062d\u064f \u0627\u0644\u062d\u064e\u062f\u0650\u064a\u062b\u0650 \u0627\u0644\u0634\u064e\u0651\u0631\u0650\u064a\u0641\u0650\n                </h2>\n                <ul class=\"space-y-2 text-sm text-slate-800 list-disc list-inside leading-relaxed\">\n                    <li>\u0641\u064e\u0641\u0650\u064a \u0647\u064e\u0630\u064e\u0627 \u0627\u0644\u062d\u064e\u062f\u0650\u064a\u062b\u0650\u060c \u064a\u064f\u062e\u0652\u0628\u0650\u0631\u064f\u0646\u064e\u0627 \u0627\u0644\u0646\u064e\u0651\u0628\u0650\u064a\u064f\u0651 \ufdfa \u0623\u064e\u0646\u064e\u0651 \u0627\u0644\u0644\u064e\u0651\u0647\u064e \u062a\u064e\u0639\u064e\u0627\u0644\u064e\u0649 \u064a\u064e\u0631\u0652\u0636\u064e\u0649 \u0648\u064e\u064a\u064f\u062d\u0650\u0628\u064f\u0651 \u0627\u0644\u0639\u064e\u0628\u0652\u062f\u064e \u0625\u0650\u0630\u064e\u0627 \u0642\u064e\u0627\u0644\u064e <strong>\u0627\u0644\u0652\u062d\u064e\u0645\u0652\u062f\u064f \u0644\u0650\u0644\u064e\u0651\u0647\u0650</strong> \u0628\u064e\u0639\u0652\u062f\u064e \u0627\u0644\u0637\u064e\u0651\u0639\u064e\u0627\u0645\u0650 \u0623\u064e\u0648\u0650 \u0627\u0644\u0634\u064e\u0651\u0631\u064e\u0627\u0628\u0650.</li>\n                    <li>\u0639\u0650\u0628\u064e\u0627\u0631\u064e\u0629\u064f <strong>\u0627\u0644\u0652\u062d\u064e\u0645\u0652\u062f\u064f \u0644\u0650\u0644\u064e\u0651\u0647\u0650</strong> \u0639\u0650\u0628\u064e\u0627\u062f\u064e\u0629\u064c \u064a\u064e\u0633\u0650\u064a\u0631\u064e\u0629\u064c \u0646\u064e\u0642\u064f\u0648\u0644\u064f\u0647\u064e\u0627 \u0628\u0650\u0633\u064f\u0647\u064f\u0648\u0644\u064e\u0629\u064d\u060c \u0648\u064e\u0644\u064e\u0643\u0650\u0646\u064e\u0651\u0647\u064e\u0627 \u0639\u0650\u0646\u0652\u062f\u064e \u0627\u0644\u0644\u064e\u0651\u0647\u0650 \u0639\u064e\u0638\u0650\u064a\u0645\u064e\u0629\u064c.</li>\n                    <li><strong>\u0645\u064e\u0639\u0652\u0646\u064e\u0649 \u0623\u064e\u0646\u0652 \u064a\u064e\u0631\u0652\u0636\u064e\u0649 \u0627\u0644\u0644\u064e\u0651\u0647\u064f \u0639\u064e\u0646\u0650 \u0627\u0644\u0639\u064e\u0628\u0652\u062f\u0650:</strong> \u0623\u064e\u0646\u0652 \u064a\u064f\u062d\u0650\u0628\u064e\u0651\u0647\u064f\u060c \u0648\u064e\u064a\u064e\u0642\u0652\u0628\u064e\u0644\u064e \u0639\u064e\u0645\u064e\u0644\u064e\u0647\u064f\u060c \u0648\u064e\u064a\u064f\u0633\u0652\u0639\u0650\u062f\u064e\u0647\u064f \u0641\u0650\u064a \u0627\u0644\u062f\u064f\u0651\u0646\u0652\u064a\u064e\u0627 \u0648\u064e\u0627\u0644\u0622\u062e\u0650\u0631\u064e\u0629\u0650.</li>\n                    <li><strong>\u0645\u064e\u0646\u0652 \u0631\u064e\u0636\u0650\u064a\u064e \u0627\u0644\u0644\u064e\u0651\u0647\u064f \u0639\u064e\u0646\u0652\u0647\u064f:</strong> \u0623\u064e\u0639\u0652\u0637\u064e\u0627\u0647\u064f \u0627\u0644\u0633\u064e\u0651\u0639\u064e\u0627\u062f\u064e\u0629\u064e \u0648\u064e\u0627\u0644\u0637\u064f\u0651\u0645\u064e\u0623\u0652\u0646\u0650\u064a\u0646\u064e\u0629\u064e \u0641\u0650\u064a \u0627\u0644\u062f\u064f\u0651\u0646\u0652\u064a\u064e\u0627\u060c \u0648\u064e\u0623\u064e\u062f\u0652\u062e\u064e\u0644\u064e\u0647\u064f \u0627\u0644\u0652\u062c\u064e\u0646\u064e\u0651\u0629\u064e \u0641\u0650\u064a \u0627\u0644\u0622\u062e\u0650\u0631\u064e\u0629\u0650\u060c \u0648\u064e\u0646\u064e\u062c\u064e\u0651\u0627\u0647\u064f \u0645\u0650\u0646\u064e \u0627\u0644\u0646\u064e\u0651\u0627\u0631\u0650.</li>\n                    <li class=\"font-bold text-emerald-800\">\u0625\u0650\u0630\u064b\u0627\u060c \u0628\u064e\u0639\u0652\u062f\u064e \u0643\u064f\u0644\u0650\u0651 \u0623\u064e\u0643\u0652\u0644\u064e\u0629\u064d \u0623\u064e\u0648\u0652 \u0634\u064e\u0631\u0652\u0628\u064e\u0629\u064d\u060c \u0644\u064e\u0627 \u062a\u064e\u0646\u0652\u0633\u064e \u0623\u064e\u0646\u0652 \u062a\u064e\u0642\u064f\u0648\u0644\u064e: \"\u0627\u0644\u0652\u062d\u064e\u0645\u0652\u062f\u064f \u0644\u0650\u0644\u064e\u0651\u0647\u0650\".</li>\n                </ul>\n            </div>\n\n            <!-- \u062f\u0639\u0627\u0621 \u0627\u0644\u0623\u0643\u0644 \u0648\u0634\u0631\u062d\u0647 -->\n            <div class=\"bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 print-border flex flex-col justify-between\">\n                <div>\n                    <h2 class=\"text-base font-extrabold text-emerald-900 border-b border-emerald-200 pb-1.5 mb-2.5 flex items-center gap-1.5\">\n                        <span>\ud83e\udd32</span> \u062f\u064f\u0639\u064e\u0627\u0621\u064f \u0627\u0644\u0623\u064e\u0643\u0652\u0644\u0650 \u0648\u064e\u0634\u064e\u0631\u0652\u062d\u064f \u0645\u064e\u0639\u0652\u0646\u064e\u0627\u0647\u064f\n                    </h2>\n                    <div class=\"bg-white p-3 rounded-lg border border-emerald-300 text-center mb-3 shadow-xs\">\n                        <p class=\"quran-hadith-font text-lg font-bold text-emerald-900\">\n                            \u00ab\u0627\u0644\u062d\u064e\u0645\u0652\u062f\u064f \u0644\u0650\u0644\u064e\u0651\u0647\u0650 \u0627\u0644\u064e\u0651\u0630\u0650\u064a \u0623\u064e\u0637\u0652\u0639\u064e\u0645\u064e\u0646\u0650\u064a \u0647\u064e\u0630\u064e\u0627\u060c \u0648\u064e\u0631\u064e\u0632\u064e\u0642\u064e\u0646\u0650\u064a\u0647\u0650 \u0645\u0650\u0646\u0652 \u063a\u064e\u064a\u0652\u0631\u0650 \u062d\u064e\u0648\u0652\u0644\u064d \u0645\u0650\u0646\u0650\u0651\u064a \u0648\u064e\u0644\u064e\u0627 \u0642\u064f\u0648\u064e\u0651\u0629\u064d\u00bb\n                        </p>\n                    </div>\n                    <h3 class=\"text-xs font-bold text-emerald-800 mb-1.5\">\u0634\u064e\u0631\u0652\u062d\u064f \u0645\u064e\u0639\u0652\u0646\u064e\u0649 \u0627\u0644\u062f\u064f\u0651\u0639\u064e\u0627\u0621\u0650:</h3>\n                    <ul class=\"space-y-1.5 text-sm text-slate-800\">\n                        <li><strong class=\"text-emerald-800\">\u2022 \u0627\u0644\u062d\u064e\u0645\u0652\u062f\u064f \u0644\u0650\u0644\u064e\u0651\u0647\u0650:</strong> \u0634\u064f\u0643\u0652\u0631\u064f \u0627\u0644\u0644\u064e\u0651\u0647\u0650 \u0639\u064e\u0644\u064e\u0649 \u0646\u0650\u0639\u0652\u0645\u064e\u0629\u0650 \u0627\u0644\u0637\u064e\u0651\u0639\u064e\u0627\u0645\u0650.</li>\n                        <li><strong class=\"text-emerald-800\">\u2022 \u0631\u064e\u0632\u064e\u0642\u064e\u0646\u0650\u064a\u0647\u0650:</strong> \u0627\u0644\u0644\u064e\u0651\u0647\u064f \u0647\u064f\u0648\u064e \u0627\u0644\u064e\u0651\u0630\u0650\u064a \u0623\u064e\u0639\u0652\u0637\u064e\u0627\u0646\u064e\u0627 \u0647\u064e\u0630\u064e\u0627 \u0627\u0644\u0637\u064e\u0651\u0639\u064e\u0627\u0645\u064e.</li>\n                        <li><strong class=\"text-emerald-800\">\u2022 \u0645\u0650\u0646\u0652 \u063a\u064e\u064a\u0652\u0631\u0650 \u062d\u064e\u0648\u0652\u0644\u064d \u0648\u064e\u0644\u064e\u0627 \u0642\u064f\u0648\u064e\u0651\u0629\u064d:</strong> \u0646\u064e\u062d\u0652\u0646\u064f \u0644\u064e\u0627 \u0646\u064e\u0642\u0652\u062f\u0650\u0631\u064f \u0639\u064e\u0644\u064e\u0649 \u0634\u064e\u064a\u0652\u0621\u064d \u0625\u0650\u0644\u064e\u0651\u0627 \u0628\u0650\u0642\u064f\u062f\u0652\u0631\u064e\u0629\u0650 \u0627\u0644\u0644\u064e\u0651\u0647\u0650.</li>\n                    </ul>\n                </div>\n                <button onclick=\"encourage('\u0623\u062d\u0633\u0646\u062a! \u062d\u0641\u0638 \u0627\u0644\u062f\u0639\u0627\u0621 \u0648\u0627\u0644\u0639\u0645\u0644 \u0628\u0647 \u0645\u0646 \u0633\u0646\u0646 \u0627\u0644\u0646\u0628\u064a \ufdfa')\" class=\"no-print mt-3 w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-1.5 rounded-lg transition\">\n                    \ud83c\udf1f \u062d\u0641\u0638\u062a \u0627\u0644\u062f\u0639\u0627\u0621!\n                </button>\n            </div>\n        </section>\n\n        <!-- \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0633\u0627\u062f\u0633: \u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629 \u0648\u0627\u0644\u062f\u0644\u064a\u0644 \u0627\u0644\u0642\u0631\u0622\u0646\u064a (\u0635\u0641\u062d\u0627\u062a 25 - 28) -->\n        <section class=\"mb-6 page-break-avoid\">\n            <h2 class=\"text-lg font-extrabold text-emerald-800 border-b-2 border-emerald-500 pb-1 mb-3 flex items-center gap-2\">\n                <span>\u2696\ufe0f</span> \u0623\u062b\u0631 \u0634\u0643\u0631 \u0627\u0644\u0644\u0647 \u062a\u0639\u0627\u0644\u0649 \u0648\u062a\u0631\u0643\u0647\n            </h2>\n            <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4 mb-3\">\n                <!-- \u0645\u0627\u0630\u0627 \u0644\u0648 \u0644\u0645 \u0646\u062d\u0645\u062f \u0627\u0644\u0644\u0647 -->\n                <div class=\"bg-rose-50/70 p-4 rounded-xl border border-rose-200 print-border\">\n                    <h3 class=\"font-bold text-rose-900 mb-2 flex items-center gap-1.5\">\n                        <span>\u26a0\ufe0f</span> \u0645\u064e\u0627\u0630\u064e\u0627 \u0644\u064e\u0648\u0652 \u0644\u064e\u0645\u0652 \u0646\u064e\u062d\u0652\u0645\u064e\u062f\u0650 \u0627\u0644\u0644\u064e\u0651\u0647\u064e \u0628\u064e\u0639\u0652\u062f\u064e \u0627\u0644\u0623\u064e\u0643\u0652\u0644\u0650 \u0623\u064e\u0648\u0650 \u0627\u0644\u0634\u064f\u0651\u0631\u0652\u0628\u0650\u061f\n                    </h3>\n                    <p class=\"text-sm text-slate-800 leading-relaxed mb-2\">\n                        \u0625\u0650\u0630\u064e\u0627 \u0646\u064e\u0633\u0650\u064a\u0646\u064e\u0627 \u0623\u064e\u0646\u0652 \u0646\u064e\u062d\u0652\u0645\u064e\u062f\u064e \u0627\u0644\u0644\u064e\u0651\u0647\u064e \u0628\u064e\u0639\u0652\u062f\u064e \u0627\u0644\u0637\u064e\u0651\u0639\u064e\u0627\u0645\u0650 \u0623\u064e\u0648\u0650 \u0627\u0644\u0634\u064e\u0651\u0631\u064e\u0627\u0628\u0650\u060c \u0641\u064e\u0642\u064e\u062f\u0652 \u0646\u064e\u0633\u0650\u064a\u0646\u064e\u0627 \u0634\u064f\u0643\u0652\u0631\u064e \u0627\u0644\u0645\u064f\u0646\u0652\u0639\u0650\u0645\u0650 \u0633\u064f\u0628\u0652\u062d\u064e\u0627\u0646\u064e\u0647\u064f\u060c \u0648\u0647\u064e\u0630\u064e\u0627 \u064a\u064f\u0639\u064e\u062f\u064f\u0651 <strong>\u0633\u064f\u0648\u0621\u064e \u0623\u064e\u062f\u064e\u0628\u064d \u0645\u064e\u0639\u064e \u0627\u0644\u0644\u064e\u0651\u0647\u0650 \u062a\u064e\u0639\u064e\u0627\u0644\u064e\u0649</strong>.\n                    </p>\n                    <p class=\"text-sm font-bold text-rose-800\">\u0645\u064e\u0646\u0652 \u0644\u064e\u0627 \u064a\u064e\u0634\u0652\u0643\u064f\u0631\u064f \u0627\u0644\u0644\u064e\u0651\u0647\u064e\u060c \u0642\u064e\u062f\u0652 \u064a\u064f\u062d\u0652\u0631\u064e\u0645\u064f \u0645\u0650\u0646\u0652:</p>\n                    <div class=\"flex flex-wrap gap-1.5 mt-1.5 text-xs font-bold text-rose-900\">\n                        <span class=\"bg-white px-2.5 py-1 rounded border border-rose-200\">\u0631\u0650\u0636\u064e\u0649 \u0627\u0644\u0644\u064e\u0651\u0647\u0650</span>\n                        <span class=\"bg-white px-2.5 py-1 rounded border border-rose-200\">\u0632\u0650\u064a\u064e\u0627\u062f\u064e\u0629\u0650 \u0627\u0644\u0646\u0650\u0651\u0639\u0652\u0645\u064e\u0629\u0650</span>\n                        <span class=\"bg-white px-2.5 py-1 rounded border border-rose-200\">\u0627\u0644\u062e\u064e\u064a\u0652\u0631\u0650 \u0641\u0650\u064a \u0627\u0644\u062d\u064e\u064a\u064e\u0627\u0629\u0650</span>\n                    </div>\n                </div>\n\n                <!-- \u0623\u0645\u0627 \u0645\u0646 \u064a\u062d\u0645\u062f \u0627\u0644\u0644\u0647 -->\n                <div class=\"bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 print-border\">\n                    <h3 class=\"font-bold text-emerald-900 mb-2 flex items-center gap-1.5\">\n                        <span>\ud83c\udf1f</span> \u0623\u064e\u0645\u064e\u0651\u0627 \u0645\u064e\u0646\u0652 \u064a\u064e\u062d\u0652\u0645\u064e\u062f\u064f \u0627\u0644\u0644\u064e\u0651\u0647\u064e:\n                    </h3>\n                    <ul class=\"grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-bold text-emerald-900 mt-3\">\n                        <li class=\"bg-white p-2.5 rounded-lg border border-emerald-200 flex items-center gap-2\">\u2764\ufe0f \u064a\u064f\u062d\u0650\u0628\u064f\u0651\u0647\u064f \u0627\u0644\u0644\u064e\u0651\u0647\u064f</li>\n                        <li class=\"bg-white p-2.5 rounded-lg border border-emerald-200 flex items-center gap-2\">\ud83d\ude0a \u064a\u064e\u0631\u0652\u0636\u064e\u0649 \u0639\u064e\u0646\u0652\u0647\u064f</li>\n                        <li class=\"bg-white p-2.5 rounded-lg border border-emerald-200 flex items-center gap-2\">\ud83d\udcc8 \u064a\u064f\u0632\u0650\u064a\u062f\u064f\u0647\u064f \u0645\u0650\u0646\u0652 \u0646\u0650\u0639\u064e\u0645\u0650\u0647\u0650</li>\n                        <li class=\"bg-white p-2.5 rounded-lg border border-emerald-200 flex items-center gap-2\">\u2728 \u064a\u064f\u0633\u0652\u0639\u0650\u062f\u064f\u0647\u064f \u0641\u0650\u064a \u0627\u0644\u062f\u064f\u0651\u0646\u0652\u064a\u064e\u0627 \u0648\u064e\u0627\u0644\u0622\u062e\u0650\u0631\u064e\u0629\u0650</li>\n                    </ul>\n                </div>\n            </div>\n\n            <!-- \u0627\u0644\u062f\u0644\u064a\u0644 \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 -->\n            <div class=\"bg-amber-100/70 border-r-4 border-amber-500 p-3.5 rounded-lg text-center print-border\">\n                <span class=\"text-xs font-extrabold text-amber-900 block mb-1\">\ud83d\udcd6 \u0627\u0644\u062f\u064e\u0651\u0644\u0650\u064a\u0644\u064f \u0645\u0650\u0646\u064e \u0627\u0644\u0642\u064f\u0631\u0652\u0622\u0646\u0650 \u0627\u0644\u0643\u064e\u0631\u0650\u064a\u0645\u0650:</span>\n                <p class=\"quran-hadith-font text-xl font-bold text-slate-900\">\n                    \u0642\u064e\u0627\u0644\u064e \u0627\u0644\u0644\u064e\u0651\u0647\u064f \u062a\u064e\u0639\u064e\u0627\u0644\u064e\u0649: \ufd3f\u0644\u064e\u0626\u0650\u0646 \u0634\u064e\u0643\u064e\u0631\u0652\u062a\u064f\u0645\u0652 \u0644\u064e\u0623\u064e\u0632\u0650\u064a\u062f\u064e\u0646\u064e\u0651\u0643\u064f\u0645\u0652 \u06d6 \u0648\u064e\u0644\u064e\u0626\u0650\u0646 \u0643\u064e\u0641\u064e\u0631\u0652\u062a\u064f\u0645\u0652 \u0625\u0650\u0646\u064e\u0651 \u0639\u064e\u0630\u064e\u0627\u0628\u0650\u064a \u0644\u064e\u0634\u064e\u062f\u0650\u064a\u062f\u064c\ufd3e\n                </p>\n            </div>\n        </section>\n\n        <!-- \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0633\u0627\u0628\u0639: \u0645\u0627\u0630\u0627 \u064a\u0639\u0644\u0645\u0646\u064a \u0647\u0630\u0627 \u0627\u0644\u062d\u062f\u064a\u062b \u0648\u0627\u0644\u0639\u0647\u062f \u0627\u0644\u062c\u0645\u0627\u0639\u064a (\u0635\u0641\u062d\u0627\u062a 29 - 32) -->\n        <section class=\"mb-6 grid grid-cols-1 md:grid-cols-2 gap-4 page-break-avoid\">\n            <div class=\"bg-indigo-50/60 p-4 rounded-xl border border-indigo-200 print-border\">\n                <h2 class=\"text-base font-extrabold text-indigo-900 mb-2 flex items-center gap-1.5\">\n                    <span>\ud83d\udc8e</span> \u0645\u064e\u0627\u0630\u064e\u0627 \u064a\u064f\u0639\u064e\u0644\u0650\u0651\u0645\u064f\u0646\u0650\u064a \u0647\u064e\u0630\u064e\u0627 \u0627\u0644\u062d\u064e\u062f\u0650\u064a\u062b\u064f\u061f\n                </h2>\n                <ul class=\"space-y-2 text-sm text-slate-800 list-disc list-inside leading-relaxed\">\n                    <li>\u0623\u064e\u0646\u064e\u0651 \u0627\u0644\u0644\u064e\u0651\u0647\u064e \u0625\u0650\u0630\u064e\u0627 \u0631\u064e\u0636\u0650\u064a\u064e \u0639\u064e\u0646\u0652 \u0639\u064e\u0628\u0652\u062f\u064d\u060c \u0631\u064e\u0632\u064e\u0642\u064e\u0647\u064f \u0627\u0644\u0633\u064e\u0651\u0639\u064e\u0627\u062f\u064e\u0629\u064e \u0648\u064e\u0627\u0644\u0646\u064e\u0651\u0639\u0650\u064a\u0645\u064e \u0641\u0650\u064a \u0627\u0644\u062f\u064f\u0651\u0646\u0652\u064a\u064e\u0627\u060c \u0648\u064e\u0623\u064e\u0639\u064e\u062f\u064e\u0651 \u0644\u064e\u0647\u064f \u0627\u0644\u062c\u064e\u0646\u064e\u0651\u0629\u064e \u0641\u0650\u064a \u0627\u0644\u0622\u062e\u0650\u0631\u064e\u0629\u0650.</li>\n                    <li>\u0623\u064e\u0646\u064e\u0651 \u0645\u064e\u0646\u0652 \u0623\u064e\u0631\u064e\u0627\u062f\u064e \u0631\u0650\u0636\u064e\u0649 \u0627\u0644\u0644\u064e\u0651\u0647\u0650\u060c \u0641\u064e\u0644\u0652\u064a\u064f\u062f\u064e\u0627\u0648\u0650\u0645\u0652 \u0639\u064e\u0644\u064e\u0649 \u062d\u064e\u0645\u0652\u062f\u0650\u0647\u0650 \u0628\u064e\u0639\u0652\u062f\u064e \u0627\u0644\u0623\u064e\u0643\u0652\u0644\u0650 \u0648\u064e\u0627\u0644\u0634\u064f\u0651\u0631\u0652\u0628\u0650\u060c \u0641\u064e\u0625\u0650\u0646\u064e\u0651\u0647\u064f \u0639\u064e\u0645\u064e\u0644\u064c \u064a\u064e\u0633\u0650\u064a\u0631\u064c \u0648\u064e\u0623\u064e\u062c\u0652\u0631\u064f\u0647\u064f \u0639\u064e\u0638\u0650\u064a\u0645\u064c.</li>\n                </ul>\n            </div>\n\n            <div class=\"bg-teal-50/70 p-4 rounded-xl border-2 border-teal-400 print-border flex flex-col justify-between\">\n                <div>\n                    <h2 class=\"text-base font-extrabold text-teal-900 mb-2 flex items-center gap-1.5\">\n                        <span>\ud83e\udd1d</span> \u0627\u0644\u0639\u064e\u0647\u0652\u062f\u064f \u0627\u0644\u062c\u064e\u0645\u064e\u0627\u0639\u0650\u064a\u064f\u0651\n                    </h2>\n                    <p class=\"text-sm font-bold text-slate-800 leading-relaxed\">\n                        \u0639\u064e\u0644\u064e\u064a\u0652\u0646\u064e\u0627 \u0623\u064e\u0646\u0652 \u0646\u064f\u0639\u064e\u0627\u0647\u0650\u062f\u064e \u0623\u064e\u0646\u0652\u0641\u064f\u0633\u064e\u0646\u064e\u0627 \u0639\u064e\u0644\u064e\u0649 \u0642\u064e\u0648\u0652\u0644\u0650 \u0647\u064e\u0630\u064e\u0627 \u0627\u0644\u062f\u064f\u0651\u0639\u064e\u0627\u0621\u0650 \u0628\u064e\u0639\u0652\u062f\u064e \u0643\u064f\u0644\u0650\u0651 \u0623\u064e\u0643\u0652\u0644\u064d \u0623\u064e\u0648\u0652 \u0634\u064f\u0631\u0652\u0628\u064d \u0644\u0650\u0646\u064e\u0646\u064e\u0627\u0644\u064e \u0631\u0650\u0636\u064e\u0649 \u0627\u0644\u0644\u064e\u0651\u0647\u0650 \u0648\u064e\u0646\u0650\u0639\u064e\u0645\u064e\u0647\u064f \u0641\u0650\u064a \u0627\u0644\u062f\u064f\u0651\u0646\u0652\u064a\u064e\u0627 \u0648\u064e\u0627\u0644\u0622\u062e\u0650\u0631\u064e\u0629\u0650.\n                    </p>\n                </div>\n                <button onclick=\"pledgeAction()\" id=\"pledge-btn\" class=\"no-print mt-3 bg-teal-600 hover:bg-teal-500 text-white font-bold py-2 px-4 rounded-lg text-sm transition shadow\">\n                    \u270b \u0623\u064f\u0639\u064e\u0627\u0647\u0650\u062f\u064f \u0627\u0644\u0644\u064e\u0651\u0647\u064e \u0639\u064e\u0644\u064e\u0649 \u0630\u064e\u0644\u0650\u0643\u064e\n                </button>\n            </div>\n        </section>\n\n        <!-- \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u062b\u0627\u0645\u0646: \u0641\u0644\u0646\u062e\u062a\u0628\u0631 \u0645\u0639\u0644\u0648\u0645\u0627\u062a\u0646\u0627 - \u062a\u0645\u0627\u0631\u064a\u0646 \u062a\u0641\u0627\u0639\u0644\u064a\u0629 \u0648\u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u0637\u0628\u0627\u0639\u0629 (\u0635\u0641\u062d\u0627\u062a 33 - 37) -->\n        <section class=\"mb-6 bg-slate-50 p-5 rounded-2xl border-2 border-slate-300 print-border page-break-avoid\">\n            <div class=\"flex items-center justify-between border-b-2 border-slate-300 pb-2 mb-4\">\n                <h2 class=\"text-lg font-extrabold text-slate-800 flex items-center gap-2\">\n                    <span>\ud83d\udcdd</span> \u0641\u064e\u0644\u0652\u0646\u064e\u062e\u0652\u062a\u064e\u0628\u0650\u0631\u0652 \u0645\u064e\u0639\u0652\u0644\u064f\u0648\u0645\u064e\u0627\u062a\u0650\u0646\u064e\u0627\n                </h2>\n                <button onclick=\"resetQuiz()\" class=\"no-print text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-1 px-3 rounded-lg transition\">\n                    \ud83d\udd04 \u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629\n                </button>\n            </div>\n\n            <!-- \u0623\u0648\u0644\u0627\u064b: \u0627\u062e\u062a\u0631 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629 (\u0635\u0641\u062d\u0627\u062a 34 - 35) -->\n            <div class=\"mb-5\">\n                <h3 class=\"font-bold text-emerald-800 text-sm mb-2.5\">\u0623\u0648\u0644\u0627\u064b: \u0627\u062e\u062a\u0631 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629:</h3>\n                <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4\">\n                    <!-- \u0633\u0624\u0627\u0644 1 -->\n                    <div class=\"bg-white p-3.5 rounded-xl border border-slate-200 print-border\">\n                        <p class=\"font-bold text-sm text-slate-800 mb-2\">1. \u0645\u0639\u0646\u0649 \"\u064a\u062d\u0645\u062f\u0647 \u0639\u0644\u064a\u0647\u0627\" \u0647\u0648:</p>\n                        <div class=\"space-y-1.5 text-sm\" id=\"q1-options\">\n                            <button onclick=\"checkMCQ(1, 'a', this)\" class=\"mcq-btn w-full text-right px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition flex items-center gap-2\">\n                                <span class=\"font-bold\">\u0623.</span> \u064a\u0634\u0643\u0631\u0647 \u0627\u0644\u0646\u0627\u0633\n                            </button>\n                            <button onclick=\"checkMCQ(1, 'b', this)\" class=\"mcq-btn w-full text-right px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition flex items-center gap-2\">\n                                <span class=\"font-bold\">\u0628.</span> \u064a\u0642\u0648\u0644 \u0627\u0644\u062d\u0645\u062f \u0644\u0644\u0647\n                            </button>\n                            <button onclick=\"checkMCQ(1, 'c', this)\" class=\"mcq-btn w-full text-right px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition flex items-center gap-2\">\n                                <span class=\"font-bold\">\u062c.</span> \u064a\u0623\u062e\u0630 \u0623\u0643\u0644\u0629 \u0623\u062e\u0631\u0649\n                            </button>\n                        </div>\n                    </div>\n\n                    <!-- \u0633\u0624\u0627\u0644 2 -->\n                    <div class=\"bg-white p-3.5 rounded-xl border border-slate-200 print-border\">\n                        <p class=\"font-bold text-sm text-slate-800 mb-2\">2. \u0625\u0630\u0627 \u0642\u0627\u0644 \u0627\u0644\u0639\u0628\u062f \"\u0627\u0644\u062d\u0645\u062f \u0644\u0644\u0647\" \u0628\u0639\u062f \u0627\u0644\u0623\u0643\u0644\u060c \u0641\u0625\u0646 \u0627\u0644\u0644\u0647:</p>\n                        <div class=\"space-y-1.5 text-sm\" id=\"q2-options\">\n                            <button onclick=\"checkMCQ(2, 'a', this)\" class=\"mcq-btn w-full text-right px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition flex items-center gap-2\">\n                                <span class=\"font-bold\">\u0623.</span> \u064a\u063a\u0636\u0628 \u0639\u0644\u064a\u0647\n                            </button>\n                            <button onclick=\"checkMCQ(2, 'b', this)\" class=\"mcq-btn w-full text-right px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition flex items-center gap-2\">\n                                <span class=\"font-bold\">\u0628.</span> \u064a\u0631\u0636\u0649 \u0639\u0646\u0647\n                            </button>\n                            <button onclick=\"checkMCQ(2, 'c', this)\" class=\"mcq-btn w-full text-right px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition flex items-center gap-2\">\n                                <span class=\"font-bold\">\u062c.</span> \u064a\u0645\u0646\u0639\u0647 \u0645\u0646 \u0627\u0644\u0637\u0639\u0627\u0645\n                            </button>\n                        </div>\n                    </div>\n                </div>\n            </div>\n\n            <!-- \u062b\u0627\u0646\u064a\u0627\u064b: \u0623\u0643\u0645\u0644 \u0627\u0644\u0641\u0631\u0627\u063a\u0627\u062a (\u0635\u0641\u062d\u0629 36) -->\n            <div class=\"mb-5 bg-white p-4 rounded-xl border border-slate-200 print-border\">\n                <div class=\"flex flex-wrap items-center justify-between gap-2 mb-2.5\">\n                    <h3 class=\"font-bold text-emerald-800 text-sm\">\u062b\u0627\u0646\u064a\u0627\u064b: \u0623\u0643\u0645\u0644 \u0627\u0644\u0641\u0631\u0627\u063a\u0627\u062a \u0628\u0627\u0644\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0646\u0627\u0633\u0628\u0629:</h3>\n                    <button onclick=\"checkBlanks()\" class=\"no-print bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-1 px-3 rounded-lg transition\">\n                        \u2714\ufe0f \u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0625\u062c\u0627\u0628\u0627\u062a\n                    </button>\n                </div>\n                <ol class=\"space-y-3 text-sm text-slate-800 list-decimal list-inside\">\n                    <li>\n                        \u0625\u0630\u0627 \u0623\u0643\u0644 \u0627\u0644\u0639\u0628\u062f \u0623\u0648 \u0634\u0631\u0628 \u062b\u0645 \u0642\u0627\u0644: \" \n                        <input type=\"text\" id=\"blank1\" placeholder=\"\u0627\u0643\u062a\u0628 \u0647\u0646\u0627...\" class=\"border-b-2 border-emerald-400 bg-emerald-50/50 px-2 py-0.5 w-32 text-center font-bold text-emerald-900 focus:outline-none rounded-t\">\n                        \" \u0631\u0636\u064a \u0627\u0644\u0644\u0647 \u0639\u0646\u0647.\n                    </li>\n                    <li>\n                        \u0645\u0646 \u064a\u0631\u0636\u0649 \u0627\u0644\u0644\u0647 \u0639\u0646\u0647 \u064a\u0631\u0632\u0642\u0647 \n                        <input type=\"text\" id=\"blank2\" placeholder=\"\u0627\u0644\u0633\u0639\u0627\u062f\u0629...\" class=\"border-b-2 border-emerald-400 bg-emerald-50/50 px-2 py-0.5 w-32 text-center font-bold text-emerald-900 focus:outline-none rounded-t\">\n                        \u0641\u064a \u0627\u0644\u062f\u0646\u064a\u0627\u060c \u0648\n                        <input type=\"text\" id=\"blank3\" placeholder=\"\u0627\u0644\u062c\u0646\u0629...\" class=\"border-b-2 border-emerald-400 bg-emerald-50/50 px-2 py-0.5 w-28 text-center font-bold text-emerald-900 focus:outline-none rounded-t\">\n                        \u0641\u064a \u0627\u0644\u0622\u062e\u0631\u0629.\n                    </li>\n                    <li>\n                        \u0627\u0644\u062d\u062f\u064a\u062b \u0627\u0644\u0634\u0631\u064a\u0641 \u064a\u0639\u0644\u0645\u0646\u064a \u0623\u0646 \u0623\u062d\u0645\u062f \u0627\u0644\u0644\u0647 \u0628\u0639\u062f \n                        <input type=\"text\" id=\"blank4\" placeholder=\"\u0627\u0644\u0623\u0643\u0644...\" class=\"border-b-2 border-emerald-400 bg-emerald-50/50 px-2 py-0.5 w-28 text-center font-bold text-emerald-900 focus:outline-none rounded-t\">\n                        \u0623\u0648 \n                        <input type=\"text\" id=\"blank5\" placeholder=\"\u0627\u0644\u0634\u0631\u0628...\" class=\"border-b-2 border-emerald-400 bg-emerald-50/50 px-2 py-0.5 w-28 text-center font-bold text-emerald-900 focus:outline-none rounded-t\">.\n                    </li>\n                </ol>\n                <p id=\"blanks-feedback\" class=\"no-print text-xs font-bold mt-2 hidden\"></p>\n            </div>\n\n            <!-- \u062b\u0627\u0644\u062b\u0627\u064b: \u0635\u0644 \u0643\u0644 \u062c\u0645\u0644\u0629 \u0628\u0645\u0627 \u064a\u0646\u0627\u0633\u0628\u0647\u0627 (\u0635\u0641\u062d\u0629 37) -->\n            <div class=\"bg-white p-4 rounded-xl border border-slate-200 print-border\">\n                <h3 class=\"font-bold text-emerald-800 text-sm mb-2\">\u062b\u0627\u0644\u062b\u0627\u064b: \u0635\u0644 \u0643\u0644 \u062c\u0645\u0644\u0629 \u0628\u0645\u0627 \u064a\u0646\u0627\u0633\u0628\u0647\u0627: <span class=\"no-print text-xs font-normal text-slate-500\">(\u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0627\u0644\u062c\u0645\u0644\u0629 \u0641\u064a \u0627\u0644\u064a\u0645\u064a\u0646 \u062b\u0645 \u0645\u0627 \u064a\u0646\u0627\u0633\u0628\u0647\u0627 \u0641\u064a \u0627\u0644\u064a\u0633\u0627\u0631)</span></h3>\n                <div class=\"grid grid-cols-2 gap-6 items-center text-sm\">\n                    <!-- \u0627\u0644\u0639\u0645\u0648\u062f \u0627\u0644\u0623\u064a\u0645\u0646 -->\n                    <div class=\"space-y-2.5\" id=\"match-left\">\n                        <button onclick=\"selectMatch('left', 1, this)\" data-id=\"1\" class=\"match-btn w-full p-2.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-slate-800 text-right transition flex justify-between items-center\">\n                            <span>1. \u0625\u0630\u0627 \u0623\u0643\u0644\u062a \u0648\u0642\u0644\u062a \u0627\u0644\u062d\u0645\u062f \u0644\u0644\u0647</span>\n                            <span class=\"badge text-xs px-2 py-0.5 rounded bg-white border border-amber-300\">1</span>\n                        </button>\n                        <button onclick=\"selectMatch('left', 2, this)\" data-id=\"2\" class=\"match-btn w-full p-2.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-slate-800 text-right transition flex justify-between items-center\">\n                            <span>2. \u0631\u0636\u0649 \u0627\u0644\u0644\u0647 \u0639\u0646 \u0627\u0644\u0639\u0628\u062f</span>\n                            <span class=\"badge text-xs px-2 py-0.5 rounded bg-white border border-amber-300\">2</span>\n                        </button>\n                        <button onclick=\"selectMatch('left', 3, this)\" data-id=\"3\" class=\"match-btn w-full p-2.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-slate-800 text-right transition flex justify-between items-center\">\n                            <span>3. \u0642\u0648\u0644 \"\u0627\u0644\u062d\u0645\u062f \u0644\u0644\u0647\" \u0628\u0639\u062f \u0627\u0644\u0637\u0639\u0627\u0645</span>\n                            <span class=\"badge text-xs px-2 py-0.5 rounded bg-white border border-amber-300\">3</span>\n                        </button>\n                    </div>\n\n                    <!-- \u0627\u0644\u0639\u0645\u0648\u062f \u0627\u0644\u0623\u064a\u0633\u0631 -->\n                    <div class=\"space-y-2.5\" id=\"match-right\">\n                        <button onclick=\"selectMatch('right', 2, this)\" data-target=\"2\" class=\"match-btn w-full p-2.5 bg-sky-50 hover:bg-sky-100 border border-sky-300 rounded-lg font-bold text-slate-800 text-right transition flex justify-between items-center\">\n                            <span>\u064a\u062f\u0644 \u0639\u0644\u0649 \u062d\u0628 \u0627\u0644\u0644\u0647 \u0644\u0643</span>\n                            <span class=\"ans-slot text-xs px-2 py-0.5 rounded bg-white border border-sky-300 text-slate-400\">[ &nbsp; ]</span>\n                        </button>\n                        <button onclick=\"selectMatch('right', 3, this)\" data-target=\"3\" class=\"match-btn w-full p-2.5 bg-sky-50 hover:bg-sky-100 border border-sky-300 rounded-lg font-bold text-slate-800 text-right transition flex justify-between items-center\">\n                            <span>\u0634\u0643\u0631 \u0644\u0644\u0647 \u0639\u0644\u0649 \u0646\u0639\u0645\u062a\u0647</span>\n                            <span class=\"ans-slot text-xs px-2 py-0.5 rounded bg-white border border-sky-300 text-slate-400\">[ &nbsp; ]</span>\n                        </button>\n                        <button onclick=\"selectMatch('right', 1, this)\" data-target=\"1\" class=\"match-btn w-full p-2.5 bg-sky-50 hover:bg-sky-100 border border-sky-300 rounded-lg font-bold text-slate-800 text-right transition flex justify-between items-center\">\n                            <span>\u064a\u0631\u0636\u0649 \u0627\u0644\u0644\u0647 \u0639\u0646\u0643</span>\n                            <span class=\"ans-slot text-xs px-2 py-0.5 rounded bg-white border border-sky-300 text-slate-400\">[ &nbsp; ]</span>\n                        </button>\n                    </div>\n                </div>\n            </div>\n        </section>\n\n        <!-- \u0627\u0644\u062e\u0627\u062a\u0645\u0629: \u0643\u0641\u0627\u0631\u0629 \u0627\u0644\u0645\u062c\u0644\u0633 (\u0635\u0641\u062d\u0627\u062a 38 - 39) -->\n        <footer class=\"bg-emerald-900 text-white rounded-xl p-4 text-center page-break-avoid\">\n            <div class=\"inline-block bg-emerald-700 px-3 py-0.5 rounded-full text-xs font-bold mb-1.5\">\n                \u2728 \u0643\u064e\u0641\u064e\u0651\u0627\u0631\u064e\u0629\u064f \u0627\u0644\u0645\u064e\u062c\u0652\u0644\u0650\u0633\u0650\n            </div>\n            <p class=\"quran-hadith-font text-lg sm:text-xl font-bold text-amber-200\">\n                \u00ab\u0633\u064f\u0628\u0652\u062d\u064e\u0627\u0646\u064e\u0643\u064e \u0627\u0644\u0644\u064e\u0651\u0647\u064f\u0645\u064e\u0651 \u0648\u064e\u0628\u0650\u062d\u064e\u0645\u0652\u062f\u0650\u0643\u064e\u060c \u0623\u064e\u0634\u0652\u0647\u064e\u062f\u064f \u0623\u064e\u0646\u0652 \u0644\u064e\u0627 \u0625\u0650\u0644\u064e\u0647\u064e \u0625\u0650\u0644\u064e\u0651\u0627 \u0623\u064e\u0646\u0652\u062a\u064e\u060c \u0623\u064e\u0633\u0652\u062a\u064e\u063a\u0652\u0641\u0650\u0631\u064f\u0643\u064e \u0648\u064e\u0623\u064e\u062a\u064f\u0648\u0628\u064f \u0625\u0650\u0644\u064e\u064a\u0652\u0643\u064e\u00bb\n            </p>\n            <p class=\"text-xs text-emerald-300 mt-2 font-bold\">\u0634\u064f\u0643\u0652\u0631\u064b\u0627 \u0644\u064e\u0643\u064f\u0645\u0652</p>\n        </footer>\n\n    </div>\n\n    <!-- \u0627\u0644\u0633\u0643\u0631\u0628\u062a \u0627\u0644\u062a\u0641\u0627\u0639\u0644\u064a \u0648\u0627\u0644\u0623\u0635\u0648\u0627\u062a \u0627\u0644\u062a\u0634\u062c\u064a\u0639\u064a\u0629 -->\n    <script>\n        // \u062f\u0627\u0644\u0629 \u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u0637\u0628\u0627\u0639\u0629 \u0628\u0634\u0643\u0644 \u0645\u0648\u062b\u0648\u0642 \u0645\u0639 \u0645\u0639\u0627\u0644\u062c\u0629 \u0642\u064a\u0648\u062f \u0627\u0644\u0625\u0637\u0627\u0631\u0627\u062a\n        function triggerPrint() {\n            try {\n                window.focus();\n                window.print();\n            } catch (e) {\n                document.execCommand('print', false, null);\n            }\n        }\n\n        // \u062f\u0627\u0644\u0629 \u062a\u0634\u063a\u064a\u0644 \u0635\u0648\u062a \u0646\u063a\u0645\u0629 \u0646\u062c\u0627\u062d \u0645\u0631\u064a\u062d\u0629 \u0648\u062a\u0635\u0641\u064a\u0642 \u062f\u0627\u0641\u0626 \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 Tone.js \u0648 Web Speech API\n        async function playGentleApplause() {\n            try {\n                await Tone.start();\n                \n                // 1. \u0646\u063a\u0645\u0629 \u0645\u0648\u0633\u064a\u0642\u064a\u0629 \u0645\u0631\u064a\u062d\u0629 (Arpeggio \u062f\u0627\u0641\u0626)\n                const synth = new Tone.PolySynth(Tone.Synth, {\n                    oscillator: { type: \"sine\" },\n                    envelope: { attack: 0.05, decay: 0.3, sustain: 0.2, release: 1.2 }\n                }).toDestination();\n                synth.volume.value = -8;\n                \n                const now = Tone.now();\n                synth.triggerAttackRelease(\"C5\", \"8n\", now);\n                synth.triggerAttackRelease(\"E5\", \"8n\", now + 0.12);\n                synth.triggerAttackRelease(\"G5\", \"8n\", now + 0.24);\n                synth.triggerAttackRelease(\"C6\", \"4n\", now + 0.36);\n\n                // 2. \u0645\u062d\u0627\u0643\u0627\u0629 \u062a\u0635\u0641\u064a\u0642 \u0646\u0627\u0639\u0645 \u0648\u0645\u0631\u064a\u062d \u0644\u0644\u0623\u0630\u0646 \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0636\u0648\u0636\u0627\u0621 \u0645\u0641\u0644\u062a\u0631\u0629\n                const noise = new Tone.Noise(\"pink\").start();\n                const filter = new Tone.Filter(1200, \"bandpass\").toDestination();\n                const env = new Tone.AmplitudeEnvelope({\n                    attack: 0.02,\n                    decay: 0.15,\n                    sustain: 0.0,\n                    release: 0.2\n                }).connect(filter);\n                \n                noise.connect(env);\n                env.volume.value = -10;\n\n                // \u0646\u0628\u0636\u0627\u062a \u062a\u0635\u0641\u064a\u0642 \u0645\u062a\u062a\u0627\u0644\u064a\u0629 \u0646\u0627\u0639\u0645\u0629\n                for (let i = 0; i < 6; i++) {\n                    env.triggerAttackRelease(\"16n\", now + (i * 0.16));\n                }\n                setTimeout(() => {\n                    noise.stop();\n                }, 1300);\n\n                showToast(\"\ud83d\udc4f \u062a\u0635\u0641\u064a\u0642 \u062a\u0634\u062c\u064a\u0639\u064a \u0645\u0631\u064a\u062d! \u0623\u062d\u0633\u0646\u062a!\");\n            } catch (e) {\n                console.log(\"Audio play initialized on interaction\");\n            }\n        }\n\n        // \u062f\u0627\u0644\u0629 \u0627\u0644\u0646\u0637\u0642 \u0627\u0644\u0635\u0648\u062a\u064a \u0644\u0644\u062a\u0634\u062c\u064a\u0639 \u0628\u0627\u0644\u0639\u0631\u0628\u064a\u0629 + \u0645\u0624\u062b\u0631 \u0635\u0648\u062a\u064a\n        function encourage(phrase) {\n            playGentleApplause();\n            showToast(\"\ud83c\udf1f \" + phrase);\n\n            // \u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0627\u0644\u0646\u0637\u0642 \u0627\u0644\u0635\u0648\u062a\u064a \u0627\u0644\u0645\u062f\u0645\u062c \u0641\u064a \u0627\u0644\u0645\u062a\u0635\u0641\u062d \u0628\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629\n            if ('speechSynthesis' in window) {\n                window.speechSynthesis.cancel();\n                const utterance = new SpeechSynthesisUtterance(phrase);\n                utterance.lang = 'ar-SA';\n                utterance.rate = 0.95;\n                utterance.pitch = 1.1;\n                window.speechSynthesis.speak(utterance);\n            }\n        }\n\n        // \u0625\u0638\u0647\u0627\u0631 \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062a\u0634\u062c\u064a\u0639 \u0627\u0644\u0645\u0631\u0626\u064a\u0629\n        function showToast(message) {\n            const container = document.getElementById('toast-container');\n            const toast = document.createElement('div');\n            toast.className = 'animate-pop bg-gradient-to-r from-emerald-700 to-teal-600 text-white font-extrabold px-5 py-3 rounded-2xl shadow-2xl border-2 border-amber-300 flex items-center gap-3 mb-2 text-base';\n            toast.innerHTML = `<span>${message}</span>`;\n            container.innerHTML = '';\n            container.appendChild(toast);\n\n            setTimeout(() => {\n                toast.style.opacity = '0';\n                toast.style.transition = 'opacity 0.4s ease';\n                setTimeout(() => toast.remove(), 400);\n            }, 3000);\n        }\n\n        // \u062a\u0641\u0627\u0639\u0644 \u0627\u0644\u0639\u0647\u062f \u0627\u0644\u062c\u0645\u0627\u0639\u064a\n        function pledgeAction() {\n            const btn = document.getElementById('pledge-btn');\n            btn.innerHTML = \"\u2705 \u062a\u0645 \u062a\u0633\u062c\u064a\u0644 \u0639\u0647\u062f\u0643 \u0628\u0646\u062c\u0627\u062d! \u0628\u0627\u0631\u0643 \u0627\u0644\u0644\u0647 \u0641\u064a\u0643\";\n            btn.classList.remove('bg-teal-600', 'hover:bg-teal-500');\n            btn.classList.add('bg-emerald-700');\n            encourage(\"\u0628\u0627\u0631\u0643 \u0627\u0644\u0644\u0647 \u0641\u064a\u0643! \u0639\u0647\u062f \u0645\u0628\u0627\u0631\u0643 \u0628\u0625\u0630\u0646 \u0627\u0644\u0644\u0647\");\n        }\n\n        // \u0645\u0646\u0637\u0642 \u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631 \u0645\u0646 \u0645\u062a\u0639\u062f\u062f\n        const correctMCQ = { 1: 'b', 2: 'b' };\n        function checkMCQ(qNum, choice, btnElement) {\n            const parent = document.getElementById(`q${qNum}-options`);\n            const buttons = parent.querySelectorAll('button');\n            \n            // \u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0627\u0644\u0623\u0644\u0648\u0627\u0646\n            buttons.forEach(b => {\n                b.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-500', 'text-rose-900');\n            });\n\n            if (choice === correctMCQ[qNum]) {\n                btnElement.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold');\n                const praises = [\"\u0623\u062d\u0633\u0646\u062a! \u0625\u062c\u0627\u0628\u0629 \u0635\u062d\u064a\u062d\u0629!\", \"\u0631\u0627\u0626\u0639 \u0648\u0645\u0630\u0647\u0644!\", \"\u0628\u0627\u0631\u0643 \u0627\u0644\u0644\u0647 \u0641\u064a\u0643! \u0628\u0637\u0644!\"];\n                const randomPraise = praises[Math.floor(Math.random() * praises.length)];\n                encourage(randomPraise);\n            } else {\n                btnElement.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');\n                showToast(\"\ud83d\udca1 \u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649 \u064a\u0627 \u0628\u0637\u0644!\");\n            }\n        }\n\n        // \u0645\u0646\u0637\u0642 \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0641\u0631\u0627\u063a\u0627\u062a\n        function checkBlanks() {\n            const b1 = document.getElementById('blank1').value.trim();\n            const b2 = document.getElementById('blank2').value.trim();\n            const b3 = document.getElementById('blank3').value.trim();\n            const b4 = document.getElementById('blank4').value.trim();\n            const b5 = document.getElementById('blank5').value.trim();\n            const feedback = document.getElementById('blanks-feedback');\n\n            const isB1 = b1.includes(\"\u0627\u0644\u062d\u0645\u062f \u0644\u0644\u0647\") || b1.includes(\"\u0627\u0644\u0652\u062d\u064e\u0645\u0652\u062f\u064f \u0644\u0650\u0644\u064e\u0651\u0647\u0650\");\n            const isB2 = b2.includes(\"\u0627\u0644\u0633\u0639\u0627\u062f\u0629\") || b2.includes(\"\u0627\u0644\u0646\u0639\u064a\u0645\") || b2.includes(\"\u0627\u0644\u0637\u0645\u0623\u0646\u064a\u0646\u0629\");\n            const isB3 = b3.includes(\"\u0627\u0644\u062c\u0646\u0629\");\n            const isB4 = b4.includes(\"\u0627\u0644\u0623\u0643\u0644\") || b4.includes(\"\u0627\u0644\u0637\u0639\u0627\u0645\");\n            const isB5 = b5.includes(\"\u0627\u0644\u0634\u0631\u0628\") || b5.includes(\"\u0627\u0644\u0634\u0631\u0627\u0628\");\n\n            feedback.classList.remove('hidden');\n            if (isB1 && isB2 && isB3 && isB4 && isB5) {\n                feedback.textContent = \"\ud83c\udf89 \u0645\u0645\u062a\u0627\u0632! \u062c\u0645\u064a\u0639 \u0627\u0644\u0625\u062c\u0627\u0628\u0627\u062a \u0635\u062d\u064a\u062d\u0629 \u0648\u0645\u0643\u062a\u0645\u0644\u0629!\";\n                feedback.className = \"no-print text-xs font-bold mt-2 text-emerald-700\";\n                encourage(\"\u0645\u0630\u0647\u0644! \u0625\u062c\u0627\u0628\u0627\u062a \u0635\u062d\u064a\u062d\u0629 \u0628\u0627\u0644\u0643\u0627\u0645\u0644!\");\n            } else {\n                feedback.textContent = \"\ud83d\udca1 \u062a\u0623\u0643\u062f \u0645\u0646 \u0625\u0643\u0645\u0627\u0644 \u062c\u0645\u064a\u0639 \u0627\u0644\u0641\u0631\u0627\u063a\u0627\u062a (\u0627\u0644\u062d\u0645\u062f \u0644\u0644\u0647 - \u0627\u0644\u0633\u0639\u0627\u062f\u0629 - \u0627\u0644\u062c\u0646\u0629 - \u0627\u0644\u0623\u0643\u0644 - \u0627\u0644\u0634\u0631\u0628).\";\n                feedback.className = \"no-print text-xs font-bold mt-2 text-amber-700\";\n                showToast(\"\u0623\u0643\u0645\u0644 \u0627\u0644\u0641\u0631\u0627\u063a\u0627\u062a \u0628\u062f\u0642\u0629 \u064a\u0627 \u0628\u0637\u0644!\");\n            }\n        }\n\n        // \u0645\u0646\u0637\u0642 \u0627\u0644\u062a\u0648\u0635\u064a\u0644 \u0627\u0644\u062a\u0641\u0627\u0639\u0644\u064a\n        let selectedLeftId = null;\n        let selectedLeftBtn = null;\n\n        function selectMatch(side, id, btn) {\n            if (side === 'left') {\n                document.querySelectorAll('#match-left button').forEach(b => b.classList.remove('ring-2', 'ring-amber-600'));\n                selectedLeftId = id;\n                selectedLeftBtn = btn;\n                btn.classList.add('ring-2', 'ring-amber-600');\n            } else if (side === 'right') {\n                if (!selectedLeftId) {\n                    showToast(\"\ud83d\udc48 \u0627\u062e\u062a\u0631 \u0627\u0644\u062c\u0645\u0644\u0629 \u0645\u0646 \u0627\u0644\u0639\u0645\u0648\u062f \u0627\u0644\u0623\u064a\u0645\u0646 \u0623\u0648\u0644\u0627\u064b!\");\n                    return;\n                }\n                if (selectedLeftId === id) {\n                    // \u062a\u0648\u0635\u064a\u0644 \u0635\u062d\u064a\u062d\n                    btn.classList.remove('bg-sky-50', 'border-sky-300');\n                    btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');\n                    btn.querySelector('.ans-slot').textContent = `[ ${id} ] \u2714\ufe0f`;\n                    btn.querySelector('.ans-slot').classList.remove('text-slate-400');\n                    btn.querySelector('.ans-slot').classList.add('text-emerald-800', 'font-bold');\n\n                    selectedLeftBtn.classList.remove('bg-amber-50', 'border-amber-300', 'ring-2', 'ring-amber-600');\n                    selectedLeftBtn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');\n\n                    selectedLeftId = null;\n                    selectedLeftBtn = null;\n                    encourage(\"\u0623\u062d\u0633\u0646\u062a! \u062a\u0648\u0635\u064a\u0644 \u0635\u062d\u064a\u062d \u0648\u0631\u0627\u0626\u0639!\");\n                } else {\n                    showToast(\"\ud83d\udd04 \u0644\u064a\u0633\u062a \u0647\u0630\u0647 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0645\u0646\u0627\u0633\u0628\u0629\u060c \u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649!\");\n                }\n            }\n        }\n\n        // \u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631\n        function resetQuiz() {\n            document.querySelectorAll('.mcq-btn').forEach(b => {\n                b.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-500', 'text-rose-900', 'font-bold');\n            });\n            ['blank1', 'blank2', 'blank3', 'blank4', 'blank5'].forEach(id => {\n                document.getElementById(id).value = '';\n            });\n            document.getElementById('blanks-feedback').classList.add('hidden');\n            \n            document.querySelectorAll('#match-left button').forEach(b => {\n                b.className = \"match-btn w-full p-2.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-lg font-bold text-slate-800 text-right transition flex justify-between items-center\";\n            });\n            document.querySelectorAll('#match-right button').forEach(b => {\n                b.className = \"match-btn w-full p-2.5 bg-sky-50 hover:bg-sky-100 border border-sky-300 rounded-lg font-bold text-slate-800 text-right transition flex justify-between items-center\";\n                const slot = b.querySelector('.ans-slot');\n                slot.innerHTML = \"[ &nbsp; ]\";\n                slot.className = \"ans-slot text-xs px-2 py-0.5 rounded bg-white border border-sky-300 text-slate-400\";\n            });\n            selectedLeftId = null;\n            selectedLeftBtn = null;\n            showToast(\"\ud83d\udd04 \u062a\u0645 \u0645\u0633\u062d \u0627\u0644\u0625\u062c\u0627\u0628\u0627\u062a\u060c \u064a\u0645\u0643\u0646\u0643 \u0627\u0644\u0628\u062f\u0621 \u0645\u0646 \u062c\u062f\u064a\u062f!\");\n        }\n    </script>\n</body>\n</html>";
-        const lesson2HTML = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <!-- \u062a\u0645 \u0627\u062e\u062a\u064a\u0627\u0631 \u0639\u0646\u0648\u0627\u0646 \u0628\u0633\u064a\u0637 \u0644\u0644\u062a\u0628\u0648\u064a\u0628 \u0628\u062f\u0648\u0646 \u0643\u0644\u0645\u0627\u062a \u0627\u0644\u062a\u0642\u064a\u064a\u0645 \u0643\u0645\u0627 \u0637\u064f\u0644\u0628 -->\n    <title>\u0627\u0644\u0631\u0636\u0627 \u0648\u0627\u0644\u0642\u0646\u0627\u0639\u0629 - \u0645\u0627\u062f\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064a\u0627\u062a</title>\n    \n    <!-- \u0627\u0633\u062a\u062f\u0639\u0627\u0621 \u062e\u0637 \u062a\u062c\u0648\u0627\u0644 \u0627\u0644\u0645\u0646\u0627\u0633\u0628 \u0644\u0644\u0623\u0637\u0641\u0627\u0644 \u0648\u0627\u0644\u0648\u0636\u0648\u062d \u0641\u064a \u0627\u0644\u0642\u0631\u0627\u0621\u0629 -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n    <link href=\"https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap\" rel=\"stylesheet\">\n    \n    <!-- \u0645\u0643\u062a\u0628\u0629 Tailwind CSS \u0644\u0644\u062a\u0646\u0633\u064a\u0642 -->\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    \n    <!-- \u0645\u0643\u062a\u0628\u0629 Tone.js \u0644\u062a\u0648\u0644\u064a\u062f \u0627\u0644\u0623\u0635\u0648\u0627\u062a \u0627\u0644\u0645\u0648\u0633\u064a\u0642\u064a\u0629 \u0648\u0627\u0644\u062a\u0635\u0641\u064a\u0642 \u0627\u0644\u0645\u0631\u064a\u062d \u0628\u062f\u0648\u0646 \u0631\u0648\u0627\u0628\u0637 \u062e\u0627\u0631\u062c\u064a\u0629 -->\n    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js\"></script>\n    \n    <!-- \u0645\u0643\u062a\u0628\u0629 Confetti \u0644\u0644\u0627\u062d\u062a\u0641\u0627\u0644 \u0627\u0644\u0628\u0635\u0631\u064a \u0639\u0646\u062f \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629 -->\n    <script src=\"https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js\"></script>\n\n    <style>\n        body {\n            font-family: 'Tajawal', sans-serif;\n            background-color: #FFFDF7;\n            background-image: radial-gradient(#FDE68A 1.5px, transparent 1.5px), radial-gradient(#BAE6FD 1.5px, #FFFDF7 1.5px);\n            background-size: 40px 40px;\n            background-position: 0 0, 20px 20px;\n            color: #1E293B;\n        }\n\n        /* \u062d\u0631\u0643\u0627\u062a \u0644\u0637\u064a\u0641\u0629 \u0644\u0644\u0623\u0637\u0641\u0627\u0644 */\n        @keyframes float {\n            0%, 100% { transform: translateY(0px); }\n            50% { transform: translateY(-6px); }\n        }\n        .animate-float {\n            animation: float 3s ease-in-out infinite;\n        }\n\n        @keyframes popIn {\n            0% { transform: scale(0.8); opacity: 0; }\n            70% { transform: scale(1.05); opacity: 1; }\n            100% { transform: scale(1); opacity: 1; }\n        }\n        .pop-in {\n            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;\n        }\n\n        /* \u062a\u0646\u0633\u064a\u0642 \u062e\u0627\u0635 \u0644\u0644\u0637\u0628\u0627\u0639\u0629 \u0639\u0644\u0649 \u0648\u0631\u0642 A4 */\n        @media print {\n            @page {\n                size: A4 portrait;\n                margin: 10mm;\n            }\n            body {\n                background: #FFFFFF !important;\n                background-image: none !important;\n                font-size: 11pt !important;\n                color: #000000 !important;\n            }\n            .no-print {\n                display: none !important;\n            }\n            .print-only {\n                display: block !important;\n            }\n            .print-card {\n                box-shadow: none !important;\n                border: 1.5px solid #CBD5E1 !important;\n                break-inside: avoid;\n                page-break-inside: avoid;\n                margin-bottom: 10px !important;\n                padding: 12px !important;\n            }\n            /* \u0625\u0638\u0647\u0627\u0631 \u0627\u0644\u0625\u062c\u0627\u0628\u0627\u062a \u0627\u0644\u0645\u062e\u0641\u064a\u0629 \u0623\u0648 \u062a\u0647\u064a\u0626\u0629 \u0627\u0644\u0641\u0631\u0627\u063a\u0627\u062a \u0644\u0644\u0637\u0628\u0627\u0639\u0629 */\n            .answer-reveal {\n                display: block !important;\n                border: 1px dashed #64748B !important;\n                background-color: #F8FAFC !important;\n            }\n            input[type=\"text\"], textarea {\n                border: none !important;\n                border-bottom: 1.5px dashed #334155 !important;\n                background: transparent !important;\n                border-radius: 0 !important;\n            }\n        }\n    </style>\n</head>\n<body class=\"min-h-screen pb-16\">\n\n    <!-- \u0646\u0627\u0641\u0630\u0629 \u0627\u0644\u062a\u0634\u062c\u064a\u0639 \u0627\u0644\u0645\u0646\u0628\u062b\u0642\u0629 (\u062a\u0638\u0647\u0631 \u0639\u0646\u062f \u0627\u0644\u062a\u0641\u0627\u0639\u0644 \u0648\u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629) -->\n    <div id=\"encouragement-toast\" class=\"fixed top-6 left-1/2 transform -translate-x-1/2 z-50 hidden no-print\">\n        <div class=\"bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white px-8 py-4 rounded-full shadow-2xl border-4 border-white flex items-center gap-3 pop-in\">\n            <span id=\"toast-emoji\" class=\"text-4xl\">\ud83c\udf1f</span>\n            <span id=\"toast-text\" class=\"text-2xl font-black tracking-wide\">\u0628\u0627\u0631\u0643 \u0627\u0644\u0644\u0647 \u0641\u064a\u0643!</span>\n        </div>\n    </div>\n\n    <!-- \u0634\u0631\u064a\u0637 \u0627\u0644\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0639\u0644\u0648\u064a (\u0644\u0644\u062a\u062d\u0643\u0645 \u0628\u0627\u0644\u0635\u0648\u062a \u0648\u0627\u0644\u0637\u0628\u0627\u0639\u0629) -->\n    <div class=\"sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-sky-200 shadow-sm no-print\">\n        <div class=\"max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3\">\n            <div class=\"flex items-center gap-2\">\n                <span class=\"text-3xl animate-float\">\ud83d\udc1d</span>\n                <span class=\"font-extrabold text-sky-700 text-lg sm:text-xl\">\u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u062a\u0639\u0644\u0645 \u0627\u0644\u062a\u0641\u0627\u0639\u0644\u064a\u0629</span>\n            </div>\n            \n            <div class=\"flex items-center gap-2 sm:gap-3\">\n                <!-- \u0632\u0631 \u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u0635\u0648\u062a \u0648\u0627\u0644\u062a\u0635\u0641\u064a\u0642 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a -->\n                <button onclick=\"triggerEncouragement('\u0623\u062d\u0633\u0646\u062a \u064a\u0627 \u0628\u0637\u0644! \u0627\u0633\u062a\u0639\u062f \u0644\u0644\u062a\u0639\u0644\u0645')\" class=\"bg-amber-100 hover:bg-amber-200 text-amber-800 border-2 border-amber-300 font-bold py-2 px-4 rounded-2xl flex items-center gap-2 transition transform active:scale-95 cursor-pointer\">\n                    <span>\ud83d\udc4f</span>\n                    <span class=\"text-sm sm:text-base\">\u062a\u0634\u062c\u064a\u0639 \u0648\u062a\u0635\u0641\u064a\u0642</span>\n                </button>\n\n                <!-- \u0632\u0631 \u0627\u0644\u0637\u0628\u0627\u0639\u0629 A4 -->\n                <button onclick=\"window.print()\" class=\"bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-5 rounded-2xl shadow-md flex items-center gap-2 transition transform active:scale-95 cursor-pointer\">\n                    <span>\ud83d\udda8\ufe0f</span>\n                    <span class=\"text-sm sm:text-base\">\u0637\u0628\u0627\u0639\u0629 (A4)</span>\n                </button>\n            </div>\n        </div>\n    </div>\n\n    <!-- \u0627\u0644\u062d\u0627\u0648\u064a\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0644\u0644\u0645\u0644\u062e\u0635 -->\n    <main class=\"max-w-4xl mx-auto px-4 pt-6 space-y-6\">\n\n        <!-- 1. \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 (\u0635\u0641\u062d\u0629 1) -->\n        <header class=\"print-card bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-white relative overflow-hidden\">\n            <div class=\"flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10\">\n                <div class=\"text-center sm:text-right space-y-2\">\n                    <div class=\"inline-block bg-white/25 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-bold\">\n                        \u0645\u0627\u062f\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064a\u0627\u062a | \u0627\u0644\u0635\u0641 \u0627\u0644\u062b\u0627\u0644\u062b\n                    </div>\n                    <h1 class=\"text-4xl sm:text-5xl font-black drop-shadow-md\">\u0627\u0644\u0631\u0650\u0651\u0636\u064e\u0627 \u0648\u064e\u0627\u0644\u0642\u064e\u0646\u064e\u0627\u0639\u064e\u0629</h1>\n                    <p class=\"text-sky-100 font-bold text-base sm:text-lg flex items-center justify-center sm:justify-start gap-2\">\n                        <span>\u23f1\ufe0f</span>\n                        <span>\u0627\u0644\u062d\u062c\u0645 \u0627\u0644\u0633\u0627\u0639\u064a \u0627\u0644\u0645\u0642\u062a\u0631\u062d \u0644\u0625\u062a\u0645\u0627\u0645 \u0627\u0644\u062f\u0631\u0633: \u0623\u0633\u0628\u0648\u0639</span>\n                    </p>\n                </div>\n                <!-- \u0631\u0633\u0645 \u062a\u0648\u0636\u064a\u062d\u064a (\u0643\u0646\u0632 \u0627\u0644\u0633\u0639\u0627\u062f\u0629) -->\n                <div class=\"bg-white/20 p-4 rounded-3xl backdrop-blur-sm border-2 border-white/40 text-center\">\n                    <span class=\"text-6xl block mb-1\">\ud83d\udc8e</span>\n                    <span class=\"text-xs font-extrabold bg-amber-400 text-amber-950 px-3 py-1 rounded-full\">\u0643\u0646\u0632 \u0644\u0627 \u064a\u064f\u0634\u062a\u0631\u0649 \u0628\u0627\u0644\u0645\u0627\u0644</span>\n                </div>\n            </div>\n        </header>\n\n        <!-- 2. \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u064a\u0629 \u0648\u0627\u0644\u0645\u062e\u0631\u062c\u0627\u062a (\u0635\u0641\u062d\u0627\u062a 2 - 5) -->\n        <section class=\"print-card bg-white rounded-3xl p-6 shadow-md border-4 border-amber-200\">\n            <div class=\"flex items-center gap-3 mb-4 border-b-2 border-amber-100 pb-3\">\n                <span class=\"text-3xl\">\ud83c\udfaf</span>\n                <h2 class=\"text-2xl font-black text-amber-600\">\u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0648\u0627\u0644\u0645\u062e\u0631\u062c\u0627\u062a \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u064a\u0629</h2>\n            </div>\n\n            <div class=\"grid grid-cols-1 md:grid-cols-3 gap-4 mb-5\">\n                <!-- \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0642\u064a\u0645\u064a\u0629 -->\n                <div class=\"bg-rose-50 border-2 border-rose-200 rounded-2xl p-4\">\n                    <h3 class=\"font-extrabold text-rose-700 text-lg mb-2 flex items-center gap-2\">\n                        <span>\u2764\ufe0f</span> \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0642\u064a\u0645\u064a\u0629\n                    </h3>\n                    <ul class=\"space-y-2 text-sm sm:text-base text-slate-700 font-medium list-disc list-inside\">\n                        <li>\u0623\u0646 \u064a\u0631\u0636\u0649 \u0628\u0645\u0627 \u0642\u0633\u0645\u0647 \u0627\u0644\u0644\u0647 \u0644\u0647 \u0648\u064a\u0642\u0646\u0639 \u0628\u0647.</li>\n                        <li>\u0623\u0646 \u064a\u0642\u062f\u0631 \u0627\u0644\u0645\u062a\u0639\u0644\u0645 \u0642\u064a\u0645\u0629 \u0627\u0644\u0646\u0639\u0645 \u0627\u0644\u0635\u063a\u064a\u0631\u0629 \u0648\u0627\u0644\u0643\u0628\u064a\u0631\u0629.</li>\n                        <li>\u0623\u0646 \u064a\u0628\u062a\u0639\u062f \u0627\u0644\u0645\u062a\u0639\u0644\u0645 \u0639\u0646 \u0627\u0644\u062d\u0633\u062f \u0648\u0627\u0644\u0637\u0645\u0639.</li>\n                    </ul>\n                </div>\n\n                <!-- \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0645\u0639\u0631\u0641\u064a\u0629 -->\n                <div class=\"bg-sky-50 border-2 border-sky-200 rounded-2xl p-4\">\n                    <h3 class=\"font-extrabold text-sky-700 text-lg mb-2 flex items-center gap-2\">\n                        <span>\ud83e\udde0</span> \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0645\u0639\u0631\u0641\u064a\u0629\n                    </h3>\n                    <ul class=\"space-y-2 text-sm sm:text-base text-slate-700 font-medium list-disc list-inside\">\n                        <li>\u0623\u0646 \u064a\u0639\u0631\u0641 \u0645\u0639\u0646\u0649 \u0627\u0644\u0631\u0636\u0627 \u0648\u0627\u0644\u0642\u0646\u0627\u0639\u0629 \u0648\u064a\u0645\u064a\u0632 \u0628\u064a\u0646 \u0627\u0644\u0642\u0646\u0627\u0639\u0629 \u0648\u0627\u0644\u0637\u0645\u0639.</li>\n                        <li>\u0623\u0646 \u064a\u0645\u064a\u0632 \u0627\u0644\u0641\u0631\u0642 \u0628\u064a\u0646 \u0627\u0644\u0642\u0646\u0627\u0639\u0629 \u0648\u0627\u0644\u0637\u0645\u0639.</li>\n                        <li>\u0623\u0646 \u064a\u0633\u062a\u062f\u0644 \u0627\u0644\u0645\u062a\u0639\u0644\u0645 \u0628\u0622\u064a\u0627\u062a \u0648\u0623\u062d\u0627\u062f\u064a\u062b \u062a\u062f\u0639\u0648 \u0625\u0644\u0649 \u0627\u0644\u0631\u0636\u0627 \u0648\u0627\u0644\u0642\u0646\u0627\u0639\u0629.</li>\n                    </ul>\n                </div>\n\n                <!-- \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0645\u0647\u0627\u0631\u064a\u0629 -->\n                <div class=\"bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4\">\n                    <h3 class=\"font-extrabold text-emerald-700 text-lg mb-2 flex items-center gap-2\">\n                        <span>\ud83e\udd1d</span> \u0627\u0644\u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u0645\u0647\u0627\u0631\u064a\u0629\n                    </h3>\n                    <ul class=\"space-y-2 text-sm sm:text-base text-slate-700 font-medium list-disc list-inside\">\n                        <li>\u0623\u0646 \u064a\u064f\u0639\u0628\u0651\u0631 \u0627\u0644\u0645\u062a\u0639\u0644\u0645 \u0639\u0646 \u0645\u0638\u0627\u0647\u0631 \u0627\u0644\u0642\u0646\u0627\u0639\u0629 \u0641\u064a \u062d\u064a\u0627\u062a\u0647 \u0627\u0644\u064a\u0648\u0645\u064a\u0629.</li>\n                        <li>\u0623\u0646 \u064a\u0634\u0627\u0631\u0643 \u0641\u064a \u062d\u0648\u0627\u0631 \u062d\u0648\u0644 \u0643\u064a\u0641 \u064a\u0643\u0648\u0646 \u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0642\u0646\u0648\u0639\u064b\u0627.</li>\n                        <li>\u0623\u0646 \u064a\u0631\u0628\u0637 \u0628\u064a\u0646 \u0627\u0644\u0642\u064a\u0645 \u0627\u0644\u062a\u064a \u064a\u062a\u0639\u0644\u0645\u0647\u0627 \u0648\u062a\u0635\u0631\u0641\u0627\u062a\u0647 \u0645\u0639 \u0627\u0644\u0622\u062e\u0631\u064a\u0646.</li>\n                    </ul>\n                </div>\n            </div>\n\n            <!-- \u0627\u0644\u0645\u062e\u0631\u062c\u0627\u062a \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u064a\u0629 -->\n            <div class=\"bg-purple-50 border-2 border-purple-200 rounded-2xl p-4\">\n                <h3 class=\"font-extrabold text-purple-800 text-lg mb-2 flex items-center gap-2\">\n                    <span>\ud83c\udfc6</span> \u0627\u0644\u0645\u062e\u0631\u062c\u0627\u062a \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u064a\u0629 (\u0641\u064a \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u062f\u0631\u0633 \u0633\u064a\u0643\u0648\u0646 \u0627\u0644\u0637\u0627\u0644\u0628 \u0645\u062a\u0645\u0643\u0646\u064b\u0627 \u0645\u0646):\n                </h3>\n                <div class=\"grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm sm:text-base font-bold text-purple-900\">\n                    <div class=\"bg-white p-3 rounded-xl border border-purple-100 flex items-start gap-2\">\n                        <span class=\"text-purple-500\">\u2714</span>\n                        <span>\u0634\u0631\u062d \u0645\u0639\u0646\u0649 \u0627\u0644\u0631\u0636\u0627 \u0648\u0627\u0644\u0642\u0646\u0627\u0639\u0629 \u0628\u0644\u063a\u0629 \u0628\u0633\u064a\u0637\u0629.</span>\n                    </div>\n                    <div class=\"bg-white p-3 rounded-xl border border-purple-100 flex items-start gap-2\">\n                        <span class=\"text-purple-500\">\u2714</span>\n                        <span>\u0630\u0643\u0631 \u062f\u0644\u064a\u0644 \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 \u0648\u062f\u0644\u064a\u0644 \u0645\u0646 \u0627\u0644\u0633\u0646\u0629 \u0639\u0644\u0649 \u0623\u0647\u0645\u064a\u0629 \u0627\u0644\u0642\u0646\u0627\u0639\u0629.</span>\n                    </div>\n                    <div class=\"bg-white p-3 rounded-xl border border-purple-100 flex items-start gap-2\">\n                        <span class=\"text-purple-500\">\u2714</span>\n                        <span>\u062a\u0642\u062f\u064a\u0645 \u0645\u062b\u0627\u0644 \u0639\u0645\u0644\u064a \u0645\u0646 \u062d\u064a\u0627\u062a\u0647 \u0627\u0644\u064a\u0648\u0645\u064a\u0629 \u064a\u064f\u0638\u0647\u0631 \u0641\u064a\u0647 \u0627\u0644\u0642\u0646\u0627\u0639\u0629.</span>\n                    </div>\n                </div>\n            </div>\n        </section>\n\n        <!-- 3. \u0627\u0644\u0646\u0634\u0627\u0637 \u0627\u0644\u062a\u062d\u0641\u064a\u0632\u064a \u0648\u0627\u0644\u062a\u0645\u0647\u064a\u062f (\u0635\u0641\u062d\u0627\u062a 6 - 10) -->\n        <section class=\"print-card bg-white rounded-3xl p-6 shadow-md border-4 border-orange-200 space-y-5\">\n            <div class=\"flex items-center gap-3 border-b-2 border-orange-100 pb-3\">\n                <span class=\"text-3xl\">\ud83c\udf34</span>\n                <h2 class=\"text-2xl font-black text-orange-600\">\u0627\u0644\u0646\u0634\u0627\u0637 \u0627\u0644\u062a\u062d\u0641\u064a\u0632\u064a \u0648\u0627\u0644\u062a\u0645\u0647\u064a\u062f</h2>\n            </div>\n\n            <!-- \u0642\u0635\u0629 \u0627\u0644\u062a\u0645\u0631 \u0648\u0627\u0644\u062d\u0644\u0648\u0649 \u0627\u0644\u062a\u0641\u0627\u0639\u0644\u064a\u0629 -->\n            <div class=\"bg-amber-50 border-2 border-amber-300 rounded-2xl p-5\">\n                <p class=\"font-bold text-lg text-slate-800 leading-relaxed mb-4\">\n                    <span class=\"bg-orange-500 text-white px-3 py-1 rounded-xl text-sm ml-2\">\u0627\u0644\u0633\u0624\u0627\u0644:</span>\n                    \u062a\u062e\u064a\u0644 \u0623\u0646 \u0639\u0646\u062f\u0643 \u062d\u0642\u064a\u0628\u0629 \u0641\u064a\u0647\u0627 <strong>\u062e\u0645\u0633 \u062d\u0628\u0627\u062a \u062a\u0645\u0631</strong>\u060c \u0648\u0635\u062f\u064a\u0642\u0643 \u0639\u0646\u062f\u0647 <strong>\u0635\u0646\u062f\u0648\u0642 \u0643\u0628\u064a\u0631 \u0645\u0646 \u0627\u0644\u062d\u0644\u0648\u0649</strong>\u060c \u0644\u0643\u0646\u0643 \u0623\u0643\u0644\u062a \u062a\u0645\u0631\u0643 \u0648\u0634\u0643\u0631\u062a \u0627\u0644\u0644\u0647\u060c \u0628\u064a\u0646\u0645\u0627 \u0635\u062f\u064a\u0642\u0643 \u0638\u0644 \u064a\u062a\u0630\u0645\u0631 \u0648\u064a\u0642\u0648\u0644: \u0644\u0627 \u0623\u0631\u064a\u062f \u0647\u0630\u0647 \u0627\u0644\u062d\u0644\u0648\u0649\u060c \u0623\u0631\u064a\u062f \u0634\u0648\u0643\u0648\u0644\u0627\u062a\u0629...\n                    <br><span class=\"text-orange-700
+    <!-- شريط الأدوات العلوي (للتحكم بالصوت والطباعة) -->
+    <div class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-sky-200 shadow-sm no-print">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl animate-float">🐝</span>
+                <span class="font-extrabold text-sky-700 text-lg sm:text-xl">بطاقة التعلم التفاعلية</span>
+            </div>
+            
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- زر تفعيل الصوت والتصفيق التجريبي -->
+                <button onclick="triggerEncouragement('أحسنت يا بطل! استعد للتعلم')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 border-2 border-amber-300 font-bold py-2 px-4 rounded-2xl flex items-center gap-2 transition transform active:scale-95 cursor-pointer">
+                    <span>👏</span>
+                    <span class="text-sm sm:text-base">تشجيع وتصفيق</span>
+                </button>
 
+                <!-- زر الطباعة A4 -->
+                <button onclick="window.print()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-5 rounded-2xl shadow-md flex items-center gap-2 transition transform active:scale-95 cursor-pointer">
+                    <span>🖨️</span>
+                    <span class="text-sm sm:text-base">طباعة (A4)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الحاوية الرئيسية للملخص -->
+    <main class="max-w-4xl mx-auto px-4 pt-6 space-y-6">
+
+        <!-- 1. بطاقة العنوان الرئيسية (صفحة 1) -->
+        <header class="print-card bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-white relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+                <div class="text-center sm:text-right space-y-2">
+                    <div class="inline-block bg-white/25 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-bold">
+                        مادة الإسلاميات | الصف الثالث
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl font-black drop-shadow-md">الرِّضَا وَالقَنَاعَة</h1>
+                    <p class="text-sky-100 font-bold text-base sm:text-lg flex items-center justify-center sm:justify-start gap-2">
+                        <span>⏱️</span>
+                        <span>الحجم الساعي المقترح لإتمام الدرس: أسبوع</span>
+                    </p>
+                </div>
+                <!-- رسم توضيحي (كنز السعادة) -->
+                <div class="bg-white/20 p-4 rounded-3xl backdrop-blur-sm border-2 border-white/40 text-center">
+                    <span class="text-6xl block mb-1">💎</span>
+                    <span class="text-xs font-extrabold bg-amber-400 text-amber-950 px-3 py-1 rounded-full">كنز لا يُشترى بالمال</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. الأهداف التعليمية والمخرجات (صفحات 2 - 5) -->
+        <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-amber-200">
+            <div class="flex items-center gap-3 mb-4 border-b-2 border-amber-100 pb-3">
+                <span class="text-3xl">🎯</span>
+                <h2 class="text-2xl font-black text-amber-600">الأهداف والمخرجات التعليمية</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                <!-- الأهداف القيمية -->
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+                    <h3 class="font-extrabold text-rose-700 text-lg mb-2 flex items-center gap-2">
+                        <span>❤️</span> الأهداف القيمية
+                    </h3>
+                    <ul class="space-y-2 text-sm sm:text-base text-slate-700 font-medium list-disc list-inside">
+                        <li>أن يرضى بما قسمه الله له ويقنع به.</li>
+                        <li>أن يقدر المتعلم قيمة النعم الصغيرة والكبيرة.</li>
+                        <li>أن يبتعد المتعلم عن الحسد والطمع.</li>
+                    </ul>
+                </div>
+
+                <!-- الأهداف المعرفية -->
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                    <h3 class="font-extrabold text-sky-700 text-lg mb-2 flex items-center gap-2">
+                        <span>🧠</span> الأهداف المعرفية
+                    </h3>
+                    <ul class="space-y-2 text-sm sm:text-base text-slate-700 font-medium list-disc list-inside">
+                        <li>أن يعرف معنى الرضا والقناعة ويميز بين القناعة والطمع.</li>
+                        <li>أن يميز الفرق بين القناعة والطمع.</li>
+                        <li>أن يستدل المتعلم بآيات وأحاديث تدعو إلى الرضا والقناعة.</li>
+                    </ul>
+                </div>
+
+                <!-- الأهداف المهارية -->
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <h3 class="font-extrabold text-emerald-700 text-lg mb-2 flex items-center gap-2">
+                        <span>🤝</span> الأهداف المهارية
+                    </h3>
+                    <ul class="space-y-2 text-sm sm:text-base text-slate-700 font-medium list-disc list-inside">
+                        <li>أن يُعبّر المتعلم عن مظاهر القناعة في حياته اليومية.</li>
+                        <li>أن يشارك في حوار حول كيف يكون الإنسان قنوعًا.</li>
+                        <li>أن يربط بين القيم التي يتعلمها وتصرفاته مع الآخرين.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- المخرجات التعليمية -->
+            <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4">
+                <h3 class="font-extrabold text-purple-800 text-lg mb-2 flex items-center gap-2">
+                    <span>🏆</span> المخرجات التعليمية (في نهاية الدرس سيكون الطالب متمكنًا من):
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm sm:text-base font-bold text-purple-900">
+                    <div class="bg-white p-3 rounded-xl border border-purple-100 flex items-start gap-2">
+                        <span class="text-purple-500">✔</span>
+                        <span>شرح معنى الرضا والقناعة بلغة بسيطة.</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-purple-100 flex items-start gap-2">
+                        <span class="text-purple-500">✔</span>
+                        <span>ذكر دليل من القرآن ودليل من السنة على أهمية القناعة.</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-purple-100 flex items-start gap-2">
+                        <span class="text-purple-500">✔</span>
+                        <span>تقديم مثال عملي من حياته اليومية يُظهر فيه القناعة.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. النشاط التحفيزي والتمهيد (صفحات 6 - 10) -->
+        <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-orange-200 space-y-5">
+            <div class="flex items-center gap-3 border-b-2 border-orange-100 pb-3">
+                <span class="text-3xl">🌴</span>
+                <h2 class="text-2xl font-black text-orange-600">النشاط التحفيزي والتمهيد</h2>
+            </div>
+
+            <!-- قصة التمر والحلوى التفاعلية -->
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5">
+                <p class="font-bold text-lg text-slate-800 leading-relaxed mb-4">
+                    <span class="bg-orange-500 text-white px-3 py-1 rounded-xl text-sm ml-2">السؤال:</span>
+                    تخيل أن عندك حقيبة فيها <strong>خمس حبات تمر</strong>، وصديقك عنده <strong>صندوق كبير من الحلوى</strong>، لكنك أكلت تمرك وشكرت الله، بينما صديقك ظل يتذمر ويقول: لا أريد هذه الحلوى، أريد شوكولاتة...
+                    <br><span class="text-orange-700 font-black mt-2 block">من منكما أسعد؟ ولماذا؟</span>
+                </p>
+
+                <!-- أزرار اختيار تفاعلية للأطفال -->
+                <div class="flex flex-wrap gap-3 no-print mb-3">
+                    <button onclick="checkStoryAnswer(true)" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 px-5 rounded-2xl shadow transition transform active:scale-95 cursor-pointer">
+                        🌴 الذي أكل تمره وشكر الله
+                    </button>
+                    <button onclick="checkStoryAnswer(false)" class="bg-rose-400 hover:bg-rose-500 text-white font-bold py-2.5 px-5 rounded-2xl shadow transition transform active:scale-95 cursor-pointer">
+                        🍬 الصديق الذي عنده صندوق الحلوى
+                    </button>
+                </div>
+
+                <!-- الإجابة المتوقعة -->
+                <div id="story-answer" class="answer-reveal hidden bg-white border-2 border-emerald-400 rounded-xl p-4 text-emerald-900">
+                    <span class="font-black text-emerald-600 block mb-1">💡 الإجابة المتوقعة:</span>
+                    <p class="font-bold text-base sm:text-lg">الذي أكل تمره وشكر الله، لأنه رضي بما عنده فشعر بالسعادة.</p>
+                </div>
+            </div>
+
+            <!-- التمهيد -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 space-y-3">
+                <h3 class="font-black text-sky-700 text-xl flex items-center gap-2">
+                    <span>🤔</span> تمهيد:
+                </h3>
+                <ul class="space-y-2 font-bold text-slate-700 text-base sm:text-lg">
+                    <li>• يا أحبائي، هل فكرتم يومًا لماذا بعض الناس دائمًا سعداء حتى لو لم يكونوا أغنياء؟</li>
+                    <li>• ولماذا بعض الناس عندهم أشياء كثيرة ولكنهم لا يبتسمون أبدًا؟</li>
+                </ul>
+                <div class="bg-gradient-to-r from-amber-100 to-yellow-100 border-2 border-amber-300 rounded-2xl p-4 mt-3 flex items-center gap-4">
+                    <span class="text-4xl">✨</span>
+                    <p class="font-extrabold text-amber-950 text-base sm:text-lg leading-relaxed">
+                        اليوم سنتحدث عن كنز عظيم اسمه <strong>الرضا والقناعة</strong>. هذا الكنز لا يُشترى بالمال، لكنه يجعل القلب مرتاحًا مطمئنًا.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. شرح الدرس: معنى الرضا ومعنى القناعة (صفحات 11 - 13) -->
+        <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-teal-200 space-y-5">
+            <div class="flex items-center gap-3 border-b-2 border-teal-100 pb-3">
+                <span class="text-3xl">📖</span>
+                <h2 class="text-2xl font-black text-teal-700">مفهوم الرضا والقناعة</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- بطاقة 01: معنى الرضا -->
+                <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-5 relative">
+                    <span class="bg-teal-600 text-white font-black px-3 py-1 rounded-xl text-sm">01</span>
+                    <h3 class="text-xl font-black text-teal-800 mt-2 mb-2">ما معنى الرضا؟</h3>
+                    <p class="text-slate-800 font-bold leading-relaxed text-base sm:text-lg">
+                        الرضا هو أن ترضى بما قسمه الله لك، ولا تغضب أو تتذمر لأنك تؤمن أن الله أرحم بك من نفسك، وأنه أعطاك ما هو خير لك.
+                    </p>
+                </div>
+
+                <!-- بطاقة 02: معنى القناعة ومثالها -->
+                <div class="bg-cyan-50 border-2 border-cyan-300 rounded-2xl p-5 relative">
+                    <span class="bg-cyan-600 text-white font-black px-3 py-1 rounded-xl text-sm">02</span>
+                    <h3 class="text-xl font-black text-cyan-800 mt-2 mb-2">ما معنى القناعة؟</h3>
+                    <p class="text-slate-800 font-bold leading-relaxed text-base sm:text-lg mb-3">
+                        القناعة أن تكتفي بما عندك، وأن تقول من قلبك: <span class="text-cyan-700 font-black">"الحمد لله، هذا يكفيني"</span>.
+                    </p>
+                    <div class="bg-white border border-cyan-200 rounded-xl p-3 text-sm sm:text-base font-bold text-slate-700 flex items-center gap-2">
+                        <span class="text-2xl">🍎</span>
+                        <span><strong>مثال:</strong> إذا أعطتك أمك فاكهة واحدة، وقلت: "الحمد لله، شكرًا يا أمي"، فأنت قنوع.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. الأدلة من القرآن الكريم والسنة النبوية (صفحات 14 - 15) -->
+        <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-emerald-200 space-y-5">
+            <div class="flex items-center gap-3 border-b-2 border-emerald-100 pb-3">
+                <span class="text-3xl">🕌</span>
+                <h2 class="text-2xl font-black text-emerald-700">الأدلة الشرعية على الرضا والقناعة</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- الدليل من القرآن -->
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-emerald-600 text-white font-bold px-3 py-1 rounded-xl text-sm">من القرآن الكريم</span>
+                        <p class="font-bold text-slate-700 mt-3 mb-2">قال الله تعالى:</p>
+                        <blockquote class="bg-white border-r-4 border-emerald-500 p-4 rounded-xl font-black text-emerald-900 text-lg sm:text-xl leading-relaxed shadow-sm">
+                            ﴿ لِكَيْلَا تَأْسَوْا عَلَىٰ مَا فَاتَكُمْ وَلَا تَفْرَحُوا بِمَا آتَاكُمْ ﴾
+                            <span class="block text-xs sm:text-sm font-bold text-emerald-600 mt-1">[سورة الحديد: 23]</span>
+                        </blockquote>
+                    </div>
+                    <p class="mt-3 text-slate-700 font-bold text-sm sm:text-base bg-emerald-100/70 p-3 rounded-xl">
+                        <strong>أي:</strong> لا تحزن كثيرًا على ما فاتك، ولا تفرح فرحًا مغرورًا بما تملكه، بل كن راضيًا ومتزنًا.
+                    </p>
+                </div>
+
+                <!-- الدليل من السنة -->
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-amber-600 text-white font-bold px-3 py-1 rounded-xl text-sm">من السنة النبوية</span>
+                        <p class="font-bold text-slate-700 mt-3 mb-2">قال رسول الله ﷺ:</p>
+                        <blockquote class="bg-white border-r-4 border-amber-500 p-4 rounded-xl font-black text-amber-950 text-lg sm:text-xl leading-relaxed shadow-sm">
+                            « ارْضَ بِمَا قَسَمَ اللَّهُ لَكَ تَكُنْ أَغْنَى النَّاسِ »
+                            <span class="block text-xs sm:text-sm font-bold text-amber-700 mt-1">(رواه الترمذي)</span>
+                        </blockquote>
+                    </div>
+                    <p class="mt-3 text-slate-700 font-bold text-sm sm:text-base bg-amber-100/70 p-3 rounded-xl">
+                        <strong>أي:</strong> إذا كنت ترضى بما أعطاك الله، فأنت أغنى الناس حتى لو لم تملك الكثير.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. قيم وتوجيهات سلوكية وخلاصة الدرس (صفحات 16 - 19) -->
+        <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-indigo-200 space-y-5">
+            <div class="flex items-center gap-3 border-b-2 border-indigo-100 pb-3">
+                <span class="text-3xl">🐝</span>
+                <h2 class="text-2xl font-black text-indigo-700">كيف نكون قنوعين؟ وخلاصة الدرس</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- حكمة الاختلاف -->
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 font-bold text-slate-800 text-base sm:text-lg leading-relaxed">
+                    يا أحبائي، الله سبحانه وتعالى خلقنا مختلفين، فواحد طويل وآخر قصير، واحد غني وآخر بسيط، ولكن <strong>السعادة لا تأتي من كثرة المال أو الألعاب، بل من الرضا بما عندنا.</strong>
+                </div>
+
+                <!-- ماذا نقول عند النظر للآخرين -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-center">
+                        <span class="text-3xl block mb-1">👀✨</span>
+                        <p class="font-bold text-slate-700 mb-1">إذا نظرت إلى من يملك أكثر منك، قل:</p>
+                        <p class="font-black text-xl text-sky-700 bg-white py-2 px-4 rounded-xl border border-sky-200 inline-block">« اللهم بارك له »</p>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
+                        <span class="text-3xl block mb-1">🤲💚</span>
+                        <p class="font-bold text-slate-700 mb-1">وانظر إلى من يملك أقل منك، وقل:</p>
+                        <p class="font-black text-xl text-emerald-700 bg-white py-2 px-4 rounded-xl border border-emerald-200 inline-block">« الحمد لله على ما أعطاني »</p>
+                    </div>
+                </div>
+
+                <!-- مثل النحلة -->
+                <div class="bg-yellow-50 border-2 border-yellow-300 rounded-2xl p-4 flex items-center gap-4">
+                    <span class="text-4xl">🐝🌸</span>
+                    <p class="font-extrabold text-amber-900 text-base sm:text-lg">
+                        كن مثل النحلة ترضى بالزهرة الصغيرة، وتصنع منها عسلًا طيبًا.
+                    </p>
+                </div>
+
+                <!-- الخلاصة -->
+                <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl p-5 shadow-md">
+                    <h3 class="font-black text-xl mb-3 flex items-center gap-2">
+                        <span>📌</span> الخلاصة:
+                    </h3>
+                    <ul class="space-y-2 font-bold text-base sm:text-lg">
+                        <li>• الرضا هو أن ترضى بقضاء الله.</li>
+                        <li>• القناعة هي الاكتفاء بما عندك دون التذمر.</li>
+                        <li>• من رضي وقنع عاش سعيدًا، ومن طمع ولم يشكر عاش مهمومًا.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. الأنشطة والتدريبات التفاعلية (صفحات 20 - 27) -->
+        <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-pink-200 space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-pink-100 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">✏️</span>
+                    <h2 class="text-2xl font-black text-pink-600">أنشطة وتدريبات: هيا بنا نختبر معلوماتنا</h2>
+                </div>
+                <span class="bg-pink-100 text-pink-700 font-extrabold px-3 py-1 rounded-full text-sm no-print">تفاعلي</span>
+            </div>
+
+            <!-- التدريب 1: أكمل الفراغ -->
+            <div class="bg-pink-50/60 border-2 border-pink-200 rounded-2xl p-5 space-y-4">
+                <h3 class="font-black text-lg text-pink-800">1. أكمل الفراغ بالكلمة المناسبة:</h3>
+                
+                <!-- الفقرة الأولى -->
+                <div class="bg-white p-4 rounded-xl border border-pink-200 space-y-2">
+                    <p class="font-bold text-slate-800 text-base sm:text-lg leading-loose">
+                        • الرضا يجعلني 
+                        <select id="blank1" onchange="checkBlank1()" class="no-print bg-amber-100 border-2 border-amber-400 rounded-xl px-3 py-1 font-black text-amber-900 cursor-pointer focus:outline-none">
+                            <option value="">-- اختر --</option>
+                            <option value="سعيدًا">سعيدًا</option>
+                            <option value="حزينًا">حزينًا</option>
+                            <option value="غاضبًا">غاضبًا</option>
+                        </select>
+                        <span class="hidden print-only font-bold">.................................</span>
+                        حتى لو لم أملك كل شيء.
+                    </p>
+                    <p id="blank1-feedback" class="text-sm font-bold hidden no-print"></p>
+                </div>
+
+                <!-- الفقرة الثانية -->
+                <div class="bg-white p-4 rounded-xl border border-pink-200 space-y-2">
+                    <p class="font-bold text-slate-800 text-base sm:text-lg leading-loose">
+                        • قال النبي ﷺ: « ارضَ بما 
+                        <select id="blank2" onchange="checkBlank2()" class="no-print bg-amber-100 border-2 border-amber-400 rounded-xl px-3 py-1 font-black text-amber-900 cursor-pointer focus:outline-none">
+                            <option value="">-- اختر --</option>
+                            <option value="قسم الله لك">قسم الله لك</option>
+                            <option value="يملكه غيرك">يملكه غيرك</option>
+                            <option value="تتمناه فقط">تتمناه فقط</option>
+                        </select>
+                        <span class="hidden print-only font-bold">.......................................</span>
+                        تكن أغنى الناس ».
+                    </p>
+                    <p id="blank2-feedback" class="text-sm font-bold hidden no-print"></p>
+                </div>
+            </div>
+
+            <!-- التدريب 2: صح أو خطأ -->
+            <div class="bg-sky-50/60 border-2 border-sky-200 rounded-2xl p-5 space-y-4">
+                <h3 class="font-black text-lg text-sky-800">2. صح أو خطأ (اختر الإجابة الصحيحة):</h3>
+
+                <!-- جملة 1 -->
+                <div class="bg-white p-4 rounded-xl border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span class="font-bold text-slate-800 text-base">• القناعة تعني أن لا أطلب أبدًا أي شيء.</span>
+                    <div class="flex items-center gap-2 no-print" id="tf-1">
+                        <button onclick="checkTF(1, true, false)" class="px-4 py-1.5 rounded-xl border-2 border-slate-300 font-bold hover:bg-slate-100 cursor-pointer">✔️ صح</button>
+                        <button onclick="checkTF(1, false, false)" class="px-4 py-1.5 rounded-xl border-2 border-slate-300 font-bold hover:bg-slate-100 cursor-pointer">❌ خطأ</button>
+                    </div>
+                    <span class="hidden print-only font-bold text-slate-500">( &nbsp;&nbsp;&nbsp;&nbsp; )</span>
+                </div>
+
+                <!-- جملة 2 -->
+                <div class="bg-white p-4 rounded-xl border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span class="font-bold text-slate-800 text-base">• الرضا يجعلني أشكر الله دائمًا.</span>
+                    <div class="flex items-center gap-2 no-print" id="tf-2">
+                        <button onclick="checkTF(2, true, true)" class="px-4 py-1.5 rounded-xl border-2 border-slate-300 font-bold hover:bg-slate-100 cursor-pointer">✔️ صح</button>
+                        <button onclick="checkTF(2, false, true)" class="px-4 py-1.5 rounded-xl border-2 border-slate-300 font-bold hover:bg-slate-100 cursor-pointer">❌ خطأ</button>
+                    </div>
+                    <span class="hidden print-only font-bold text-slate-500">( &nbsp;&nbsp;&nbsp;&nbsp; )</span>
+                </div>
+
+                <!-- جملة 3 -->
+                <div class="bg-white p-4 rounded-xl border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span class="font-bold text-slate-800 text-base">• الحسد يعني أن أتمنى الخير للناس.</span>
+                    <div class="flex items-center gap-2 no-print" id="tf-3">
+                        <button onclick="checkTF(3, true, false)" class="px-4 py-1.5 rounded-xl border-2 border-slate-300 font-bold hover:bg-slate-100 cursor-pointer">✔️ صح</button>
+                        <button onclick="checkTF(3, false, false)" class="px-4 py-1.5 rounded-xl border-2 border-slate-300 font-bold hover:bg-slate-100 cursor-pointer">❌ خطأ</button>
+                    </div>
+                    <span class="hidden print-only font-bold text-slate-500">( &nbsp;&nbsp;&nbsp;&nbsp; )</span>
+                </div>
+            </div>
+
+            <!-- التدريب 3: النشاط الصفي والواجب المنزلي -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- النشاط الصفي (صفحة 25) -->
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 space-y-3">
+                    <h3 class="font-black text-lg text-amber-800 flex items-center gap-2">
+                        <span>🎨</span> 3. نشاط صفي (المهمة في دفتر النشاط):
+                    </h3>
+                    <p class="text-sm sm:text-base font-bold text-slate-700">
+                        اكتب ثلاثة أشياء بسيطة عندك، تحمد الله عليها. وارسم واحدة منها، ثم اكتب تحتها: <strong>"أنا قنوع، الحمد لله"</strong>.
+                    </p>
+                    <div class="space-y-2 pt-1">
+                        <input type="text" placeholder="1. الشيء الأول..." class="w-full bg-white border border-amber-300 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:border-amber-500">
+                        <input type="text" placeholder="2. الشيء الثاني..." class="w-full bg-white border border-amber-300 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:border-amber-500">
+                        <input type="text" placeholder="3. الشيء الثالث..." class="w-full bg-white border border-amber-300 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div class="bg-white border-2 border-dashed border-amber-400 rounded-xl h-28 flex flex-col items-center justify-center text-amber-700/70 p-2 text-center">
+                        <span class="text-xs font-bold no-print">مساحة للرسم عند الطباعة</span>
+                        <span class="font-black text-amber-800 mt-auto">"أنا قنوع، الحمد لله"</span>
+                    </div>
+                </div>
+
+                <!-- الواجب المنزلي (صفحات 26 - 27) -->
+                <div class="bg-orange-50 border-2 border-orange-300 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <h3 class="font-black text-lg text-orange-800 flex items-center gap-2">
+                            <span>🏠</span> واجب منزلي:
+                        </h3>
+                        <p class="text-sm sm:text-base font-bold text-slate-700">
+                            اكتب قصة قصيرة بعنوان: <strong class="text-orange-700">"يوم قنعت بما عندي"</strong>.
+                        </p>
+                        <textarea rows="5" placeholder="اكتب قصتك الجميلة هنا يا بطل..." class="w-full bg-white border border-orange-300 rounded-xl p-3 text-sm font-bold focus:outline-none focus:border-orange-500"></textarea>
+                    </div>
+                    <button onclick="triggerEncouragement('مذهل! كتابتك رائعة جدًا')" class="no-print w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl shadow transition transform active:scale-95 cursor-pointer">
+                        🌟 أتممت كتابة القصة!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. كفارة المجلس والختام (صفحات 28 - 29) -->
+        <footer class="print-card bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-3xl p-6 text-center shadow-lg border-4 border-white space-y-3">
+            <h3 class="font-black text-xl text-emerald-100">🤲 كَفَّارَةُ المَجلِس</h3>
+            <p class="font-extrabold text-xl sm:text-2xl leading-relaxed">
+                « سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ »
+            </p>
+            <div class="pt-2 border-t border-white/20 flex items-center justify-center gap-2">
+                <span class="text-2xl">💐</span>
+                <span class="font-black text-lg">شكرًا لكم يا أبطال الصف الثالث!</span>
+                <span class="text-2xl">💐</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- البرمجة التفاعلية والأصوات التشجيعية -->
+    <script>
+        // قائمة العبارات التشجيعية المطلوبة
+        const praisePhrases = [
+            { text: "بارك الله فيك!", emoji: "🌟" },
+            { text: "أحسنت يا بطل!", emoji: "🏆" },
+            { text: "رائع وممتاز!", emoji: "🎉" },
+            { text: "مذهل جدًا!", emoji: "🚀" }
+        ];
+
+        // دالة لتوليد صوت تصفيق مريح ونغمة فرح باستخدام Tone.js (بدون روابط خارجية)
+        async function playCelebrationSound() {
+            try {
+                await Tone.start();
+                const now = Tone.now();
+
+                // 1. نغمة موسيقية مبهجة للأطفال (Arpeggio)
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.2, sustain: 0.2, release: 0.5 }
+                }).toDestination();
+                synth.volume.value = -6;
+
+                synth.triggerAttackRelease("C5", "16n", now);
+                synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                synth.triggerAttackRelease(["C6", "E6"], "4n", now + 0.3);
+
+                // 2. محاكاة تصفيق ناعم ومريح (Soft Applause)
+                const filter = new Tone.Filter({
+                    type: "bandpass",
+                    frequency: 1200,
+                    Q: 0.8
+                }).toDestination();
+
+                const noise = new Tone.NoiseSynth({
+                    noise: { type: "pink" },
+                    envelope: { attack: 0.01, decay: 0.12, sustain: 0, release: 0.05 }
+                }).connect(filter);
+                noise.volume.value = -10;
+
+                // نبضات تصفيق متتالية ناعمة
+                const clapTimes = [0.05, 0.18, 0.32, 0.45, 0.60, 0.75, 0.90, 1.08];
+                clapTimes.forEach(offset => {
+                    noise.triggerAttackRelease("32n", now + offset);
+                });
+
+            } catch (e) {
+                console.log("Audio requires user interaction first.");
+            }
+        }
+
+        // نطق العبارة التشجيعية باللغة العربية إن توفر الصوت في المتصفح
+        function speakArabicPraise(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 1.05;
+                utterance.pitch = 1.2; // نبرة لطيفة ومشجعة للأطفال
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // إظهار رسالة التشجيع والصوت والاحتفال
+        let toastTimeout;
+        function triggerEncouragement(customMessage = null) {
+            const randomPraise = praisePhrases[Math.floor(Math.random() * praisePhrases.length)];
+            const messageToShow = customMessage || randomPraise.text;
+            const emojiToShow = randomPraise.emoji;
+
+            const toast = document.getElementById('encouragement-toast');
+            document.getElementById('toast-text').textContent = messageToShow;
+            document.getElementById('toast-emoji').textContent = emojiToShow;
+
+            toast.classList.remove('hidden');
+            
+            // تشغيل التصفيق والنغمة
+            playCelebrationSound();
+            speakArabicPraise(messageToShow);
+
+            // إطلاق قصاصات ورقية ملونة خفيفة
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 45,
+                    spread: 60,
+                    origin: { y: 0.7 }
+                });
+            }
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        // التحقق من إجابة قصة التمر والحلوى
+        function checkStoryAnswer(isCorrect) {
+            const answerBox = document.getElementById('story-answer');
+            answerBox.classList.remove('hidden');
+            if (isCorrect) {
+                triggerEncouragement("أحسنت! بارك الله فيك");
+            } else {
+                speakArabicPraise("حاول مرة أخرى، فكر في من شكر الله");
+            }
+        }
+
+        // التحقق من الفراغ الأول
+        function checkBlank1() {
+            const val = document.getElementById('blank1').value;
+            const fb = document.getElementById('blank1-feedback');
+            fb.classList.remove('hidden');
+            if (val === "سعيدًا") {
+                fb.textContent = "✅ رائع! الرضا يجعلني سعيدًا حتى لو لم أملك كل شيء.";
+                fb.className = "text-sm font-bold text-emerald-600 mt-1 no-print";
+                triggerEncouragement("رائع! إجابة صحيحة");
+            } else if (val !== "") {
+                fb.textContent = "🤔 فكر جيدًا يا بطل! الرضا يجلب السعادة للقلب.";
+                fb.className = "text-sm font-bold text-rose-600 mt-1 no-print";
+            } else {
+                fb.classList.add('hidden');
+            }
+        }
+
+        // التحقق من الفراغ الثاني
+        function checkBlank2() {
+            const val = document.getElementById('blank2').value;
+            const fb = document.getElementById('blank2-feedback');
+            fb.classList.remove('hidden');
+            if (val === "قسم الله لك") {
+                fb.textContent = "✅ مذهل! «ارضَ بما قسم الله لك تكن أغنى الناس».";
+                fb.className = "text-sm font-bold text-emerald-600 mt-1 no-print";
+                triggerEncouragement("مذهل! بارك الله فيك");
+            } else if (val !== "") {
+                fb.textContent = "🤔 تذكر الحديث الشريف وحاول مرة أخرى!";
+                fb.className = "text-sm font-bold text-rose-600 mt-1 no-print";
+            } else {
+                fb.classList.add('hidden');
+            }
+        }
+
+        // التحقق من أسئلة صح أو خطأ
+        function checkTF(questionNum, userChoice, correctAnswer) {
+            const container = document.getElementById(`tf-${questionNum}`);
+            const buttons = container.querySelectorAll('button');
+            
+            // إعادة ضبط ألوان الأزرار
+            buttons.forEach(btn => {
+                btn.className = "px-4 py-1.5 rounded-xl border-2 border-slate-300 font-bold hover:bg-slate-100 cursor-pointer";
+            });
+
+            const clickedBtn = userChoice ? buttons[0] : buttons[1];
+
+            if (userChoice === correctAnswer) {
+                clickedBtn.className = "px-4 py-1.5 rounded-xl border-2 border-emerald-600 bg-emerald-500 text-white font-black shadow";
+                triggerEncouragement();
+            } else {
+                clickedBtn.className = "px-4 py-1.5 rounded-xl border-2 border-rose-600 bg-rose-500 text-white font-black";
+                speakArabicPraise("حاول مرة أخرى يا بطل");
+            }
+        }
+    </script>
+</body>
+</html>
