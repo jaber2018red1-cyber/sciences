@@ -1,1 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آدابُ الحَديثِ - إسلاميات | الصف الثالث</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
 
+  <style>
+    /* إعدادات الخطوط والألوان الجذابة لعمر 8 سنوات */
+    :root {
+      --bg-cream: #FFFDF7;
+      --primary-teal: #0D9488;
+      --primary-orange: #EA580C;
+      --sun-yellow: #F59E0B;
+      --sky-blue: #0284C7;
+      --berry-purple: #7C3AED;
+      --mint-green: #10B981;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(245, 158, 11, 0.14) 0%, transparent 25%),
+        radial-gradient(circle at 90% 15%, rgba(13, 148, 136, 0.14) 0%, transparent 28%),
+        radial-gradient(circle at 20% 85%, rgba(234, 88, 12, 0.12) 0%, transparent 25%),
+        radial-gradient(circle at 85% 85%, rgba(124, 58, 237, 0.12) 0%, transparent 28%);
+      color: #1E293B;
+      line-height: 1.85;
+      overflow-x: hidden;
+    }
+
+    .kid-card {
+      background: #FFFFFF;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 0 0 3px rgba(245, 158, 11, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .kid-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12), 0 0 0 3px rgba(13, 148, 136, 0.28);
+    }
+
+    .hadith-box {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FFEDD5 50%, #CCFBF1 100%);
+      border: 3px dashed #F59E0B;
+      border-radius: 1.5rem;
+    }
+
+    .option-btn {
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.28s ease-out forwards;
+    }
+
+    /* تنسيق الطباعة A4 بدون أي كلام زائد في أعلى التبويب أو هامش غير مرغوب */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 12mm 12mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        line-height: 1.55 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+      }
+
+      .kid-card {
+        box-shadow: none !important;
+        border: 2px solid #CBD5E1 !important;
+        border-radius: 14px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px !important;
+        padding: 14px !important;
+      }
+
+      .hadith-box {
+        background: #FEF9E7 !important;
+        border: 2px solid #D97706 !important;
+        break-inside: avoid;
+      }
+
+      .page-break-before {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      .grid {
+        display: block !important;
+      }
+
+      .grid > div {
+        margin-bottom: 12px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- شريط التحكم العلوي التفاعلي (يختفي عند الطباعة) -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b-4 border-amber-400 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white text-2xl shadow">
+          💬
+        </span>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black text-teal-800">آدابُ الحَديثِ</h1>
+          <p class="text-xs sm:text-sm font-bold text-orange-600">إسلاميات | الصف الثالث • الحجم الساعي المقترح لإتمام الدرس: أسبوع</p>
+        </div>
+      </div>
+
+      <!-- عداد النجوم وأزرار الصوت والطباعة -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-400 text-amber-900 px-3 py-1.5 rounded-2xl font-extrabold text-sm">
+          <span>⭐</span>
+          <span>نجومي:</span>
+          <span id="stars-count" class="text-orange-600 text-base">0</span>
+        </div>
+
+        <button
+          type="button"
+          id="toggle-sound-btn"
+          onclick="toggleSound()"
+          class="bg-sky-100 hover:bg-sky-200 text-sky-900 border-2 border-sky-400 px-3 py-1.5 rounded-2xl font-bold text-sm transition cursor-pointer"
+        >
+          🔊 الصوت مفعل
+        </button>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          class="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white px-4 py-1.5 rounded-2xl font-extrabold text-sm shadow transition cursor-pointer flex items-center gap-1.5"
+        >
+          <span>🖨️</span>
+          <span>طباعة A4</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ترويسة خاصة بالطباعة فقط -->
+  <div class="print-only-header hidden text-center border-b-2 border-teal-700 pb-2 mb-3">
+    <h1 class="text-2xl font-black text-teal-900">ملخص وأنشطة درس: آدابُ الحَديثِ</h1>
+    <p class="text-sm font-bold text-slate-700">المادة: إسلاميات | الصف الثالث | الحجم الساعي المقترح لإتمام الدرس: أسبوع</p>
+  </div>
+
+  <!-- صندوق التشجيع العائم عند الإجابة -->
+  <div id="encouragement-banner" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%]">
+    <div id="banner-inner" class="rounded-3xl px-5 py-3.5 shadow-2xl border-4 flex items-center justify-between gap-3 animate-pop">
+      <div class="flex items-center gap-3">
+        <span id="banner-emoji" class="text-3xl">🌟</span>
+        <div>
+          <p id="banner-phrase" class="font-black text-lg sm:text-xl leading-snug"></p>
+          <p id="banner-sub" class="text-xs sm:text-sm font-bold opacity-90"></p>
+        </div>
+      </div>
+      <button type="button" onclick="hideBanner()" class="text-xl font-bold px-2 py-1 rounded-xl hover:bg-black/10 cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-6 space-y-7">
+
+    <!-- البطاقة التمهيدية للدرس -->
+    <section class="kid-card p-5 sm:p-7 border-r-8 border-r-teal-500">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-teal-100 text-teal-800 font-extrabold text-xs sm:text-sm px-3.5 py-1 rounded-full mb-2">
+            🌱 رحلتنا التعليمية يا أصدقاء • هل أنتم جاهزون؟
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">آدابُ الحَديثِ</h2>
+          <p class="text-slate-700 font-semibold mt-1">
+            ملخص شامل وكامل لجميع محاور الدرس وأهدافه ومخرجاته وقصته وتوجيهاته ومظاهره وأنشطته وكفارة المجلس كما وردت في الملف.
+          </p>
+        </div>
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 text-center shrink-0">
+          <div class="text-xs font-bold text-amber-800">الحجم الساعي المقترح لإتمام الدرس</div>
+          <div class="text-xl font-black text-orange-600">أسبوع</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الأول: الأهداف التعليمية والمخرجات التعليمية -->
+    <section class="space-y-4">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl sm:text-3xl">🎯</span>
+        <h2 class="text-xl sm:text-2xl font-black text-teal-800">الأهداف التعليمية والمخرجات التعليمية</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- الأهداف القيمية -->
+        <div class="kid-card p-5 border-t-4 border-t-rose-500">
+          <h3 class="text-lg font-black text-rose-700 mb-3 flex items-center gap-2">
+            <span>💖</span>
+            <span>الأهداف القيمية</span>
+          </h3>
+          <ul class="space-y-2 text-sm sm:text-base font-bold text-slate-800 list-disc pr-5">
+            <li>أَنْ يَتَحلَّى المُتَعلّمُ بخُلُقِ الصِّدقِ في الحَديثِ.</li>
+            <li>أَنْ يَحْرِصَ على الكَلامِ الطَّيِّبِ، ويبتعد عن الشباب والكلام السيئ.</li>
+            <li>أَنْ يَحتَرِمَ المُتَعلَّمُ الآخَرِينَ فِي حَدِيثِهِ مَعَهُم.</li>
+            <li>أَنْ يَقتَدِيَ المُتَعلَّمُ بأخلاقِ النَّبِيِّ مُحمَّدٍ صَلَّى اللهُ عليهِ وسلَّمَ فِي الكلام والحديث.</li>
+          </ul>
+        </div>
+
+        <!-- الأهداف المعرفية -->
+        <div class="kid-card p-5 border-t-4 border-t-sky-500">
+          <h3 class="text-lg font-black text-sky-700 mb-3 flex items-center gap-2">
+            <span>📚</span>
+            <span>الأهداف المعرفية</span>
+          </h3>
+          <ul class="space-y-2 text-sm sm:text-base font-bold text-slate-800 list-disc pr-5">
+            <li>أنْ يُعِدَّدَ المُتَعلِّمُ مَظاهِرَ آداب الحديث في الإسلام.</li>
+            <li>أَنْ يَذكر حديثًا نبويًّا عن الكَلِمَةِ الطَّيِّبَةِ.</li>
+            <li>أَنْ يُبَيِّنَ أَهَمِّيَّةَ حِفظ اللسانِ والتَّحلي بالكَلامِ الحَسَنِ.</li>
+            <li>أَنْ يُوضّحَ المُحَرَّماتِ اللَّفظِيَّةَ كالغِيبَةِ والنَّمِيمَةِ والسُّحْرِيَةِ.</li>
+          </ul>
+        </div>
+
+        <!-- الأهداف المهارية -->
+        <div class="kid-card p-5 border-t-4 border-t-amber-500">
+          <h3 class="text-lg font-black text-amber-700 mb-3 flex items-center gap-2">
+            <span>🛠️</span>
+            <span>الأهداف المهارية</span>
+          </h3>
+          <ul class="space-y-2 text-sm sm:text-base font-bold text-slate-800 list-disc pr-5">
+            <li>أنْ يُمَيَّزَ المُتَعلَّمُ بينَ الكَلامِ الطَّيِّبِ والكَلامِ السَّيِّئ.</li>
+            <li>أَنْ يُطَبِّقَ آداب الحديث والاستماع في حَياتِهِ اليَوميَّةِ.</li>
+            <li>أَنْ يُعَبِّرَ المُتَعلَّمُ عن رأيه بأسلوب مُهذِّبٍ ومحترم.</li>
+            <li>أنْ يُمارس الاستئذان والحديث بصوت هادي أمام الآخرين.</li>
+          </ul>
+        </div>
+
+        <!-- المخرجات التعليمية -->
+        <div class="kid-card p-5 border-t-4 border-t-emerald-500">
+          <h3 class="text-lg font-black text-emerald-700 mb-3 flex items-center gap-2">
+            <span>🌟</span>
+            <span>المخرجات التعليمية (في نهاية هذا الدرس، يكون المتعلم قادرًا على)</span>
+          </h3>
+          <ul class="space-y-2 text-sm sm:text-base font-bold text-slate-800 list-disc pr-5">
+            <li>أَنْ يُرَدِّدَ الحديثَ الشَّرِيفَ: "الكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ".</li>
+            <li>أَنْ يُعِدَّدَ ثَلاثَةً مِن مَظاهِرِ آداب الحديث في الإسلام.</li>
+            <li>أَنْ يُمَيِّزَ بينَ الكَلامِ الطَّيِّبِ والكَلامِ المُحرَّمِ.</li>
+            <li>أَنْ يُطَبِّقَ أُساليب الحَديثِ المُهذّب في مواقف حياتِهِ اليَومية.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: النشاط التحفيزي / القصة المشوقة والأسئلة والنشاط التفاعلي -->
+    <section class="kid-card p-5 sm:p-6 border-r-8 border-r-purple-500 space-y-4">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl sm:text-3xl">📖</span>
+        <h2 class="text-xl sm:text-2xl font-black text-purple-800">النشاط التحفيزي / جذب الانتباه: هَيَا بِنَا نَستمع إلى قصة مشوقة</h2>
+      </div>
+
+      <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4 space-y-3 text-slate-800 font-bold">
+        <p>
+          في أحدِ الفُصولِ، جَلَسَتِ البَناتُ يتبادَلنَ الحَديث قَبلَ بَدءِ الحِيَّةِ، فقالَت هِنْدُ: "إِنَّ ثَوبَ نُورِ اليوم غريبٌ!"، وضحكت.
+        </p>
+        <p>
+          فَرَدَّت عَلَيْها صَدِيقَتُها فَاطِمَةُ بِهُدوء: "يَا هِندُ، لا يجوز لنا أن نَسخَرَ من أحَدٍ، فَإِنَّ رَسُولَ اللهِ صلَّى اللهُ عليهِ وسلَّمَ قالَ:
+          <span class="text-teal-800 font-black">«المُسلِمُ مَنْ سَلِمَ المُسلِمُونَ مِن لِسانِهِ ويَدِهِ»</span>."
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+          <h3 class="font-black text-amber-900 mb-2">❓ أسئِلَةٌ تحفيزية:</h3>
+          <ol class="list-decimal pr-5 space-y-1.5 text-sm sm:text-base font-bold text-slate-800">
+            <li>ما رأيكُنَّ فِي كَلام هند؟</li>
+            <li>هل الكَلامُ يُؤذِي مِثْلَ الضَّرب أحيانًا ؟</li>
+            <li>مَن تَعرِفُ حَدِيثًا عن الكَلِمَةِ الطَّيِّبَةِ ؟</li>
+          </ol>
+        </div>
+
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+          <h3 class="font-black text-emerald-900 mb-2">🌷 نَشَاطٌ تَفاعُلِي:</h3>
+          <p class="text-sm sm:text-base font-bold text-slate-800">
+            أُرِيدُ مِن كُلِّ وَاحِدٍ مِنكُم أَنْ يَكْتُبَ كَلِمَةً طَيِّبَةً يُحِبُّ أَنْ يَسْمَعَهَا مِن غَيْرِهِ.
+          </p>
+          <p class="text-sm sm:text-base font-extrabold text-teal-800 mt-2">
+            سَنَجْمَعُ كَلِمَاتِكُم الطَّيِّبَةَ فِي "بُسْتَانِ الكَلِمَاتِ الجَمِيلَةِ"، لِنُزِّيِّنَ بِهِ أَخْلاقَنَا وَنُرَسِّخَ آدَابَ الحَدِيثِ فِي نُفُوسِنَا.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: حث الإسلام على الآداب وحق اللسان والأحاديث النبوية -->
+    <section class="space-y-4">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl sm:text-3xl">🕌</span>
+        <h2 class="text-xl sm:text-2xl font-black text-teal-800">الإسلامُ يُحَثُّ على الآداب والأخلاق الكريمة وحق اللسان</h2>
+      </div>
+
+      <div class="kid-card p-5 sm:p-6 space-y-4">
+        <p class="text-base sm:text-lg font-bold text-slate-800">
+          الإِسْلَامُ دِينٌ يَحُثُ عَلَى التَّخَلُّقِ بِالأَدَابِ وَالأَخْلَاقِ الكَرِيمَةِ، وَيُرَبِّي المُسْلِمَ عَلَى أَنْ يَكُونَ صَادِقًا فِي كَلَامِهِ ، طَيِّبًا فِي لِسَانِهِ ، لَا يَقُولُ إِلَّا الحَقَّ، وَلَا يَنْطِقُ إِلَّا بِالكَلِمَاتِ الجَمِيلَةِ الَّتِي تُدْخِلُ السُّرُورَ عَلَى النَّاسِ.
+        </p>
+
+        <div class="hadith-box p-4 sm:p-5 text-center space-y-2">
+          <div class="text-sm font-extrabold text-orange-700">📜 وَقَدْ بَيَّنَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَضْلَ الكَلِمَةِ الطَّيِّبَةِ فِي قَوْلِهِ:</div>
+          <div class="text-xl sm:text-2xl font-black text-teal-900">
+            "الكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ"
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-800">
+            فَالمُسْلِمُ يَسْتَعْمِلُ لِسَانَهُ فِيمَا يُرْضِي اللَّهَ، وَيَبْتَعِدُ عَنِ الكَذِبِ وَالفُحْشِ وَالسُّوءِ فِي الكَلَامِ.
+          </p>
+        </div>
+
+        <div class="hadith-box p-4 sm:p-5 text-center space-y-1">
+          <div class="text-sm font-extrabold text-orange-700">📜 قال رسولُ اللهِ صلَّى اللهُ عليهِ وسلَّمَ:</div>
+          <div class="text-xl sm:text-2xl font-black text-teal-900">
+            "المُسْلِمُ مَنْ سَلِمَ المُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"
+          </div>
+        </div>
+
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-5">
+          <h3 class="text-lg font-black text-sky-900 mb-2.5">🗣️ ماذا نفعلُ لِنُعطِي هذا اللّسانَ حَقَّهُ؟</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm sm:text-base font-bold text-slate-800 list-disc pr-5">
+            <li>نَحْمَدُ اللهَ وَنَشْكُرُهُ عَلَى نِعْمَةِ اللِّسَانِ.</li>
+            <li>لا تَكْذِبُ.</li>
+            <li>لَا نَتَحَدَّثُ بِالحَدِيثِ السَّيِّ.</li>
+            <li>لا نَرْفَعُ أَصْوَاتَنَا عَالِيًا أَمَامَ الكِبَارِ وَأَمَامَ أُمَّهَاتِنَا وَآبَائِنَا.</li>
+            <li>إِذَا خَاطَبَنَا أَحَدٌ نُنْصِتُ لِنَسْمَعَ مَا يَقُولُ.</li>
+            <li>لَا نُسِيءُ إِلَى الْآخَرِينَ بِكَلَامٍ خَارِجِ عَنْ حُدُودِ الأَدَبِ وَاللَّيَاقَةِ.</li>
+            <li>وَإِذَا طُلِبَ مِنَّا كَتْمُ سِرٌّ عَلَيْنَا أَنْ نَحْفَظَهُ وَنَكْتُمَهُ.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الرابع: التوجيهات والنشيد -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- توجيهات -->
+      <div class="kid-card p-5 sm:p-6 border-t-4 border-t-orange-500">
+        <h2 class="text-xl font-black text-orange-700 mb-3 flex items-center gap-2">
+          <span>📌</span>
+          <span>توجيهات</span>
+        </h2>
+        <ul class="space-y-2 text-sm sm:text-base font-bold text-slate-800 list-disc pr-5">
+          <li>أَسْتَأْذِنُ قَبْلَ أَنْ أَتَكَلَّمَ.</li>
+          <li>أَتَكَلَّمُ بِكَلَامٍ مُفِيدٍ وَاضِحٍ وَغَيْرِ بَذِيءٍ.</li>
+          <li>أَتَكَلَّمُ بِكَلَامٍ طَيِّبٍ وَمُهَذَّبٍ، لِكَيْ يُحِبَّنِيَ اللَّهُ تَعَالَى.</li>
+          <li>أَتَكَلَّمُ بِصَوْتٍ هَادِي.</li>
+          <li>أَبْتَسِمُ أَثْنَاءَ مُحَادَثَةِ الْآخَرِينَ.</li>
+          <li>أَسْتَمِعُ إِلَى كَلَامِ الْآخَرِينَ وَلَا أُقَاطِعُهُمْ.</li>
+          <li>أحِبُّ سَيِّدَنَا مُحَمَّدًا صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَأُحِبُّ أَنْ أَتَكَلَّمَ كَمَا كَانَ يَتَكَلَّمُ.</li>
+        </ul>
+      </div>
+
+      <!-- نشيد -->
+      <div class="kid-card p-5 sm:p-6 border-t-4 border-t-teal-500 bg-gradient-to-b from-teal-50/70 to-white">
+        <h2 class="text-xl font-black text-teal-800 mb-3 flex items-center gap-2">
+          <span>🎶</span>
+          <span>نشيد</span>
+        </h2>
+        <div class="space-y-1.5 text-base sm:text-lg font-extrabold text-slate-800 leading-relaxed text-center">
+          <p>أدبني الإسلام الأعظم من هدي رسولي أتعلم</p>
+          <p>لا أرفع صوتًا في المجلس لا ألمز أحدًا أو أهمس</p>
+          <p>لست أقاطع من يتكلم</p>
+          <p>أحسن حين أقول كلامًا لا مغتابًا أو نمامًا</p>
+          <p>وإذا ما خاطبني جاهل واطال لسانا بالباطل</p>
+          <p class="text-teal-700">أصبر ثم أقول سلامًا</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الخامس: مظاهر آداب الحديث وتجنب الكلام المحرم والكلام الطيب -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <!-- مظاهر آداب الحديث -->
+      <div class="kid-card p-5 border-t-4 border-t-sky-500">
+        <h2 class="text-lg sm:text-xl font-black text-sky-800 mb-3 flex items-center gap-2">
+          <span>✨</span>
+          <span>مظاهر آداب الحديث</span>
+        </h2>
+        <p class="text-xs font-bold text-slate-500 mb-2">(ومنها ما ورد في الملف: الليل)</p>
+        <ul class="space-y-2 text-sm sm:text-base font-bold text-slate-800 list-disc pr-5">
+          <li>إِفْشَاءُ السَّلَامِ وَلِينُ الكَلَامِ.</li>
+          <li>الصِّدْقُ فِي الحَدِيثِ وَاجْتِنَابُ الكَذِبِ.</li>
+          <li>طَلَاقَةُ الوَجْهِ وَبَشَاشَتُهُ.</li>
+          <li>تَجَنُّبُ الفُحْشِ فِي القَوْلِ.</li>
+          <li>البَسْمَلَةُ فِي أَوَّلِ الحَدِيثِ.</li>
+          <li>التَّحَدُّثُ بِمَا هُوَ خَيْرٌ.</li>
+          <li>احْتِرَامُ رَأْي الآخَرِين.</li>
+        </ul>
+      </div>
+
+      <!-- تجنب الكلام المحرم -->
+      <div class="kid-card p-5 border-t-4 border-t-rose-500">
+        <h2 class="text-lg sm:text-xl font-black text-rose-800 mb-3 flex items-center gap-2">
+          <span>🚫</span>
+          <span>تجنب الكلام المحرم</span>
+        </h2>
+        <ul class="space-y-2.5 text-sm sm:text-base font-bold text-slate-800 list-disc pr-5">
+          <li>أَنَا فَتًى مُسْلِمٌ ، عَلَّمَنِي دِينِي أَلَّا أَذْكُرُ عُيُوبَ الْآخَرِينَ وَلَا أَسْخَرُ مِنْهُمْ.</li>
+          <li>أَنَا فَتًى مُسْلِمٌ ، عَلَّمَنِي دِينِي أَلَّا أَغْتَابُ أَحَدًا وَلَا أَسْعَى بِالنَّمِيمَةِ.</li>
+        </ul>
+      </div>
+
+      <!-- الكلام الطيب -->
+      <div class="kid-card p-5 border-t-4 border-t-emerald-500">
+        <h2 class="text-lg sm:text-xl font-black text-emerald-800 mb-3 flex items-center gap-2">
+          <span>🌸</span>
+          <span>الكلام الطيب</span>
+        </h2>
+        <ul class="space-y-2.5 text-sm sm:text-base font-bold text-slate-800 list-disc pr-5">
+          <li>إذا عمل لي أحد معروفا أقول جزاك الله خيرا.</li>
+          <li>إذا أساء إلي زميلي لا أرد بكلام سيء.</li>
+          <li>إذا رأيت إنسانا على خطأ أنصحه بكلام طيب.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- القسم السادس: أنشطة وتقييمات تفاعلية (اختيارات / توصيل / ترتيب / إكمال بدون أسئلة مقالية) -->
+    <section class="page-break-before space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl sm:text-3xl">🎮</span>
+          <h2 class="text-xl sm:text-2xl font-black text-orange-700">أنشطة وتقييمات تفاعلية</h2>
+        </div>
+        <button
+          type="button"
+          onclick="resetAllActivities()"
+          class="no-print bg-slate-100 hover:bg-slate-200 text-slate-800 border-2 border-slate-300 px-3.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm cursor-pointer transition"
+        >
+          🔄 إعادة المحاولة
+        </button>
+      </div>
+
+      <!-- نشاط 1: صل لتكون جملة -->
+      <div class="kid-card p-5 sm:p-6 space-y-4">
+        <h3 class="text-lg font-black text-teal-800">1- صل لتكون جملة (اختر بداية الجملة ثم اختر نهايتها المناسبة):</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-slate-500">العمود الأول</div>
+            <button type="button" data-match-left="0" onclick="selectMatchLeft(0)" class="match-left w-full text-right p-3 rounded-2xl border-2 border-teal-300 bg-teal-50 hover:bg-teal-100 font-extrabold text-slate-900 cursor-pointer option-btn">
+              الكلمة الطيبة
+            </button>
+            <button type="button" data-match-left="1" onclick="selectMatchLeft(1)" class="match-left w-full text-right p-3 rounded-2xl border-2 border-teal-300 bg-teal-50 hover:bg-teal-100 font-extrabold text-slate-900 cursor-pointer option-btn">
+              لا نتحدث بالحديث
+            </button>
+            <button type="button" data-match-left="2" onclick="selectMatchLeft(2)" class="match-left w-full text-right p-3 rounded-2xl border-2 border-teal-300 bg-teal-50 hover:bg-teal-100 font-extrabold text-slate-900 cursor-pointer option-btn">
+              أتكلم بصوتٍ
+            </button>
+            <button type="button" data-match-left="3" onclick="selectMatchLeft(3)" class="match-left w-full text-right p-3 rounded-2xl border-2 border-teal-300 bg-teal-50 hover:bg-teal-100 font-extrabold text-slate-900 cursor-pointer option-btn">
+              أستأذن قبل
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-slate-500">العمود الثاني</div>
+            <button type="button" data-match-right="3" onclick="selectMatchRight(3)" class="match-right w-full text-right p-3 rounded-2xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 font-extrabold text-slate-900 cursor-pointer option-btn">
+              أن أتكلم
+            </button>
+            <button type="button" data-match-right="2" onclick="selectMatchRight(2)" class="match-right w-full text-right p-3 rounded-2xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 font-extrabold text-slate-900 cursor-pointer option-btn">
+              هادئ
+            </button>
+            <button type="button" data-match-right="1" onclick="selectMatchRight(1)" class="match-right w-full text-right p-3 rounded-2xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 font-extrabold text-slate-900 cursor-pointer option-btn">
+              السيء
+            </button>
+            <button type="button" data-match-right="0" onclick="selectMatchRight(0)" class="match-right w-full text-right p-3 rounded-2xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 font-extrabold text-slate-900 cursor-pointer option-btn">
+              صدقة
+            </button>
+          </div>
+        </div>
+        <div id="match-status" class="text-sm font-extrabold text-teal-800"></div>
+      </div>
+
+      <!-- نشاط 2: املأ الفراغ بالكلمات المناسبة -->
+      <div class="kid-card p-5 sm:p-6 space-y-4">
+        <h3 class="text-lg font-black text-sky-800">2- املأ الفراغ بالكلمات المناسبة:</h3>
+        <div class="flex flex-wrap gap-2 bg-sky-50 border-2 border-sky-200 p-3 rounded-2xl">
+          <span class="text-xs font-extrabold text-sky-900 w-full">الكلمات المساعدة:</span>
+          <span class="bg-white border border-sky-300 px-3 py-1 rounded-xl font-extrabold text-sm">الطَّيِّب</span>
+          <span class="bg-white border border-sky-300 px-3 py-1 rounded-xl font-extrabold text-sm">صدقة</span>
+          <span class="bg-white border border-sky-300 px-3 py-1 rounded-xl font-extrabold text-sm">الصدق</span>
+          <span class="bg-white border border-sky-300 px-3 py-1 rounded-xl font-extrabold text-sm">الكبار</span>
+          <span class="bg-white border border-sky-300 px-3 py-1 rounded-xl font-extrabold text-sm">آبائنا</span>
+          <span class="bg-white border border-sky-300 px-3 py-1 rounded-xl font-extrabold text-sm">أصواتنا</span>
+        </div>
+
+        <div class="space-y-3 text-base font-bold text-slate-900">
+          <div class="flex flex-wrap items-center gap-2">
+            <span>من الآداب الإسلامية أن نقول</span>
+            <select id="blank-1" onchange="checkBlank(1, 'الصدق')" class="border-2 border-sky-400 rounded-xl px-3 py-1 bg-white font-extrabold text-sky-900">
+              <option value="">-- اختر --</option>
+              <option value="الصدق">الصدق</option>
+              <option value="الطَّيِّب">الطَّيِّب</option>
+              <option value="صدقة">صدقة</option>
+            </select>
+            <span>عندما نتحدث، ولا نقول إلا</span>
+            <select id="blank-2" onchange="checkBlank(2, 'الطَّيِّب')" class="border-2 border-sky-400 rounded-xl px-3 py-1 bg-white font-extrabold text-sky-900">
+              <option value="">-- اختر --</option>
+              <option value="الطَّيِّب">الطَّيِّب</option>
+              <option value="الكبار">الكبار</option>
+              <option value="أصواتنا">أصواتنا</option>
+            </select>
+            <span>الكلام.</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span>الكلمة الطيبة</span>
+            <select id="blank-3" onchange="checkBlank(3, 'صدقة')" class="border-2 border-sky-400 rounded-xl px-3 py-1 bg-white font-extrabold text-sky-900">
+              <option value="">-- اختر --</option>
+              <option value="صدقة">صدقة</option>
+              <option value="آبائنا">آبائنا</option>
+              <option value="الصدق">الصدق</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span>لا نرفع</span>
+            <select id="blank-4" onchange="checkBlank(4, 'أصواتنا')" class="border-2 border-sky-400 rounded-xl px-3 py-1 bg-white font-extrabold text-sky-900">
+              <option value="">-- اختر --</option>
+              <option value="أصواتنا">أصواتنا</option>
+              <option value="صدقة">صدقة</option>
+              <option value="الطَّيِّب">الطَّيِّب</option>
+            </select>
+            <span>عاليًا أمام</span>
+            <select id="blank-5" onchange="checkBlank(5, 'الكبار')" class="border-2 border-sky-400 rounded-xl px-3 py-1 bg-white font-extrabold text-sky-900">
+              <option value="">-- اختر --</option>
+              <option value="الكبار">الكبار</option>
+              <option value="آبائنا">آبائنا</option>
+              <option value="الصدق">الصدق</option>
+            </select>
+            <span>وأمام أمهاتنا</span>
+            <select id="blank-6" onchange="checkBlank(6, 'آبائنا')" class="border-2 border-sky-400 rounded-xl px-3 py-1 bg-white font-extrabold text-sky-900">
+              <option value="">-- اختر --</option>
+              <option value="آبائنا">آبائنا</option>
+              <option value="الكبار">الكبار</option>
+              <option value="أصواتنا">أصواتنا</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- نشاط 3: اختر الأوصاف التي تعجبني -->
+      <div class="kid-card p-5 sm:p-6 space-y-3">
+        <h3 class="text-lg font-black text-purple-800">3- اختر الأوصاف التي تعجبني:</h3>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="toggleTrait(this, true)" class="trait-btn px-4 py-2 rounded-2xl border-2 border-purple-300 bg-purple-50 hover:bg-purple-100 font-extrabold cursor-pointer option-btn">
+            كريم
+          </button>
+          <button type="button" onclick="toggleTrait(this, false)" class="trait-btn px-4 py-2 rounded-2xl border-2 border-purple-300 bg-purple-50 hover:bg-purple-100 font-extrabold cursor-pointer option-btn">
+            كذاب
+          </button>
+          <button type="button" onclick="toggleTrait(this, true)" class="trait-btn px-4 py-2 rounded-2xl border-2 border-purple-300 bg-purple-50 hover:bg-purple-100 font-extrabold cursor-pointer option-btn">
+            رحيم
+          </button>
+          <button type="button" onclick="toggleTrait(this, true)" class="trait-btn px-4 py-2 rounded-2xl border-2 border-purple-300 bg-purple-50 hover:bg-purple-100 font-extrabold cursor-pointer option-btn">
+            مؤدب
+          </button>
+          <button type="button" onclick="toggleTrait(this, false)" class="trait-btn px-4 py-2 rounded-2xl border-2 border-purple-300 bg-purple-50 hover:bg-purple-100 font-extrabold cursor-pointer option-btn">
+            ظالم
+          </button>
+        </div>
+      </div>
+
+      <!-- نشاط 4: أرتب الكلمات الآتية لأكون جملة مفيدة -->
+      <div class="kid-card p-5 sm:p-6 space-y-5">
+        <h3 class="text-lg font-black text-amber-800">4- أرتب الكلمات الآتية لأكون جملة مفيدة (اضغط الكلمات بالترتيب الصحيح):</h3>
+
+        <!-- جملة 4-أ -->
+        <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="pickOrderWord('o1', this, 'لا')" class="o1-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">لا</button>
+            <button type="button" onclick="pickOrderWord('o1', this, 'نقول')" class="o1-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">نقول</button>
+            <button type="button" onclick="pickOrderWord('o1', this, 'إلا')" class="o1-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">إلا</button>
+            <button type="button" onclick="pickOrderWord('o1', this, 'الكلام')" class="o1-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">الكلام</button>
+            <button type="button" onclick="pickOrderWord('o1', this, 'الطَّيِّب')" class="o1-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">الطَّيِّب</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-white border-2 border-dashed border-amber-400 rounded-xl p-2.5 min-h-[46px]">
+            <span id="o1-result" class="font-black text-teal-900"></span>
+            <button type="button" onclick="clearOrder('o1')" class="text-xs font-extrabold text-rose-600 hover:underline cursor-pointer">مسح</button>
+          </div>
+        </div>
+
+        <!-- جملة 4-ب -->
+        <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="pickOrderWord('o2', this, 'الإسلام')" class="o2-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">الإسلام</button>
+            <button type="button" onclick="pickOrderWord('o2', this, 'يحث')" class="o2-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">يحث</button>
+            <button type="button" onclick="pickOrderWord('o2', this, 'على')" class="o2-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">على</button>
+            <button type="button" onclick="pickOrderWord('o2', this, 'الآداب')" class="o2-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">الآداب</button>
+            <button type="button" onclick="pickOrderWord('o2', this, 'والأخلاق')" class="o2-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">والأخلاق</button>
+            <button type="button" onclick="pickOrderWord('o2', this, 'الكريمة')" class="o2-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">الكريمة</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-white border-2 border-dashed border-amber-400 rounded-xl p-2.5 min-h-[46px]">
+            <span id="o2-result" class="font-black text-teal-900"></span>
+            <button type="button" onclick="clearOrder('o2')" class="text-xs font-extrabold text-rose-600 hover:underline cursor-pointer">مسح</button>
+          </div>
+        </div>
+
+        <!-- جملة 4-ج -->
+        <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="pickOrderWord('o3', this, 'أتكلم')" class="o3-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">أتكلم</button>
+            <button type="button" onclick="pickOrderWord('o3', this, 'بصوت')" class="o3-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">بصوت</button>
+            <button type="button" onclick="pickOrderWord('o3', this, 'هادئ')" class="o3-btn bg-white border-2 border-amber-400 px-3 py-1.5 rounded-xl font-extrabold cursor-pointer option-btn">هادئ</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-white border-2 border-dashed border-amber-400 rounded-xl p-2.5 min-h-[46px]">
+            <span id="o3-result" class="font-black text-teal-900"></span>
+            <button type="button" onclick="clearOrder('o3')" class="text-xs font-extrabold text-rose-600 hover:underline cursor-pointer">مسح</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- نشاط 5: اختر الإجابة الصحيحة -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="kid-card p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-black text-emerald-800">5- أ: اختر الإجابة الصحيحة: الكلمة الطيبة ...</h3>
+          <div class="flex gap-3">
+            <button type="button" onclick="checkMcq(this, false)" class="flex-1 py-2.5 px-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 hover:bg-emerald-100 font-extrabold cursor-pointer option-btn">صلاة</button>
+            <button type="button" onclick="checkMcq(this, true)" class="flex-1 py-2.5 px-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 hover:bg-emerald-100 font-extrabold cursor-pointer option-btn">صدقة</button>
+          </div>
+        </div>
+
+        <div class="kid-card p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-black text-emerald-800">5- ب: اختر الإجابة الصحيحة: لا نتحدث بالكلام ...</h3>
+          <div class="flex gap-3">
+            <button type="button" onclick="checkMcq(this, true)" class="flex-1 py-2.5 px-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 hover:bg-emerald-100 font-extrabold cursor-pointer option-btn">السيء</button>
+            <button type="button" onclick="checkMcq(this, false)" class="flex-1 py-2.5 px-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 hover:bg-emerald-100 font-extrabold cursor-pointer option-btn">الطيب</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- نشاط 6: أكمل ما يلي (اختيارات متعددة بدون كتابة مقالية) -->
+      <div class="kid-card p-5 sm:p-6 space-y-4">
+        <h3 class="text-lg font-black text-teal-800">6- أكمل ما يلي باختيار التكملة الصحيحة:</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-teal-50/60 border-2 border-teal-200 rounded-2xl p-3.5 space-y-2">
+            <p class="font-extrabold text-slate-900 text-sm sm:text-base">قال رسول الله صلى الله عليه وسلم: "الكلمة الطيبة ..."</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkMcq(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-teal-300 bg-white hover:bg-teal-100 font-bold text-sm cursor-pointer option-btn">صدقة</button>
+              <button type="button" onclick="checkMcq(this, false)" class="px-3.5 py-1.5 rounded-xl border-2 border-teal-300 bg-white hover:bg-teal-100 font-bold text-sm cursor-pointer option-btn">صوم</button>
+            </div>
+          </div>
+
+          <div class="bg-teal-50/60 border-2 border-teal-200 rounded-2xl p-3.5 space-y-2">
+            <p class="font-extrabold text-slate-900 text-sm sm:text-base">لا نتحدث بالحديث ...</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkMcq(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-teal-300 bg-white hover:bg-teal-100 font-bold text-sm cursor-pointer option-btn">السيء</button>
+              <button type="button" onclick="checkMcq(this, false)" class="px-3.5 py-1.5 rounded-xl border-2 border-teal-300 bg-white hover:bg-teal-100 font-bold text-sm cursor-pointer option-btn">الطيب المفيد</button>
+            </div>
+          </div>
+
+          <div class="bg-teal-50/60 border-2 border-teal-200 rounded-2xl p-3.5 space-y-2">
+            <p class="font-extrabold text-slate-900 text-sm sm:text-base">أستأذن قبل أن ...</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkMcq(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-teal-300 bg-white hover:bg-teal-100 font-bold text-sm cursor-pointer option-btn">أتكلم</button>
+              <button type="button" onclick="checkMcq(this, false)" class="px-3.5 py-1.5 rounded-xl border-2 border-teal-300 bg-white hover:bg-teal-100 font-bold text-sm cursor-pointer option-btn">أستمع للآخرين</button>
+            </div>
+          </div>
+
+          <div class="bg-teal-50/60 border-2 border-teal-200 rounded-2xl p-3.5 space-y-2">
+            <p class="font-extrabold text-slate-900 text-sm sm:text-base">أتكلم بصوت ...</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="checkMcq(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-teal-300 bg-white hover:bg-teal-100 font-bold text-sm cursor-pointer option-btn">هادئ</button>
+              <button type="button" onclick="checkMcq(this, false)" class="px-3.5 py-1.5 rounded-xl border-2 border-teal-300 bg-white hover:bg-teal-100 font-bold text-sm cursor-pointer option-btn">عالٍ جدًا</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- نشاط 7: اختر الإجابات الصحيحة من الأسئلة (بديل تفاعلي غير مقالي) -->
+      <div class="kid-card p-5 sm:p-6 space-y-4">
+        <h3 class="text-lg font-black text-rose-800">7- أجب عن الأسئلة باختيار الإجابات الصحيحة:</h3>
+
+        <div class="space-y-4">
+          <!-- كيف يسلم المسلمون من لساني -->
+          <div class="bg-rose-50/60 border-2 border-rose-200 rounded-2xl p-4 space-y-2">
+            <p class="font-extrabold text-slate-900">كيف يسلم المسلمون من لساني؟ (اختر العبارات الصحيحة)</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleTrait(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">لا أكذب</button>
+              <button type="button" onclick="toggleTrait(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">لا أستهزئ بأحد</button>
+              <button type="button" onclick="toggleTrait(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">لا أسيء إلى الآخرين</button>
+              <button type="button" onclick="toggleTrait(this, false)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">أسخر من ثياب الآخرين</button>
+            </div>
+          </div>
+
+          <!-- مظاهر آداب الحديث هي -->
+          <div class="bg-rose-50/60 border-2 border-rose-200 rounded-2xl p-4 space-y-2">
+            <p class="font-extrabold text-slate-900">مظاهر آداب الحديث هي: (اختر العبارات الصحيحة)</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleTrait(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">إِفْشَاءُ السَّلَامِ وَلِينُ الكَلَامِ</button>
+              <button type="button" onclick="toggleTrait(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">الصِّدْقُ فِي الحَدِيثِ وَاجْتِنَابُ الكَذِبِ</button>
+              <button type="button" onclick="toggleTrait(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">طَلَاقَةُ الوَجْهِ وَبَشَاشَتُهُ</button>
+              <button type="button" onclick="toggleTrait(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">البَسْمَلَةُ فِي أَوَّلِ الحَدِيثِ</button>
+              <button type="button" onclick="toggleTrait(this, false)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">مقاطعة المتحدث ورفع الصوت</button>
+            </div>
+          </div>
+
+          <!-- من الكلام المحرم -->
+          <div class="bg-rose-50/60 border-2 border-rose-200 rounded-2xl p-4 space-y-2">
+            <p class="font-extrabold text-slate-900">من الكلام المحرم: (اختر العبارات الصحيحة)</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleTrait(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">الغيبة وذكر عيوب الآخرين</button>
+              <button type="button" onclick="toggleTrait(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">النميمة</button>
+              <button type="button" onclick="toggleTrait(this, true)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">السخرية من الآخرين</button>
+              <button type="button" onclick="toggleTrait(this, false)" class="px-3.5 py-1.5 rounded-xl border-2 border-rose-300 bg-white hover:bg-rose-100 font-bold text-sm cursor-pointer option-btn">نصح المخطئ بكلام طيب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- اختبار سريع ختامي -->
+      <div class="kid-card p-5 sm:p-6 bg-gradient-to-r from-amber-50 via-orange-50 to-teal-50 border-2 border-amber-300 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-black text-orange-800">🏆 هيا بنا الآن نختبر معلوماتنا</h3>
+          <span class="text-xs font-extrabold bg-white px-3 py-1 rounded-full border border-amber-300 text-slate-700">تحدي سريع</span>
+        </div>
+        <p class="font-bold text-slate-800 text-sm sm:text-base">ماذا تقول إذا عمل لك أحد معروفًا؟</p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="checkMcq(this, true)" class="px-4 py-2 rounded-2xl border-2 border-teal-400 bg-white hover:bg-teal-50 font-extrabold cursor-pointer option-btn">جزاك الله خيرا</button>
+          <button type="button" onclick="checkMcq(this, false)" class="px-4 py-2 rounded-2xl border-2 border-teal-400 bg-white hover:bg-teal-50 font-extrabold cursor-pointer option-btn">لا أرد بكلام سيء</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم السابع: كفارة المجلس والختام -->
+    <section class="kid-card p-5 sm:p-7 border-4 border-teal-400 bg-gradient-to-br from-teal-50 via-white to-amber-50 text-center space-y-3">
+      <h2 class="text-xl sm:text-2xl font-black text-teal-900">🤲 كَفَّارَةُ المَجلِس</h2>
+      <div class="text-lg sm:text-2xl font-black text-slate-900 space-y-1">
+        <p>سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ،</p>
+        <p>أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ،</p>
+        <p>أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.</p>
+      </div>
+      <p class="text-lg sm:text-xl font-black text-orange-600 pt-2">شكراً لكم 🌸</p>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * نظام الصوت التشجيعي والتصفيق المريح باستخدام Tone.js
+     * يولّد نغمات مبهجة وتصفيقًا ناعمًا مريحًا للأذن دون أي ملفات صوتية خارجية.
+     */
+    let soundEnabled = true;
+    let stars = 0;
+
+    // العبارات التشجيعية المطلوبة بالضبط
+    const praisePhrases = [
+      "بَارَكَ اللَّهُ فِيكْ!",
+      "أَحْسَنْتْ!",
+      "رَائِعٌ جِدًّا!",
+      "مُذْهِلٌ مَا شَاءَ اللَّهُ"
+    ];
+    let praiseIndex = 0;
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("toggle-sound-btn");
+      btn.textContent = soundEnabled ? "🔊 الصوت مفعل" : "🔇 الصوت متوقف";
+    }
+
+    async function playGentleApplauseAndChime() {
+      if (!soundEnabled || typeof Tone === "undefined") return;
+      try {
+        await Tone.start();
+        const now = Tone.now();
+
+        // نغمة تشجيعية دافئة (سلّم صاعد لطيف)
+        const synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: "triangle" },
+          envelope: { attack: 0.02, decay: 0.16, sustain: 0.1, release: 0.35 },
+          volume: -10
+        }).toDestination();
+
+        synth.triggerAttackRelease(["C5", "E5"], "8n", now);
+        synth.triggerAttackRelease(["E5", "G5"], "8n", now + 0.14);
+        synth.triggerAttackRelease(["G5", "C6"], "4n", now + 0.28);
+
+        // تصفيق مريح ناعم باستخدام ضوضاء مرشحة بتردد متوسط ومستوى منخفض ومريح
+        const filter = new Tone.Filter({
+          type: "bandpass",
+          frequency: 1350,
+          Q: 1.4
+        }).toDestination();
+
+        const clapNoise = new Tone.NoiseSynth({
+          noise: { type: "pink" },
+          envelope: { attack: 0.005, decay: 0.055, sustain: 0 },
+          volume: -16
+        }).connect(filter);
+
+        const clapTimes = [0.05, 0.16, 0.27, 0.38, 0.48, 0.57];
+        clapTimes.forEach((t, idx) => {
+          clapNoise.envelope.decay = idx === clapTimes.length - 1 ? 0.12 : 0.05;
+          clapNoise.triggerAttackRelease("32n", now + t);
+        });
+      } catch (err) {
+        console.warn("تعذر تشغيل الصوت:", err);
+      }
+    }
+
+    async function playGentleRetrySound() {
+      if (!soundEnabled || typeof Tone === "undefined") return;
+      try {
+        await Tone.start();
+        const now = Tone.now();
+        const synth = new Tone.Synth({
+          oscillator: { type: "sine" },
+          envelope: { attack: 0.02, decay: 0.15, sustain: 0.05, release: 0.25 },
+          volume: -12
+        }).toDestination();
+        synth.triggerAttackRelease("D4", "16n", now);
+        synth.triggerAttackRelease("C4", "8n", now + 0.12);
+      } catch (err) {
+        console.warn("تعذر تشغيل الصوت:", err);
+      }
+    }
+
+    function addStar(amount = 1) {
+      stars += amount;
+      document.getElementById("stars-count").textContent = stars;
+    }
+
+    function showEncouragement(isSuccess, customSub = "") {
+      const banner = document.getElementById("encouragement-banner");
+      const inner = document.getElementById("banner-inner");
+      const emoji = document.getElementById("banner-emoji");
+      const phrase = document.getElementById("banner-phrase");
+      const sub = document.getElementById("banner-sub");
+
+      if (isSuccess) {
+        const chosen = praisePhrases[praiseIndex % praisePhrases.length];
+        praiseIndex++;
+        inner.className = "rounded-3xl px-5 py-3.5 shadow-2xl border-4 flex items-center justify-between gap-3 animate-pop bg-gradient-to-r from-emerald-500 to-teal-600 border-amber-300 text-white";
+        emoji.textContent = "👏🌟";
+        phrase.textContent = chosen;
+        sub.textContent = customSub || "أضفت نجمة جديدة إلى رصيدك!";
+        playGentleApplauseAndChime();
+      } else {
+        inner.className = "rounded-3xl px-5 py-3.5 shadow-2xl border-4 flex items-center justify-between gap-3 animate-pop bg-amber-100 border-orange-400 text-orange-950";
+        emoji.textContent = "💡";
+        phrase.textContent = "هيا نحاول مرة أخرى!";
+        sub.textContent = customSub || "تأمل الكلمات واختر الأنسب.";
+        playGentleRetrySound();
+      }
+
+      banner.classList.remove("hidden");
+      clearTimeout(window.__bannerTimer);
+      window.__bannerTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 2800);
+    }
+
+    function hideBanner() {
+      document.getElementById("encouragement-banner").classList.add("hidden");
+    }
+
+    // منطق نشاط 1: التوصيل التفاعلي
+    let selectedLeft = null;
+    let matchedCount = 0;
+
+    function selectMatchLeft(idx) {
+      const btn = document.querySelector(`.match-left[data-match-left="${idx}"]`);
+      if (!btn || btn.dataset.matched === "true") return;
+
+      document.querySelectorAll(".match-left").forEach((b) => {
+        if (b.dataset.matched !== "true") {
+          b.classList.remove("ring-4", "ring-teal-400", "bg-teal-200");
+        }
+      });
+
+      selectedLeft = idx;
+      btn.classList.add("ring-4", "ring-teal-400", "bg-teal-200");
+    }
+
+    function selectMatchRight(idx) {
+      const rightBtn = document.querySelector(`.match-right[data-match-right="${idx}"]`);
+      if (!rightBtn || rightBtn.dataset.matched === "true") return;
+
+      if (selectedLeft === null) {
+        showEncouragement(false, "اختر أولًا عبارة من العمود الأول ثم صلها بما يناسبها.");
+        return;
+      }
+
+      const leftBtn = document.querySelector(`.match-left[data-match-left="${selectedLeft}"]`);
+
+      if (selectedLeft === idx) {
+        leftBtn.dataset.matched = "true";
+        rightBtn.dataset.matched = "true";
+        leftBtn.className = "match-left w-full text-right p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950 font-black cursor-default";
+        rightBtn.className = "match-right w-full text-right p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950 font-black cursor-default";
+        selectedLeft = null;
+        matchedCount++;
+        addStar(1);
+        document.getElementById("match-status").textContent = `تم توصيل ${matchedCount} من 4 جمل صحيحة.`;
+        showEncouragement(true, "توصيل صحيح وجميل!");
+      } else {
+        showEncouragement(false, "هذه النهاية لا تناسب البداية المختارة، جرّب غيرها.");
+      }
+    }
+
+    // منطق نشاط 2: ملء الفراغات
+    function checkBlank(num, expected) {
+      const sel = document.getElementById(`blank-${num}`);
+      if (!sel.value) return;
+
+      if (sel.value === expected) {
+        if (sel.dataset.scored !== "true") {
+          sel.dataset.scored = "true";
+          addStar(1);
+        }
+        sel.className = "border-2 border-emerald-500 rounded-xl px-3 py-1 bg-emerald-100 font-black text-emerald-950";
+        showEncouragement(true, "اختيار صحيح للفراغ!");
+      } else {
+        sel.className = "border-2 border-rose-400 rounded-xl px-3 py-1 bg-rose-50 font-bold text-rose-900";
+        showEncouragement(false, "راجع الكلمات المساعدة واختر الكلمة المناسبة.");
+      }
+    }
+
+    // منطق نشاط 3 و 7: اختيار الأوصاف والعبارات الصحيحة
+    function toggleTrait(btn, isGood) {
+      if (isGood) {
+        if (btn.dataset.scored !== "true") {
+          btn.dataset.scored = "true";
+          addStar(1);
+        }
+        btn.className = "px-4 py-2 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950 font-black cursor-pointer option-btn";
+        showEncouragement(true, "اختيار رائع وموفق!");
+      } else {
+        btn.className = "px-4 py-2 rounded-2xl border-2 border-rose-400 bg-rose-100 text-rose-900 font-bold cursor-pointer option-btn";
+        showEncouragement(false, "هذا الوصف أو التصرف غير مناسب، اختر ما يرضي الله.");
+      }
+    }
+
+    // منطق نشاط 4: ترتيب الكلمات لتكوين جملة مفيدة
+    const orderTargets = {
+      o1: ["لا", "نقول", "إلا", "الكلام", "الطَّيِّب"],
+      o2: ["الإسلام", "يحث", "على", "الآداب", "والأخلاق", "الكريمة"],
+      o3: ["أتكلم", "بصوت", "هادئ"]
+    };
+
+    const orderPicked = {
+      o1: [],
+      o2: [],
+      o3: []
+    };
+
+    function pickOrderWord(group, btn, word) {
+      if (btn.dataset.picked === "true") return;
+      btn.dataset.picked = "true";
+      btn.classList.add("opacity-50", "bg-amber-100");
+      orderPicked[group].push(word);
+
+      const resEl = document.getElementById(`${group}-result`);
+      resEl.textContent = orderPicked[group].join(" ");
+
+      const target = orderTargets[group];
+      if (orderPicked[group].length === target.length) {
+        const isExact = target.every((w, i) => orderPicked[group][i] === w);
+        if (isExact) {
+          if (resEl.dataset.scored !== "true") {
+            resEl.dataset.scored = "true";
+            addStar(1);
+          }
+          resEl.className = "font-black text-emerald-700";
+          showEncouragement(true, "رتبت الجملة المفيدة بنجاح!");
+        } else {
+          resEl.className = "font-black text-rose-600";
+          showEncouragement(false, "الترتيب يحتاج تعديلًا، اضغط (مسح) وأعد الترتيب.");
+        }
+      }
+    }
+
+    function clearOrder(group) {
+      orderPicked[group] = [];
+      const resEl = document.getElementById(`${group}-result`);
+      resEl.textContent = "";
+      resEl.className = "font-black text-teal-900";
+      document.querySelectorAll(`.${group}-btn`).forEach((b) => {
+        b.dataset.picked = "false";
+        b.classList.remove("opacity-50", "bg-amber-100");
+      });
+    }
+
+    // منطق نشاط 5 و 6 والاختبار الختامي
+    function checkMcq(btn, isCorrect) {
+      if (isCorrect) {
+        if (btn.dataset.scored !== "true") {
+          btn.dataset.scored = "true";
+          addStar(1);
+        }
+        btn.className = "px-4 py-2 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950 font-black cursor-pointer option-btn";
+        showEncouragement(true, "إجابة صحيحة!");
+      } else {
+        btn.className = "px-4 py-2 rounded-2xl border-2 border-rose-400 bg-rose-100 text-rose-900 font-bold cursor-pointer option-btn";
+        showEncouragement(false, "فكر مرة أخرى واختر الإجابة الصحيحة.");
+      }
+    }
+
+    // إعادة ضبط جميع الأنشطة
+    function resetAllActivities() {
+      selectedLeft = null;
+      matchedCount = 0;
+      document.getElementById("match-status").textContent = "";
+
+      const leftTexts = ["الكلمة الطيبة", "لا نتحدث بالحديث", "أتكلم بصوتٍ", "أستأذن قبل"];
+      document.querySelectorAll(".match-left").forEach((b, i) => {
+        b.dataset.matched = "false";
+        b.textContent = leftTexts[i];
+        b.className = "match-left w-full text-right p-3 rounded-2xl border-2 border-teal-300 bg-teal-50 hover:bg-teal-100 font-extrabold text-slate-900 cursor-pointer option-btn";
+      });
+
+      const rightTexts = ["صدقة", "السيء", "هادئ", "أن أتكلم"];
+      document.querySelectorAll(".match-right").forEach((b) => {
+        const idx = Number(b.dataset.matchRight);
+        b.dataset.matched = "false";
+        b.textContent = rightTexts[idx];
+        b.className = "match-right w-full text-right p-3 rounded-2xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 font-extrabold text-slate-900 cursor-pointer option-btn";
+      });
+
+      for (let i = 1; i <= 6; i++) {
+        const sel = document.getElementById(`blank-${i}`);
+        if (sel) {
+          sel.value = "";
+          sel.dataset.scored = "false";
+          sel.className = "border-2 border-sky-400 rounded-xl px-3 py-1 bg-white font-extrabold text-sky-900";
+        }
+      }
+
+      clearOrder("o1");
+      clearOrder("o2");
+      clearOrder("o3");
+      ["o1-result", "o2-result", "o3-result"].forEach((id) => {
+        document.getElementById(id).dataset.scored = "false";
+      });
+
+      document.querySelectorAll(".option-btn").forEach((b) => {
+        b.dataset.scored = "false";
+        b.classList.remove("border-emerald-500", "bg-emerald-100", "text-emerald-950", "border-rose-400", "bg-rose-100", "text-rose-900", "font-black");
+      });
+
+      hideBanner();
+    }
+  </script>
+</body>
+</html>
