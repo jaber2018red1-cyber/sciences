@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- عنوان موحد للتبويب بدون كلمات تشجيعية -->
+    <title>دَرْسُ: جَدِّي وَجَدَّتِي وَحُرُوفُ الْمَدِّ - الصَّفُّ الثَّالِثُ الابْتِدَائِيُّ</title>
+    
+    <!-- خط تجوال وخط أميري للقراءة الواضحة والتشكيل الجميل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS للتنسيق -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة Tone.js للأصوات الموسيقية والتصفيق التشجيعي -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <!-- مكتبة Canvas Confetti للاحتفال بالإجابات الصحيحة -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* =========================================================
+           تنسيقات الصفحة الأولى: ملخص درس جدي وجدتي التفاعلي
+           ========================================================= */
+        .page1-body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FFFBEB; /* أصفر كريمي دافئ ومريح للعين */
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+
+        .page1-body .quran-font {
+            font-family: 'Amiri', serif;
+            line-height: 2.2;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* =========================================================
+           تنسيقات الصفحة الثانية: تابع جدي وجدتي - حروف المد
+           ========================================================= */
+        .page2-body {
+            --font-main: 'Tajawal', sans-serif;
+            --font-quran: 'Amiri', serif;
+            font-family: var(--font-main);
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #1e293b;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .page2-body .quran-font {
+            font-family: var(--font-quran);
+            line-height: 2.2;
+        }
+
+        @keyframes popIn2 {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn2 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .kid-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+        }
+        .kid-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        /* شريط التنقل بين الصفحتين */
+        .page-switcher-bar {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* تنسيقات الطباعة بمقاس A4 */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .page-view {
+                display: block !important;
+            }
+            .page-break-before {
+                page-break-before: always;
+                break-before: page;
+            }
+            .print-card, .a4-card {
+                box-shadow: none !important;
+                border: 2px solid #cbd5e1 !important;
+                margin-bottom: 12px !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-grid-2 {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 10px !important;
+            }
+            .print-grid-3 {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr 1fr !important;
+                gap: 8px !important;
+            }
+            #dictation-text-box {
+                filter: none !important;
+                opacity: 1 !important;
+                user-select: auto !important;
+            }
+        }
+    </style>
+</head>
+<body class="page1-body pb-12" id="mainBody">
+
+    <!-- شريط التنقل الرئيسي بين الصفحتين (يختفي عند الطباعة) -->
+    <div class="page-switcher-bar no-print bg-slate-900 text-white px-4 py-2.5 border-b-2 border-amber-400">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-bold text-amber-300 flex items-center gap-2">
+                <span>📑</span>
+                <span>تَنَقُّلُ الصَّفَحَاتِ:</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="tabBtn1" onclick="switchPage(1)" class="px-4 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 text-slate-950 shadow transition active:scale-95">
+                    📄 الصَّفْحَةُ الْأُولَى: جَدِّي وَجَدَّتِي
+                </button>
+                <button id="tabBtn2" onclick="switchPage(2)" class="px-4 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-700 hover:bg-slate-600 text-white transition active:scale-95">
+                    📄 الصَّفْحَةُ الثَّانِيَةُ: حُرُوفُ الْمَدِّ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!--                       الصَّفْحَةُ الْأُولَى                             -->
+    <!-- ===================================================================== -->
+    <div id="page1" class="page-view">
+
+        <!-- شريط التحكم العلوي للصفحة الأولى -->
+        <div class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b-4 border-amber-400 px-4 py-3">
+            <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl animate-float">👴🏻👵🏻</span>
+                    <div>
+                        <h1 class="font-extrabold text-lg sm:text-xl text-amber-700">مُلَخَّصُ دَرْسِ: جَدِّي وَجَدَّتِي</h1>
+                        <p class="text-xs text-slate-500 font-bold">اللُّغَةُ الْعَرَبِيَّةُ • الصَّفُّ الثَّالِثُ الابْتِدَائِيُّ</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- زر تفعيل / كتم الصوت -->
+                    <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-1.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold px-3 py-2 rounded-2xl border-2 border-emerald-400 transition active:scale-95 text-sm">
+                        <span id="soundIcon">🔊</span>
+                        <span id="soundText">الأَصْوَاتُ مَفْعَّلَةٌ</span>
+                    </button>
+
+                    <!-- زر الطباعة A4 -->
+                    <button onclick="window.print()" class="flex items-center gap-1.5 bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-4 py-2 rounded-2xl shadow-md border-b-4 border-sky-700 transition active:scale-95 text-sm">
+                        <span>🖨️</span>
+                        <span>طِبَاعَةُ الْمُلَخَّصِ (A4)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- رسالة التشجيع المنبثقة عند الإجابة الصحيحة (الصفحة الأولى) -->
+        <div id="encouragementToast" class="no-print fixed inset-0 pointer-events-none z-50 flex items-center justify-center hidden">
+            <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white px-8 py-6 rounded-3xl shadow-2xl border-4 border-white text-center transform scale-95 transition-all pop-in">
+                <div class="text-5xl mb-2">🌟👏🎉</div>
+                <div id="encouragementText" class="text-3xl sm:text-4xl font-black drop-shadow-md">أَحْسَنْتَ!</div>
+            </div>
+        </div>
+
+        <!-- الحاوية الرئيسية لمحتوى الصفحة الأولى -->
+        <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
+
+            <!-- 1. بطاقة الترويسة ومعلومات الدرس -->
+            <section class="print-card bg-gradient-to-br from-amber-400 via-orange-400 to-amber-500 rounded-3xl p-6 text-white shadow-lg border-4 border-amber-200 relative overflow-hidden">
+                <div class="text-center mb-4">
+                    <p class="quran-font text-xl sm:text-2xl font-bold text-amber-950 bg-white/80 inline-block px-6 py-1 rounded-full shadow-sm">
+                        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ • السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
+                    </p>
+                </div>
+                
+                <div class="text-center my-4">
+                    <span class="bg-rose-600 text-white text-sm font-extrabold px-4 py-1.5 rounded-full shadow">نَصٌّ سَرْدِيٌّ وَفَائِيٌّ</span>
+                    <h2 class="text-4xl sm:text-5xl font-black mt-3 drop-shadow-md">جَدِّي وَجَدَّتِي</h2>
+                    <p class="text-lg font-bold mt-1 text-amber-950">مَدَارِسُ الْفُرْقَانِ الْعَالَمِيَّةُ</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 text-center text-slate-900">
+                    <div class="bg-white/95 rounded-2xl p-2.5 shadow-sm">
+                        <span class="block text-xs font-bold text-amber-600">الْمَادَّةُ وَالصَّفُّ</span>
+                        <span class="font-extrabold text-sm">اللُّغَةُ الْعَرَبِيَّةُ - الثَّالِثُ الابْتِدَائِيُّ</span>
+                    </div>
+                    <div class="bg-white/95 rounded-2xl p-2.5 shadow-sm">
+                        <span class="block text-xs font-bold text-amber-600">الْأُسْبُوعُ</span>
+                        <span class="font-extrabold text-sm">الْأُسْبُوعُ السَّادِسُ</span>
+                    </div>
+                    <div class="bg-white/95 rounded-2xl p-2.5 shadow-sm">
+                        <span class="block text-xs font-bold text-amber-600">الْحِصَّةُ</span>
+                        <span class="font-extrabold text-sm">الْحِصَّةُ الْأُولَى - ٥٠ دَقِيقَةً</span>
+                    </div>
+                    <div class="bg-white/95 rounded-2xl p-2.5 shadow-sm">
+                        <span class="block text-xs font-bold text-amber-600">الْعَامُ الدِّرَاسِيُّ</span>
+                        <span class="font-extrabold text-sm">١٤٤٨ هـ / ٢٠٢٦ - ٢٠٢٧ م</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. الأهداف التعليمية ومخرجات التعلم -->
+            <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-sky-300">
+                <div class="flex items-center gap-3 mb-4 border-b-2 border-sky-100 pb-3">
+                    <span class="text-3xl">🎯</span>
+                    <div>
+                        <h3 class="text-2xl font-black text-sky-700">الْأَهْدَافُ التَّعْلِيمِيَّةُ وَمُخْرَجَاتُ التَّعَلُّمِ</h3>
+                        <p class="text-sm text-slate-600 font-bold">فِي نِهَايَةِ هَذَا الدَّرْسِ الْمُبَارَكِ، يُحَقِّقُ الطَّالِبُ مَجْمُوعَةً مِنَ الْأَهْدَافِ الشَّامِلَةِ:</p>
+                    </div>
+                </div>
+
+                <div class="print-grid-2 grid md:grid-cols-2 gap-4 mb-5">
+                    <!-- أهداف معرفية -->
+                    <div class="print-bg-light bg-sky-50 rounded-2xl p-4 border-2 border-sky-200">
+                        <h4 class="font-extrabold text-lg text-sky-800 mb-2 flex items-center gap-2">
+                            <span>🧠</span> أَهْدَافٌ مَعْرِفِيَّةٌ:
+                        </h4>
+                        <ul class="space-y-2 text-sm sm:text-base font-bold text-slate-700 list-disc list-inside">
+                            <li>تَحْدِيدُ الْفِكْرَةِ الرَّئِيسَةِ وَالْأَفْكَارِ الْفَرْعِيَّةِ لِنَصِّ «جَدِّي وَجَدَّتِي».</li>
+                            <li>تَوْضِيحُ مَعَانِي الْمُفْرَدَاتِ الْجَدِيدَةِ: (بَشُوشٌ، كَنْزٌ ثَمِينٌ، تُرَدِّدُ، الْبِرُّ).</li>
+                            <li>تَحْدِيدُ ضَمِيرِ الْغَائِبِ الْمُنَاسِبِ وَتَوْظِيفُهُ فِي الْجُمَلِ.</li>
+                        </ul>
+                    </div>
+
+                    <!-- أهداف مهارية وقيمية -->
+                    <div class="print-bg-light bg-teal-50 rounded-2xl p-4 border-2 border-teal-200">
+                        <h4 class="font-extrabold text-lg text-teal-800 mb-2 flex items-center gap-2">
+                            <span>💖</span> أَهْدَافٌ مَهَارِيَّةٌ وَقِيَمِيَّةٌ:
+                        </h4>
+                        <ul class="space-y-2 text-sm sm:text-base font-bold text-slate-700 list-disc list-inside">
+                            <li>قِرَاءَةُ النَّصِّ قِرَاءَةً جَهْرِيَّةً سَلِيمَةً مُعَبِّرَةً.</li>
+                            <li>اسْتِخْلَاصُ أَهَمِّيَّةِ إِجْلَالِ كِبَارِ السِّنِّ وَتَوْقِيرِ الْأَجْدَادِ.</li>
+                            <li>إِظْهَارُ التَّعَاطُفِ وَالتَّوَاصُلِ الْإِيجَابِيِّ بَيْنَ الْأَجْيَالِ.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- مخرجات التعلم الأربعة -->
+                <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200">
+                    <h4 class="font-extrabold text-base text-amber-800 mb-3">📌 مُخْرَجَاتُ التَّعَلُّمِ الْأَرْبَعَةُ:</h4>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                        <div class="bg-white p-3 rounded-xl border border-amber-300 shadow-sm">
+                            <span class="inline-block bg-amber-500 text-white font-black w-6 h-6 text-center rounded-full mb-1">١</span>
+                            <strong class="block text-amber-900">قِرَاءَةُ النَّصِّ:</strong>
+                            <span class="text-slate-600 font-medium">قِرَاءَةُ نَصِّ جَدِّي وَجَدَّتِي وَاسْتِنْتَاجُ قِيمَةِ الْوَفَاءِ لِلْأَجْدَادِ.</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-amber-300 shadow-sm">
+                            <span class="inline-block bg-amber-500 text-white font-black w-6 h-6 text-center rounded-full mb-1">٢</span>
+                            <strong class="block text-amber-900">التَّمْيِيزُ بَيْنَ الضَّمَائِرِ:</strong>
+                            <span class="text-slate-600 font-medium">التَّمْيِيزُ الدَّقِيقُ بَيْنَ ضَمَائِرِ الْغَائِبِ الْخَمْسَةِ: (هُوَ - هِيَ - هُمَا - هُمْ - هُنَّ).</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-amber-300 shadow-sm">
+                            <span class="inline-block bg-amber-500 text-white font-black w-6 h-6 text-center rounded-full mb-1">٣</span>
+                            <strong class="block text-amber-900">تَحْوِيلُ الْجُمَلِ:</strong>
+                            <span class="text-slate-600 font-medium">تَحْوِيلُ الْجُمَلِ الْفِعْلِيَّةِ وَالاسْمِيَّةِ بِاسْتِخْدَامِ الضَّمِيرِ الصَّحِيحِ.</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-amber-300 shadow-sm">
+                            <span class="inline-block bg-amber-500 text-white font-black w-6 h-6 text-center rounded-full mb-1">٤</span>
+                            <strong class="block text-amber-900">الْأَدَبُ مَعَ الْكِبَارِ:</strong>
+                            <span class="text-slate-600 font-medium">التَّأَدُّبُ بِآدَابِ التَّوَاصُلِ مَعَ كِبَارِ السِّنِّ وَإِدْخَالُ السُّرُورِ عَلَى قُلُوبِهِمْ.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. الدمج الإسلامي والآيات الكريمة -->
+            <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-emerald-400">
+                <div class="flex items-center gap-3 mb-4 border-b-2 border-emerald-100 pb-3">
+                    <span class="text-3xl">🕌</span>
+                    <h3 class="text-2xl font-black text-emerald-700">الدَّمْجُ الْإِسْلَامِيُّ وَالْآيَاتُ الْكَرِيمَةُ</h3>
+                </div>
+
+                <p class="font-bold text-slate-700 leading-relaxed mb-4 bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+                    يَدْعُونَا الْإِسْلَامُ الْحَنِيفُ إِلَى احْتِرَامِ الْكِبَارِ وَتَوْقِيرِهِمْ، وَاعْتِبَارِ الْأَجْدَادِ كَنْزًا ثَمِينًا وَبَرَكَةً عَظِيمَةً فِي الْبَيْتِ، وَيَحُثُّ الْأَبْنَاءَ وَالْأَحْفَادَ عَلَى بِرِّهِمْ وَمُسَاعَدَتِهِمْ وَإِدْخَالِ السُّرُورِ عَلَى قُلُوبِهِمْ.
+                </p>
+
+                <!-- الحديث الشريف -->
+                <div class="bg-amber-100/80 border-r-8 border-amber-500 p-4 rounded-2xl mb-4">
+                    <p class="font-extrabold text-amber-950 text-base sm:text-lg">
+                        قَالَ رَسُولُ اللَّهِ ﷺ: <span class="text-rose-700">«لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا وَيُوَقِّرْ كَبِيرَنَا»</span>.
+                    </p>
+                </div>
+
+                <!-- القيم الإسلامية الثلاث -->
+                <div class="grid sm:grid-cols-3 gap-3 mb-5">
+                    <div class="bg-emerald-50 p-3.5 rounded-2xl border-2 border-emerald-200 text-center">
+                        <div class="text-2xl mb-1">👑</div>
+                        <h4 class="font-black text-emerald-800">إِجْلَالُ الْكِبَارِ</h4>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600 mt-1">احْتِرَامُ كِبَارِ السِّنِّ وَتَوْقِيرُهُمْ وَاجِبٌ دِينِيٌّ وَأَخْلَاقِيٌّ.</p>
+                    </div>
+                    <div class="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-200 text-center">
+                        <div class="text-2xl mb-1">💎</div>
+                        <h4 class="font-black text-amber-800">الْأَجْدَادُ كَنْزٌ</h4>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600 mt-1">الْأَجْدَادُ بَرَكَةٌ فِي الْبَيْتِ وَخَيْرٌ عَظِيمٌ لِلْأُسْرَةِ كُلِّهَا.</p>
+                    </div>
+                    <div class="bg-rose-50 p-3.5 rounded-2xl border-2 border-rose-200 text-center">
+                        <div class="text-2xl mb-1">🤝</div>
+                        <h4 class="font-black text-rose-800">الْبِرُّ وَالْإِحْسَانُ</h4>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600 mt-1">مُسَاعَدَةُ الْأَجْدَادِ وَإِدْخَالُ السُّرُورِ عَلَيْهِمْ مِنْ أَعْظَمِ الْقُرُبَاتِ.</p>
+                    </div>
+                </div>
+
+                <!-- الآيات الكريمة -->
+                <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-5 rounded-2xl border-2 border-emerald-300 text-center">
+                    <span class="bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">آيَاتٌ كَرِيمَةٌ مِنَ الْقُرْآنِ الْعَظِيمِ • سُورَةُ الْإِسْرَاءِ (٢٣ - ٢٤)</span>
+                    <p class="quran-font text-xl sm:text-2xl font-bold text-emerald-950 mt-3">
+                        ﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا ۚ إِمَّا يَبْلُغَنَّ عِندَكَ الْكِبَرَ أَحَدُهُمَا أَوْ كِلَاهُمَا فَلَا تَقُل لَّهُمَا أُفٍّ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًا كَرِيمًا ﴿٢٣﴾ وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا ﴿٢٤﴾﴾
+                    </p>
+                    <p class="text-sm font-bold text-emerald-800 mt-3 bg-white/80 p-2.5 rounded-xl">
+                        يَأْمُرُنَا اللَّهُ تَعَالَى فِي هَذِهِ الْآيَاتِ الْكَرِيمَةِ بِالْإِحْسَانِ إِلَى الْوَالِدَيْنِ وَالْأَجْدَادِ، وَحُسْنِ خِطَابِهِمْ بِكَلَامٍ كَرِيمٍ، وَالدُّعَاءِ لَهُمْ بِالرَّحْمَةِ وَالْبَرَكَةِ.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 4. نص القراءة الكامل بالتشكيل -->
+            <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-purple-400">
+                <div class="flex items-center justify-between mb-4 border-b-2 border-purple-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl">📖</span>
+                        <h3 class="text-2xl font-black text-purple-700">قِرَاءَةُ النَّصِّ – «جَدِّي وَجَدَّتِي»</h3>
+                    </div>
+                    <span class="bg-purple-100 text-purple-800 text-xs font-extrabold px-3 py-1 rounded-full">النَّصُّ الْكَامِلُ</span>
+                </div>
+
+                <!-- الجزء الأول -->
+                <div class="mb-5">
+                    <span class="inline-block bg-purple-600 text-white text-xs font-extrabold px-3 py-1 rounded-lg mb-3">الْجُزْءُ الْأَوَّلُ</span>
+                    <div class="print-grid-2 grid md:grid-cols-2 gap-4">
+                        <!-- بطاقة جدي -->
+                        <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                            <h4 class="font-black text-xl text-sky-800 mb-2 flex items-center gap-2">
+                                <span>👴🏻</span> جَدِّي..
+                            </h4>
+                            <p class="text-base sm:text-lg font-bold text-slate-800 leading-loose text-justify">
+                                جَدِّي رَجُلٌ طَيِّبٌ عَطُوفٌ، يُحِبُّ أُسْرَتَهُ وَأَحْفَادَهُ كَثِيرًا. هُوَ رَجُلٌ <span class="text-rose-600 underline decoration-wavy">بَشُوشٌ</span>، تَمْلَأُ وَجْهَهُ الابْتِسَامَةُ، وَلَهُ شَعْرٌ أَبْيَضُ جَمِيلٌ يَحْكِي قِصَصَ السِّنِينَ. عِنْدَمَا أَزُورُهُ يَسْتَقْبِلُنِي بِحُبٍّ، وَيُجْلِسُنِي إِلَى جَانِبِهِ، ثُمَّ يَحْكِي لِي قِصَصًا جَمِيلَةً عَنْ طُفُولَتِهِ وَأَيَّامِ شَبَابِهِ. هُوَ يُعَلِّمُنِي الصِّدْقَ وَالْأَمَانَةَ وَمُسَاعَدَةَ الْآخَرِينَ، وَيَحُثُّنِي عَلَى فِعْلِ الْخَيْرِ وَاحْتِرَامِ الْكَبِيرِ.
+                            </p>
+                        </div>
+
+                        <!-- بطاقة جدتي -->
+                        <div class="bg-rose-50 p-4 rounded-2xl border-2 border-rose-200">
+                            <h4 class="font-black text-xl text-rose-800 mb-2 flex items-center gap-2">
+                                <span>👵🏻</span> جَدَّتِي..
+                            </h4>
+                            <p class="text-base sm:text-lg font-bold text-slate-800 leading-loose text-justify">
+                                وَجَدَّتِي امْرَأَةٌ حَنُونَةٌ طَيِّبَةٌ، تُحِبُّ أَبْنَاءَهَا وَأَحْفَادَهَا، وَتَفْرَحُ عِنْدَمَا تَرَاهُمْ سُعَدَاءَ. هِيَ ذَاتُ قَلْبٍ رَحِيمٍ، وَابْتِسَامَتُهَا لَا تُفَارِقُ وَجْهَهَا. أَسْمَعُهَا كُلَّ يَوْمٍ <span class="text-rose-600 underline decoration-wavy">تُرَدِّدُ</span> الْأَذْكَارَ وَالْأَدْعِيَةَ، وَتَقْرَأُ الْقُرْآنَ الْكَرِيمَ. هِيَ تُعَامِلُنِي بِلُطْفٍ وَمَوَدَّةٍ، وَتَحْزَنُ لِحُزْنِي، وَتَفْرَحُ لِفَرَحِي، وَإِذَا مَرِضْتُ جَلَسَتْ بِقُرْبِي وَسَأَلَتْ عَنِّي.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الجزء الثاني -->
+                <div>
+                    <span class="inline-block bg-purple-600 text-white text-xs font-extrabold px-3 py-1 rounded-lg mb-3">الْجُزْءُ الثَّانِي</span>
+                    <div class="bg-purple-50 p-5 rounded-2xl border-2 border-purple-200 space-y-3 text-base sm:text-lg font-bold text-slate-800 leading-loose text-justify">
+                        <p>
+                            هُوَ يُحِبُّ الْجُلُوسَ مَعَنَا، وَهِيَ تُحِبُّ أَنْ تَجْتَمِعَ بِنَا، وَهُمَا يَفْرَحَانِ عِنْدَمَا نَلْتَفُّ حَوْلَهُمَا. هُمَا يَحْكِيَانِ لَنَا الْقِصَصَ النَّافِعَةَ، وَيُعَلِّمَانِنَا الْأَخْلَاقَ الْجَمِيلَةَ، وَيَدْعُوَانِ لَنَا بِالتَّوْفِيقِ وَالصَّلَاحِ.
+                        </p>
+                        <p>
+                            وَفِي الْمَسَاءِ نَجْتَمِعُ جَمِيعًا فِي بَيْتِ الْجَدِّ وَالْجَدَّةِ. هُمُ الْأَحْفَادُ يَجْلِسُونَ حَوْلَهُمَا وَيَسْتَمِعُونَ إِلَى كَلَامِهِمَا وَيَسْأَلُونَهُمَا عَنْ أَيَّامِ الْمَاضِي، وَهُمْ يُحِبُّونَ مُسَاعَدَتَهُمَا وَإِدْخَالَ السُّرُورِ عَلَى قَلْبَيْهِمَا. أَمَّا النِّسَاءُ فِي الْأُسْرَةِ فَهُنَّ يَحْرِصْنَ عَلَى زِيَارَتِهِمَا وَالسُّؤَالِ عَنْهُمَا وَمُسَاعَدَتِهِمَا.
+                        </p>
+                        <p class="bg-white p-3.5 rounded-xl border border-purple-300 text-purple-950">
+                            جَدِّي وَجَدَّتِي نِعْمَةٌ عَظِيمَةٌ مِنْ نِعَمِ اللَّهِ تَعَالَى، وَهُمَا <span class="text-rose-600 underline decoration-wavy">كَنْزٌ ثَمِينٌ</span> فِي أُسْرَتِنَا؛ لِذَلِكَ نَحْتَرِمُهُمَا، وَنُحْسِنُ إِلَيْهِمَا، وَنَزُورُهُمَا، وَنُسَاعِدُهُمَا، وَنَدْعُو اللَّهَ أَنْ يَحْفَظَهُمَا وَيُبَارِكَ فِي عُمْرِهِمَا.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. الثروة اللغوية وضمائر الغائب -->
+            <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-orange-400">
+                <div class="flex items-center gap-3 mb-4 border-b-2 border-orange-100 pb-3">
+                    <span class="text-3xl">📚</span>
+                    <h3 class="text-2xl font-black text-orange-700">شَرْحُ الدَّرْسِ – الثَّرْوَةُ اللُّغَوِيَّةُ وَضَمَائِرُ الْغَائِبِ</h3>
+                </div>
+
+                <div class="print-grid-2 grid md:grid-cols-2 gap-6">
+                    <!-- معاني المفردات -->
+                    <div>
+                        <h4 class="font-black text-lg text-orange-800 mb-3 bg-orange-100 px-4 py-1.5 rounded-xl inline-block">✨ مَعَانِي الْمُفْرَدَاتِ:</h4>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between bg-amber-50 p-3 rounded-2xl border border-amber-300">
+                                <span class="font-black text-rose-700 text-lg">بَشُوشٌ</span>
+                                <span class="font-bold text-slate-700 text-sm sm:text-base">ضَاحِكُ الْوَجْهِ، سَعِيدُ الطَّلْعَةِ، دَائِمُ الابْتِسَامَةِ.</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-amber-50 p-3 rounded-2xl border border-amber-300">
+                                <span class="font-black text-rose-700 text-lg">كَنْزٌ ثَمِينٌ</span>
+                                <span class="font-bold text-slate-700 text-sm sm:text-base">شَيْءٌ غَالٍ وَذُو قِيمَةٍ عَظِيمَةٍ لَا تُقَدَّرُ.</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-amber-50 p-3 rounded-2xl border border-amber-300">
+                                <span class="font-black text-rose-700 text-lg">تُرَدِّدُ</span>
+                                <span class="font-bold text-slate-700 text-sm sm:text-base">تُكَرِّرُ الْقَوْلَ بِصَوْتٍ جَمِيلٍ مَرَّةً بَعْدَ مَرَّةٍ.</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-amber-50 p-3 rounded-2xl border border-amber-300">
+                                <span class="font-black text-rose-700 text-lg">الْبِرُّ</span>
+                                <span class="font-bold text-slate-700 text-sm sm:text-base">الطَّاعَةُ وَالْإِحْسَانُ وَحُسْنُ الْمُعَامَلَةِ.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ضمائر الغائب الخمسة -->
+                    <div>
+                        <h4 class="font-black text-lg text-sky-800 mb-3 bg-sky-100 px-4 py-1.5 rounded-xl inline-block">🌟 ضَمَائِرُ الْغَائِبِ الْخَمْسَةُ:</h4>
+                        <div class="grid grid-cols-1 gap-2">
+                            <div class="flex items-center gap-3 bg-sky-50 p-2.5 rounded-2xl border border-sky-300">
+                                <span class="bg-sky-600 text-white font-black px-4 py-1 rounded-xl text-lg w-20 text-center">هُوَ</span>
+                                <span class="font-extrabold text-slate-800">لِلْمُفْرَدِ الْمُذَكَّرِ <span class="text-xs text-sky-700">(مِثَالٌ: هُوَ يُسَاعِدُ جَدَّهُ بِحُبٍّ)</span></span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-rose-50 p-2.5 rounded-2xl border border-rose-300">
+                                <span class="bg-rose-600 text-white font-black px-4 py-1 rounded-xl text-lg w-20 text-center">هِيَ</span>
+                                <span class="font-extrabold text-slate-800">لِلْمُفْرَدَةِ الْمُؤَنَّثَةِ <span class="text-xs text-rose-700">(مِثَالٌ: هِيَ تُسَاعِدُ جَدَّتَهَا بِحُبٍّ)</span></span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-amber-50 p-2.5 rounded-2xl border border-amber-300">
+                                <span class="bg-amber-600 text-white font-black px-4 py-1 rounded-xl text-lg w-20 text-center">هُمَا</span>
+                                <span class="font-extrabold text-slate-800">لِلْمُثَنَّى مُذَكَّرًا وَمُؤَنَّثًا <span class="text-xs text-amber-800">(هُمَا يُسَاعِدَانِ جَدَّهُمَا بِحُبٍّ)</span></span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-emerald-50 p-2.5 rounded-2xl border border-emerald-300">
+                                <span class="bg-emerald-600 text-white font-black px-4 py-1 rounded-xl text-lg w-20 text-center">هُمْ</span>
+                                <span class="font-extrabold text-slate-800">لِجَمْعِ الذُّكُورِ <span class="text-xs text-emerald-700">(مِثَالٌ: هُمْ يُسَاعِدُونَ جَدَّهُمْ بِحُبٍّ)</span></span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-purple-50 p-2.5 rounded-2xl border border-purple-300">
+                                <span class="bg-purple-600 text-white font-black px-4 py-1 rounded-xl text-lg w-20 text-center">هُنَّ</span>
+                                <span class="font-extrabold text-slate-800">لِجَمْعِ الْإِنَاثِ <span class="text-xs text-purple-700">(مِثَالٌ: هُنَّ يُسَاعِدْنَ جَدَّهُنَّ بِحُبٍّ)</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. الفهم القرائي والمهارات الحياتية -->
+            <section class="print-card bg-white rounded-3xl p-6 shadow-md border-4 border-teal-400">
+                <div class="flex items-center gap-3 mb-4 border-b-2 border-teal-100 pb-3">
+                    <span class="text-3xl">💡</span>
+                    <h3 class="text-2xl font-black text-teal-700">الْفَهْمُ الْقِرَائِيُّ وَرَبْطُ الْمَوْضُوعِ بِالْمَوَاقِفِ الْحَيَاتِيَّةِ</h3>
+                </div>
+
+                <!-- ملخص الفهم القرائي -->
+                <div class="print-grid-2 grid md:grid-cols-2 gap-4 mb-5">
+                    <div class="bg-teal-50 p-4 rounded-2xl border-2 border-teal-200">
+                        <span class="text-xs font-black bg-teal-600 text-white px-2.5 py-0.5 rounded-full">الْفِكْرَةُ الرَّئِيسَةُ لِلنَّصِّ</span>
+                        <p class="font-extrabold text-teal-950 text-base mt-2">
+                            وَفَاءُ الْأَحْفَادِ وَإِجْلَالُهُمْ لِلْأَجْدَادِ وَاحْتِرَامُ كِبَارِ السِّنِّ.
+                        </p>
+                    </div>
+                    <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                        <span class="text-xs font-black bg-sky-600 text-white px-2.5 py-0.5 rounded-full">أَخْلَاقٌ يَتَعَلَّمُهَا الْحَفِيدُ مِنْ جَدِّهِ</span>
+                        <p class="font-extrabold text-sky-950 text-base mt-2">
+                            الصِّدْقُ، وَالْأَمَانَةُ، وَمُسَاعَدَةُ الْآخَرِينَ، وَفِعْلُ الْخَيْرِ، وَاحْتِرَامُ الْكَبِيرِ.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- المهارات الحياتية الثلاث -->
+                <h4 class="font-black text-base text-slate-800 mb-3">🌱 مَهَارَاتٌ حَيَاتِيَّةٌ نُطَبِّقُهَا مَعَ الْجَدِّ وَالْجَدَّةِ:</h4>
+                <div class="grid sm:grid-cols-3 gap-3">
+                    <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-300">
+                        <h5 class="font-black text-amber-800 mb-1">🤲 ١. الْمُسَاعَدَةُ الْعَمَلِيَّةُ:</h5>
+                        <p class="text-sm font-bold text-slate-700">نُسَاعِدُ الْجَدَّ وَالْجَدَّةَ فِي حَمْلِ الْأَغْرَاضِ وَتَقْدِيمِ الْمَاءِ وَالدَّوَاءِ لَهُمَا بِابْتِسَامَةٍ وَأَدَبٍ.</p>
+                    </div>
+                    <div class="bg-purple-50 p-3.5 rounded-2xl border border-purple-300">
+                        <h5 class="font-black text-purple-800 mb-1">👂 ٢. الْمُجَالَسَةُ بِأَدَبٍ:</h5>
+                        <p class="text-sm font-bold text-slate-700">نَجْلِسُ مَعَهُمَا وَنَسْتَمِعُ لِأَحَادِيثِهِمَا النَّافِعَةِ بِاهْتِمَامٍ، وَنَبْتَعِدُ عَنِ الشَّاشَاتِ خِلَالَ الزِّيَارَةِ.</p>
+                    </div>
+                    <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-300">
+                        <h5 class="font-black text-emerald-800 mb-1">📞 ٣. التَّوَاصُلُ الدَّائِمُ:</h5>
+                        <p class="text-sm font-bold text-slate-700">نَحْرِصُ عَلَى زِيَارَتِهِمَا وَالسُّؤَالِ عَنْ أَحْوَالِهِمَا بِالسَّلَامِ وَالدُّعَاءِ لَهُمَا.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. القسم التفاعلي للصفحة الأولى -->
+            <section class="print-card bg-gradient-to-b from-indigo-50 to-sky-50 rounded-3xl p-6 shadow-lg border-4 border-indigo-400">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b-2 border-indigo-200 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl">🎮</span>
+                        <div>
+                            <h3 class="text-2xl font-black text-indigo-800">الْأَنْشِطَةُ التَّفَاعُلِيَّةُ وَتَذْكِرَةُ الْخُرُوجِ</h3>
+                            <p class="text-sm font-bold text-indigo-600">اخْتَرِ الْإِجَابَةَ الصَّحِيحَةَ لِتَسْمَعَ التَّشْجِيعَ وَالتَّصْفِيقَ!</p>
+                        </div>
+                    </div>
+                    <div class="no-print flex items-center gap-3">
+                        <div class="bg-white px-4 py-2 rounded-2xl border-2 border-indigo-300 font-black text-indigo-800 shadow-sm">
+                            النَّتِيجَةُ: <span id="scoreDisplay" class="text-emerald-600 text-xl">٠</span> / <span id="totalQuestionsDisplay">١٢</span>
+                        </div>
+                        <button onclick="resetQuiz()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-3 py-2 rounded-xl text-xs shadow transition active:scale-95">
+                            🔄 إِعَادَةُ الْمُحَاوَلَةِ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- حاوية الأسئلة التفاعلية للصفحة الأولى -->
+                <div id="quizContainer" class="space-y-4">
+                    <!-- سيتم توليد الأسئلة هنا بواسطة JavaScript -->
+                </div>
+            </section>
+
+            <!-- 8. دعاء ختم المجلس للصفحة الأولى -->
+            <footer class="print-card bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-3xl p-6 text-center shadow-lg border-4 border-emerald-300">
+                <span class="bg-white/20 text-white text-xs font-extrabold px-4 py-1 rounded-full">🤲 دُعَاءُ خَتْمِ الْمَجْلِسِ</span>
+                <p class="quran-font text-xl sm:text-2xl font-bold mt-3 leading-relaxed">
+                    «اللَّهُمَّ احْفَظْ أَجْدَادَنَا وَجَدَّاتِنَا، وَبَارِكْ فِي الْأَحْيَاءِ مِنْهُمْ، وَارْحَمْ مَنْ مَاتَ مِنْهُمْ، وَاجْعَلْنَا مِنَ الْبَارِّينَ بِهِمْ»
+                </p>
+                <p class="quran-font text-lg sm:text-xl font-bold mt-2 text-emerald-100">
+                    «سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ»
+                </p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!--                       الصَّفْحَةُ الثَّانِيَة                            -->
+    <!-- ===================================================================== -->
+    <div id="page2" class="page-view page-break-before hidden">
+
+        <!-- شريط التحكم العلوي للصفحة الثانية (يختفي عند الطباعة) -->
+        <div class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-sky-300 shadow-md px-4 py-3">
+            <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl animate-float">🌟</span>
+                    <div>
+                        <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">الْفُرْقَانُ الْعَالَمِيَّةُ</span>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-sky-900">تَابِعٌ جَدِّي وَجَدَّتِي (حُرُوفُ الْمَدِّ)</h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- عداد النجوم المكتسبة -->
+                    <div class="flex items-center gap-1.5 bg-yellow-100 border-2 border-yellow-400 px-3 py-1.5 rounded-2xl shadow-sm">
+                        <span class="text-xl">⭐</span>
+                        <span class="font-extrabold text-yellow-800 text-sm sm:text-base">نُجُومِي: <span id="star-count">0</span></span>
+                    </div>
+
+                    <!-- زر تفعيل/كتم الصوت -->
+                    <button id="sound-toggle" onclick="toggleAudio()" class="kid-btn flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-3 py-2 rounded-2xl text-sm">
+                        <span id="sound-icon">🔊</span>
+                        <span class="hidden sm:inline" id="sound-label">الصَّوْتُ مُفَعَّلٌ</span>
+                    </button>
+
+                    <!-- زر الطباعة A4 -->
+                    <button onclick="window.print()" class="kid-btn flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-2xl text-sm">
+                        <span>🖨️</span>
+                        <span>طِبَاعَةُ الْمُلَخَّصِ (A4)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- نافذة الرسالة التشجيعية المنبثقة (الصفحة الثانية) -->
+        <div id="cheer-toast" class="no-print fixed inset-0 pointer-events-none z-50 flex items-center justify-center p-4 hidden">
+            <div id="cheer-box" class="bg-gradient-to-br from-amber-300 via-yellow-200 to-orange-200 border-4 border-amber-500 rounded-3xl p-6 sm:p-8 shadow-2xl text-center max-w-md w-full transform scale-95">
+                <div class="text-6xl mb-3" id="cheer-emoji">👏🌟</div>
+                <p id="cheer-text" class="text-2xl sm:text-3xl font-black text-rose-700 drop-shadow-sm mb-2"></p>
+                <p class="text-sm font-bold text-amber-900">أَحْسَنْتَ يَا بَطَلَ الصَّفِّ الثَّالِثِ!</p>
+            </div>
+        </div>
+
+        <!-- الحاوية الرئيسية لمحتوى الصفحة الثانية -->
+        <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
+
+            <!-- 1. بطاقة الترويسة وبيانات الدرس -->
+            <section class="a4-card bg-gradient-to-l from-sky-600 via-cyan-600 to-teal-600 text-white rounded-3xl p-6 shadow-xl border-4 border-sky-200 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/25 pb-4 mb-4">
+                    <div>
+                        <div class="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold mb-2">
+                            🏫 مَدَارِسُ الْفُرْقَانِ الْعَالَمِيَّةُ | الْعَامُ الدِّرَاسِيُّ: ١٤٤٨ هـ / ٢٠٢٦ - ٢٠٢٧ م
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-black tracking-wide">تَابِعٌ جَدِّي وَجَدَّتِي</h2>
+                        <p class="text-lg sm:text-xl font-bold text-amber-200 mt-1">كِتَابَةٌ وَإِمْلَاءٌ - حُرُوفُ الْمَدِّ</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 bg-white/15 p-3 rounded-2xl text-xs sm:text-sm font-bold w-full md:w-auto">
+                        <div class="bg-white/10 px-3 py-1.5 rounded-xl">📚 الْمَادَّةُ: اللُّغَةُ الْعَرَبِيَّةُ</div>
+                        <div class="bg-white/10 px-3 py-1.5 rounded-xl">🎓 الصَّفُّ: الثَّالِثُ الْابْتِدَائِيُّ</div>
+                        <div class="bg-white/10 px-3 py-1.5 rounded-xl">📅 الْأُسْبُوعُ: السَّادِسُ - الْحِصَّةُ الثَّانِيَةُ</div>
+                        <div class="bg-white/10 px-3 py-1.5 rounded-xl">⏱️ زَمَنُ الْحِصَّةِ: ٥٠ دَقِيقَةً</div>
+                    </div>
+                </div>
+
+                <!-- الترحيب -->
+                <div class="bg-white/95 text-slate-800 rounded-2xl p-4 text-center shadow-inner">
+                    <p class="text-lg font-extrabold text-teal-800">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+                    <p class="text-base font-bold text-sky-700">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+                    <p class="text-sm sm:text-base font-semibold text-slate-700 mt-1">
+                        «أَهْلًا وَسَهْلًا بِطُلَّابِنَا الْأَعِزَّاءِ فِي دَرْسِ الْيَوْمِ، نَسْأَلُ اللَّهَ أَنْ يَرْزُقَنَا الْعِلْمَ النَّافِعَ وَالْفَهْمَ الصَّحِيحَ.»
+                    </p>
+                </div>
+            </section>
+
+            <!-- 2. الأهداف التعليمية ومخرجات التعلم -->
+            <section class="a4-card bg-white rounded-3xl p-6 shadow-lg border-4 border-amber-200">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-2xl">🎯</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-amber-800">الْأَهْدَافُ التَّعْلِيمِيَّةُ وَمُخْرَجَاتُ التَّعَلُّمِ</h3>
+                </div>
+                <p class="text-sm font-bold text-slate-600 mb-3">فِي نِهَايَةِ هَذَا الدَّرْسِ يَتَوَقَّعُ أَنْ يَتَحَقَّقَ مِنَ الطَّالِبِ ثَلَاثَةُ مَحَاوِرَ تَعْلِيمِيَّةٍ أَسَاسِيَّةٍ:</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 print-grid-3 gap-4 mb-6">
+                    <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4">
+                        <div class="font-extrabold text-sky-800 text-base mb-1">🧠 مَعْرِفِيٌّ:</div>
+                        <p class="text-sm text-slate-700 font-medium">يَكْتَشِفُ الطَّالِبُ كَلِمَاتِ الْمَدِّ بِأَنْوَاعِهَا الثَّلَاثَةِ (الْأَلِفُ، الْوَاوُ، الْيَاءُ) فِي النَّصِّ، وَيُمَيِّزُ بَيْنَ الصَّوْتِ الْقَصِيرِ وَالصَّوْتِ الطَّوِيلِ.</p>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4">
+                        <div class="font-extrabold text-emerald-800 text-base mb-1">✍️ مَهَارِيٌّ:</div>
+                        <p class="text-sm text-slate-700 font-medium">يَكْتُبُ الطَّالِبُ قِطْعَةَ الْإِمْلَاءِ الْمَنْظُورِ كِتَابَةً صَحِيحَةً مَضْبُوطَةً، وَيُطَبِّقُ مَهَارَةَ التَّصْحِيحِ الذَّاتِيِّ بِدِقَّةٍ وَمَسْؤُولِيَّةٍ.</p>
+                    </div>
+                    <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+                        <div class="font-extrabold text-rose-800 text-base mb-1">❤️ وِجْدَانِيٌّ:</div>
+                        <p class="text-sm text-slate-700 font-medium">يَسْتَخْلِصُ الطَّالِبُ أَهَمِّيَّةَ تَوْقِيرِ الْأَجْدَادِ وَالْاسْتِمَاعِ إِلَى خِبْرَاتِهِمْ، وَيُظْهِرُ الْاحْتِرَامَ وَالْأَدَبَ فِي التَّوَاصُلِ مَعَ كِبَارِ السِّنِّ.</p>
+                    </div>
+                </div>
+
+                <!-- مخرجات التعلم الأربعة -->
+                <div class="bg-amber-50/80 border-2 border-amber-300 rounded-2xl p-4">
+                    <h4 class="font-extrabold text-amber-900 mb-3 text-base">🏆 مُخْرَجَاتُ التَّعَلُّمِ (بَعْدَ الْانْتِهَاءِ مِنَ الدَّرْسِ يَكُونُ الطَّالِبُ قَادِرًا عَلَى):</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 print-grid-2 gap-3 text-sm">
+                        <div class="bg-white p-3 rounded-xl border border-amber-200">
+                            <span class="font-extrabold text-amber-700">١. اسْتِخْرَاجُ كَلِمَاتِ الْمَدِّ:</span> اسْتِخْرَاجُ كَلِمَاتِ الْمَدِّ بِأَنْوَاعِهَا الثَّلَاثَةِ مِنَ النَّصِّ مَعَ تَحْدِيدِ الْمَقْطَعِ الْمَمْدُودِ بِدِقَّةٍ.
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-amber-200">
+                            <span class="font-extrabold text-amber-700">٢. كِتَابَةُ الْإِمْلَاءِ الْمَنْظُورِ:</span> كِتَابَةُ نَصِّ الْإِمْلَاءِ بِخَطٍّ جَمِيلٍ مَضْبُوطٍ بِالشَّكْلِ السَّلِيمِ وَالْإِمْلَاءِ الصَّحِيحِ.
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-amber-200">
+                            <span class="font-extrabold text-amber-700">٣. التَّصْحِيحُ الذَّاتِيُّ:</span> كَشْفُ الْأَخْطَاءِ الْإِمْلَائِيَّةِ الذَّاتِيَّةِ وَتَصْحِيحُهَا مُسْتَعِينًا بِالنَّصِّ الْمَعْرُوضِ.
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-amber-200">
+                            <span class="font-extrabold text-amber-700">٤. الْأَدَبُ مَعَ الْأَجْدَادِ:</span> التَّأَدُّبُ بِخُلُقِ الْاسْتِمَاعِ لِلْأَجْدَادِ وَإِظْهَارُ التَّقْدِيرِ لِخِبْرَاتِهِمْ فِي الْحَيَاةِ.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. الدمج الإسلامي والآيات القرآنية الكريمة -->
+            <section class="a4-card bg-white rounded-3xl p-6 shadow-lg border-4 border-emerald-200">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-2xl">🕌</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-800">الدَّمْجُ الْإِسْلَامِيُّ وَالْآيَاتُ الْقُرْآنِيَّةُ الْكَرِيمَةُ</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 print-grid-2 gap-4">
+                    <!-- الدمج الإسلامي -->
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 space-y-2">
+                        <h4 class="font-extrabold text-emerald-900 text-base">✨ إِجْلَالُ ذِي الشَّيْبَةِ وَحِكْمَةُ الْأَجْدَادِ:</h4>
+                        <p class="text-sm text-slate-700 font-medium">
+                            يَدْعُونَا الدِّينُ الْإِسْلَامِيُّ الْحَنِيفُ إِلَى إِكْرَامِ كِبَارِ السِّنِّ وَتَوْقِيرِهِمْ، وَاعْتِبَارِ الْأَجْدَادِ كَنْزًا ثَمِينًا تُسْتَفَادُ مِنْ خِبْرَاتِهِمْ فِي الدُّنْيَا وَالدِّينِ.
+                        </p>
+                        <div class="bg-white p-3 rounded-xl border border-emerald-200 space-y-1.5 text-sm font-bold text-emerald-950">
+                            <p>📖 قَالَ رَسُولُ اللَّهِ ﷺ: «إِنَّ مِنْ إِجْلَالِ اللَّهِ إِكْرَامَ ذِي الشَّيْبَةِ الْمُسْلِمِ» <span class="text-xs text-slate-500">[رَوَاهُ أَبُو دَاوُدَ]</span></p>
+                            <p>📖 وَقَالَ ﷺ: «لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا وَيُوَقِّرْ كَبِيرَنَا»</p>
+                        </div>
+                    </div>
+
+                    <!-- الآيات القرآنية والربط بالإملاء -->
+                    <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-4 space-y-2">
+                        <h4 class="font-extrabold text-teal-900 text-base">📗 سُورَةُ الْإِسْرَاءِ: ٢٣ - ٢٤</h4>
+                        <div class="bg-white p-3 rounded-xl border border-teal-200 quran-font text-base sm:text-lg font-bold text-teal-950 text-center">
+                            ﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا ۚ إِمَّا يَبْلُغَنَّ عِندَكَ الْكِبَرَ أَحَدُهُمَا أَوْ كِلَاهُمَا فَلَا تَقُل لَّهُمَا أُفٍّ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًا كَرِيمًا ﴿٢٣﴾ وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا ﴿٢٤﴾﴾
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-700">
+                            <span class="font-extrabold text-teal-800">🔗 الرَّبْطُ بِالدَّرْسِ الْإِمْلَائِيِّ:</span> تُذَكِّرُنَا هَذِهِ الْآيَاتُ الْكَرِيمَةُ بِوُجُوبِ الْإِحْسَانِ إِلَى الْكِبَارِ وَالْأَجْدَادِ، وَالْأَدَبِ فِي حَدِيثِهِمْ؛ كَمَا نُلَاحِظُ كَلِمَاتٍ كَرِيمَةً تَنْتَهِي بِمَدِّ الْأَلِفِ دَالَّةً عَلَى الرَّحْمَةِ وَالدُّعَاءِ.
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-1 text-xs font-bold">
+                            <span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg border border-amber-300">إِحْسَانًا (مَدٌّ بِالْأَلِفِ)</span>
+                            <span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg border border-amber-300">قَوْلًا كَرِيمًا (مَدٌّ بِالْأَلِفِ)</span>
+                            <span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg border border-amber-300">صَغِيرًا (مَدٌّ بِالْأَلِفِ)</span>
+                            <span class="bg-sky-100 text-sky-900 px-2.5 py-1 rounded-lg border border-sky-300">رَبَّيَانِي (مَدٌّ بِالْيَاءِ)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. نشاط الإحماء والربط بالحياة -->
+            <section class="a4-card bg-white rounded-3xl p-6 shadow-lg border-4 border-purple-200">
+                <div class="grid grid-cols-1 md:grid-cols-2 print-grid-2 gap-4">
+                    <!-- نشاط الإحماء -->
+                    <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-4">
+                        <h3 class="text-lg font-extrabold text-purple-900 mb-2">💡 نَشَاطُ الْإِحْمَاءِ: نَصِيحَةُ الْجَدِّ الْغَالِيَةُ</h3>
+                        <p class="text-sm text-slate-700 mb-2">يَعْرِضُ الْمُعَلِّمُ صُورَةً لِجَدٍّ يَتَحَدَّثُ إِلَى أَحْفَادِهِ فِي حَالَةِ اهْتِمَامٍ وَإِصْغَاءٍ، ثُمَّ يُوَجِّهُ السُّؤَالَ الْاسْتِكْشَافِيَّ الْآتِيَ:</p>
+                        <div class="bg-white p-3 rounded-xl border border-purple-200 text-sm font-bold text-purple-900 mb-2">
+                            ❓ السُّؤَالُ الْاسْتِكْشَافِيُّ: مَا أَغْلَى نَصِيحَةٍ أَوْ خِبْرَةٍ تَعَلَّمْتَهَا مِنْ جَدِّكَ أَوْ جَدَّتِكَ؟ شَارِكْنَا إِجَابَتَكَ!
+                        </div>
+                        <p class="text-xs text-slate-600"><span class="font-bold text-purple-800">الْهَدَفُ مِنْ هَذَا النَّشَاطِ:</span> تَهْيِئَةُ ذِهْنِ الطُّلَّابِ وَقُلُوبِهِمْ لِتَوْقِيرِ الْأَجْدَادِ وَمَهَارَةِ الْاسْتِمَاعِ الْفَعَّالِ، وَتَحْفِيزُهُمْ عَلَى الْانْخِرَاطِ فِي دَرْسِ الْإِمْلَاءِ بِرُوحٍ مُحِبَّةٍ.</p>
+                    </div>
+
+                    <!-- الربط بالحياة -->
+                    <div class="bg-pink-50 border-2 border-pink-300 rounded-2xl p-4">
+                        <h3 class="text-lg font-extrabold text-pink-900 mb-2">🏡 رَبْطٌ بِالْحَيَاةِ: أَدَبُنَا مَعَ الْأَجْدَادِ فِي الْحَيَاةِ الْيَوْمِيَّةِ</h3>
+                        <div class="space-y-2.5 text-sm">
+                            <div class="bg-white p-3 rounded-xl border border-pink-200">
+                                <span class="font-extrabold text-pink-800 block">👂 حُسْنُ الْإِصْغَاءِ:</span>
+                                نَسْتَمِعُ بِاهْتِمَامٍ وَأَدَبٍ عِنْدَمَا يَحْكِي لَنَا الْجَدُّ أَوِ الْجَدَّةُ عَنْ قِصَصِ الْمَاضِي وَخِبْرَاتِ الْحَيَاةِ الثَّمِينَةِ.
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-pink-200">
+                                <span class="font-extrabold text-pink-800 block">💐 السُّلُوكُ التَّقْدِيرِيُّ:</span>
+                                نُقَبِّلُ رَأْسَ الْجَدِّ وَالْجَدَّةِ عِنْدَ الْعَوْدَةِ إِلَى الْمَنْزِلِ، وَنُقَدِّمُ لَهُمَا الْمَاءَ وَالْمُسَاعَدَةَ دَائِمًا بِابْتِسَامَةٍ وَمَحَبَّةٍ.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. نص الإملاء المنظور وورشة التصحيح الذاتي -->
+            <section class="a4-card bg-white rounded-3xl p-6 shadow-lg border-4 border-sky-300">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">📝</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-sky-900">نَصُّ الْإِمْلَاءِ الْمَنْظُورِ: جَدِّي وَجَدَّتِي</h3>
+                    </div>
+                    <!-- زر تفاعلي لحجب النص للتدريب على الإملاء -->
+                    <button onclick="toggleDictationBlur()" id="blur-btn" class="no-print kid-btn bg-sky-500 hover:bg-sky-600 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-2xl">
+                        🙈 احْجُبِ النَّصَّ لِلتَّدْرِيبِ عَلَى الْإِمْلَاءِ
+                    </button>
+                </div>
+
+                <!-- نص القطعة كاملاً بالتشكيل الدقيق -->
+                <div id="dictation-text-box" class="bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-300 rounded-2xl p-5 mb-4 transition-all duration-300">
+                    <h4 class="text-center font-black text-xl text-indigo-900 mb-3">« جَدِّي وَجَدَّتِي »</h4>
+                    <p class="text-lg sm:text-xl font-bold text-slate-800 leading-loose text-justify">
+                        «جَدِّي رَجُلٌ طَيِّبٌ عَطُوفٌ، هُوَ يُحِبُّ أُسْرَتَهُ وَأَحْفَادَهَا كَثِيرًا. وَجَدَّتِي امْرَأَةٌ حَنُونَةٌ طَيِّبَةٌ، هِيَ تُحِبُّ أَبْنَاءَهَا وَأَحْفَادَهَا، وَتَفْرَحُ عِنْدَمَا تَرَاهُمْ سُعَدَاءَ. هُمَا يَفْرَحَانِ عِنْدَمَا نَجْتَمِعُ حَوْلَهُمَا، وَيَحْكِيَانِ لَنَا الْقِصَصَ النَّافِعَةَ، وَيُعَلِّمَانِنَا الْأَخْلَاقَ الْجَمِيلَةَ.»
+                    </p>
+                </div>
+
+                <!-- تصنيف كلمات المد المستخرجة من النص -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 print-grid-3 gap-3 mb-5">
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 text-center">
+                        <div class="font-extrabold text-amber-800 text-base mb-1">🔸 مَدٌّ بِالْأَلِفِ (ا)</div>
+                        <p class="font-bold text-slate-800 text-sm">أَحْفَادَهَا – سُعَدَاءَ – يَفْرَحَانِ – النَّافِعَةَ</p>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 text-center">
+                        <div class="font-extrabold text-emerald-800 text-base mb-1">🔸 مَدٌّ بِالْوَاوِ (و)</div>
+                        <p class="font-bold text-slate-800 text-sm">عَطُوفٌ – حَنُونَةٌ</p>
+                    </div>
+                    <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3 text-center">
+                        <div class="font-extrabold text-sky-800 text-base mb-1">🔸 مَدٌّ بِالْيَاءِ (ي)</div>
+                        <p class="font-bold text-slate-800 text-sm">جَدِّي – كَثِيرًا – جَدَّتِي – الْجَمِيلَةَ</p>
+                    </div>
+                </div>
+
+                <!-- نشاط تفاعلي (3): ورشة الإملاء المنظور والتصحيح الذاتي -->
+                <div class="bg-slate-50 border-2 border-slate-300 rounded-2xl p-4">
+                    <h4 class="font-extrabold text-slate-800 text-base mb-2">🛠️ نَشَاطٌ تَفَاعُلِيٌّ (٣): وَرْشَةُ الْإِمْلَاءِ الْمَنْظُورِ وَالتَّصْحِيحِ الذَّاتِيِّ</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 print-grid-3 gap-3 text-xs sm:text-sm">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200">
+                            <span class="font-extrabold text-sky-700 block mb-1">١. الْقِرَاءَةُ وَالْمُلَاحَظَةُ:</span>
+                            يَعْرِضُ الْمُعَلِّمُ الْقِطْعَةَ عَلَى السَّبُّورَةِ وَيَقْرَأُهَا الطُّلَّابُ مَعَ تَحْدِيدِ كَلِمَاتِ الْمَدِّ.
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200">
+                            <span class="font-extrabold text-amber-700 block mb-1">٢. الْحَجْبُ وَالْإِمْلَاءُ:</span>
+                            يُحْجَبُ النَّصُّ، ثُمَّ يُمْلِي الْمُعَلِّمُ الْقِطْعَةَ بِبُطْءٍ وَوُضُوحٍ وَيَكْتُبُ الطُّلَّابُ فِي كُرَّاسَةِ الْإِمْلَاءِ.
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200">
+                            <span class="font-extrabold text-emerald-700 block mb-1">٣. التَّصْحِيحُ الذَّاتِيُّ:</span>
+                            يُعَادُ عَرْضُ النَّصِّ وَيُرَاجِعُ كُلُّ طَالِبٍ دَفْتَرَهُ، يَضَعُ خَطًّا تَحْتَ الْخَطَأِ وَيَكْتُبُ الصَّوَابَ فِي جَدْوَلِ التَّصْحِيحِ.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. المهارة الإملائية: حروف المد وتحليل المقاطع الصوتية -->
+            <section class="a4-card bg-white rounded-3xl p-6 shadow-lg border-4 border-amber-300">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="text-2xl">📚</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-amber-900">الْمَهَارَةُ الْإِمْلَائِيَّةُ: حُرُوفُ الْمَدِّ وَتَحْلِيلُ الْمَقَاطِعِ</h3>
+                </div>
+                
+                <p class="bg-amber-50 border-r-4 border-amber-500 p-3 rounded-xl text-sm sm:text-base font-bold text-slate-800 mb-4">
+                    💡 <span class="text-amber-900">تَعْرِيفُ حَرْفِ الْمَدِّ:</span> حَرْفُ الْمَدِّ هُوَ إِطَالَةُ الصَّوْتِ بِحَرَكَةٍ طَوِيلَةٍ. وَحُرُوفُ الْمَدِّ ثَلَاثَةٌ لَا تُوضَعُ عَلَيْهَا حَرَكَاتٌ وَلَا هَمَزَاتٌ:
+                </p>
+
+                <!-- بطاقات حروف المد الثلاثة -->
+                <div class="grid grid-cols-1 md:grid-cols-3 print-grid-3 gap-4 mb-4">
+                    <div class="bg-gradient-to-b from-amber-100 to-amber-50 border-2 border-amber-400 rounded-2xl p-4 text-center">
+                        <div class="w-12 h-12 mx-auto bg-amber-500 text-white rounded-full flex items-center justify-center text-2xl font-black mb-2">ا</div>
+                        <h4 class="font-extrabold text-amber-900 text-lg">الْمَدُّ بِالْأَلِفِ (ا)</h4>
+                        <p class="text-sm font-bold text-slate-700 mt-1">الْأَلِفُ سَاكِنَةٌ، وَمَا قَبْلَهَا مَفْتُوحٌ.</p>
+                        <div class="mt-2 bg-white rounded-xl p-2 text-sm font-extrabold text-amber-800">
+                            أَحْفَادَهَا – سُعَدَاءَ – يَفْرَحَانِ
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-b from-emerald-100 to-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 text-center">
+                        <div class="w-12 h-12 mx-auto bg-emerald-500 text-white rounded-full flex items-center justify-center text-2xl font-black mb-2">و</div>
+                        <h4 class="font-extrabold text-emerald-900 text-lg">الْمَدُّ بِالْوَاوِ (و)</h4>
+                        <p class="text-sm font-bold text-slate-700 mt-1">الْوَاوُ سَاكِنَةٌ، وَمَا قَبْلَهَا مَضْمُومٌ.</p>
+                        <div class="mt-2 bg-white rounded-xl p-2 text-sm font-extrabold text-emerald-800">
+                            عَطُوفٌ – حَنُونَةٌ
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-b from-sky-100 to-sky-50 border-2 border-sky-400 rounded-2xl p-4 text-center">
+                        <div class="w-12 h-12 mx-auto bg-sky-500 text-white rounded-full flex items-center justify-center text-2xl font-black mb-2">ي</div>
+                        <h4 class="font-extrabold text-sky-900 text-lg">الْمَدُّ بِالْيَاءِ (ي)</h4>
+                        <p class="text-sm font-bold text-slate-700 mt-1">الْيَاءُ سَاكِنَةٌ، وَمَا قَبْلَهَا مَكْسُورٌ.</p>
+                        <div class="mt-2 bg-white rounded-xl p-2 text-sm font-extrabold text-sky-800">
+                            جَدِّي – كَثِيرًا – الْجَمِيلَةَ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- القاعدة الذكية / الذهبية -->
+                <div class="bg-gradient-to-r from-yellow-100 via-amber-100 to-yellow-100 border-2 border-amber-400 rounded-2xl p-3 text-center font-black text-amber-950 text-base sm:text-lg mb-5">
+                    👑 قَاعِدَةٌ ذَكِيَّةٌ (الْقَاعِدَةُ الذَّهَبِيَّةُ): الْفَتْحَةُ أُخْتُ الْأَلِفِ (ـَ + ا) | الضَّمَّةُ أُخْتُ الْوَاوِ (ـُ + و) | الْكَسْرَةُ أُخْتُ الْيَاءِ (ـِ + ي)
+                </div>
+
+                <!-- نشاط تفاعلي (2): تحليل المقاطع الصوتية والمقارنة بين الصوتين -->
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
+                    <h4 class="font-extrabold text-indigo-900 text-base mb-2">✂️ نَشَاطٌ تَفَاعُلِيٌّ (٢): تَحْلِيلُ الْمَقَاطِعِ الصَّوْتِيَّةِ وَالْمُقَارَنَةُ بَيْنَ الصَّوْتَيْنِ</h4>
+                    <p class="text-xs sm:text-sm font-bold text-slate-700 mb-3">
+                        حَرْفُ الْمَدِّ وَالْمَمْدُودُ يُكْتَبَانِ مَعًا فِي مَقْطَعٍ صَوْتِيٍّ وَاحِدٍ! (الْحَرَكَةُ الطَّوِيلَةُ = حَرَكَةٌ قَصِيرَةٌ + حَرْفُ مَدٍّ بَعْدَهَا مِنْ جِنْسِهَا):
+                    </p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 print-grid-2 gap-4">
+                        <!-- أمثلة التحليل الصوتي -->
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded-xl border border-indigo-200">
+                                <div class="font-extrabold text-indigo-800 text-sm mb-1.5">🔹 تَحْلِيلُ كَلِمَةِ: عَطُوفٌ</div>
+                                <div class="flex items-center justify-center gap-2 text-base font-black" dir="rtl">
+                                    <span class="bg-slate-100 border border-slate-300 px-3 py-1 rounded-lg">[ عَ ]</span>
+                                    <span>+</span>
+                                    <span class="bg-emerald-100 border-2 border-emerald-400 text-emerald-900 px-3 py-1 rounded-lg">[ طُو ]</span>
+                                    <span>+</span>
+                                    <span class="bg-slate-100 border border-slate-300 px-3 py-1 rounded-lg">[ فٌ ]</span>
+                                </div>
+                                <p class="text-xs text-center font-bold text-emerald-700 mt-1.5">الْمَقْطَعُ [ طُو ] = ضَمَّةٌ + وَاوٌ سَاكِنَةٌ ← مَدٌّ بِالْوَاوِ</p>
+                            </div>
+
+                            <div class="bg-white p-3 rounded-xl border border-indigo-200">
+                                <div class="font-extrabold text-indigo-800 text-sm mb-1.5">🔹 تَحْلِيلُ كَلِمَةِ: الْجَمِيلَةُ</div>
+                                <div class="flex flex-wrap items-center justify-center gap-1.5 text-sm font-black" dir="rtl">
+                                    <span class="bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg">[ الْـ ]</span>
+                                    <span>+</span>
+                                    <span class="bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg">[ جَـ ]</span>
+                                    <span>+</span>
+                                    <span class="bg-sky-100 border-2 border-sky-400 text-sky-900 px-2.5 py-1 rounded-lg">[ مِيـ ]</span>
+                                    <span>+</span>
+                                    <span class="bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg">[ لَـ ]</span>
+                                    <span>+</span>
+                                    <span class="bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-lg">[ ةُ ]</span>
+                                </div>
+                                <p class="text-xs text-center font-bold text-sky-700 mt-1.5">الْمَقْطَعُ [ مِيـ ] = كَسْرَةٌ + يَاءٌ سَاكِنَةٌ ← مَدٌّ بِالْيَاءِ</p>
+                            </div>
+                        </div>
+
+                        <!-- جدول المقارنة بين الصوت الطويل والصوت القصير -->
+                        <div class="bg-white p-3 rounded-xl border border-indigo-200 overflow-hidden">
+                            <div class="font-extrabold text-indigo-800 text-sm mb-2 text-center">⚖️ الْمُقَارَنَةُ بَيْنَ الصَّوْتَيْنِ</div>
+                            <table class="w-full text-center text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-indigo-100 text-indigo-950 font-extrabold">
+                                        <th class="p-2 border border-indigo-200">صَوْتٌ طَوِيلٌ (مَدٌّ)</th>
+                                        <th class="p-2 border border-indigo-200">صَوْتٌ قَصِيرٌ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="font-bold">
+                                    <tr>
+                                        <td class="p-2 border border-indigo-200 text-emerald-700">حَ<span class="underline decoration-2">نُو</span>نَةٌ</td>
+                                        <td class="p-2 border border-indigo-200 text-slate-700">حَ<span class="text-rose-600">نُ</span>نَ</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border border-indigo-200 text-sky-700">كَ<span class="underline decoration-2">ثِي</span>رًا</td>
+                                        <td class="p-2 border border-indigo-200 text-slate-700">كَ<span class="text-rose-600">ثِ</span>رَ</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border border-indigo-200 text-sky-700">جَ<span class="underline decoration-2">دِّي</span></td>
+                                        <td class="p-2 border border-indigo-200 text-slate-700">جَ<span class="text-rose-600">دِّ</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. الأنشطة التفاعلية والتقويم للصفحة الثانية -->
+            <section class="a4-card bg-white rounded-3xl p-6 shadow-lg border-4 border-rose-300">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🎮</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-rose-800">الْأَنْشِطَةُ التَّفَاعُلِيَّةُ وَتَذْكِرَةُ الْخُرُوجِ (اخْتَبِرْ نَفْسَكَ)</h3>
+                    </div>
+                    <span class="no-print text-xs font-bold bg-rose-100 text-rose-800 px-3 py-1 rounded-full">اضْغَطْ عَلَى الْإِجَابَةِ الصَّحِيحَةِ لِتَسْمَعَ التَّشْجِيعَ! 🔊</span>
+                </div>
+
+                <!-- النشاط التفاعلي (1): صنف حروف المد -->
+                <div class="bg-amber-50/70 border-2 border-amber-300 rounded-2xl p-4 mb-6">
+                    <h4 class="font-extrabold text-amber-900 text-base mb-1">🗂️ نَشَاطٌ تَفَاعُلِيٌّ (١): صَنِّفْ حُرُوفَ الْمَدِّ</h4>
+                    <p class="text-xs sm:text-sm font-bold text-slate-700 mb-3">صَنِّفِ الْكَلِمَاتِ الْآتِيَةَ الْمَأْخُوذَةَ مِنْ نَصِّ الْإِمْلَاءِ فِي الْجَدْوَلِ الصَّحِيحِ (اخْتَرِ الْكَلِمَةَ ثُمَّ اضْغَطْ عَلَى الْعَمُودِ الْمُنَاسِبِ):</p>
+                    
+                    <!-- بنك الكلمات التفاعلي -->
+                    <div id="word-bank" class="no-print flex flex-wrap gap-2 justify-center bg-white p-3 rounded-xl border border-amber-200 mb-4">
+                        <button onclick="selectWord(this, 'alif')" class="word-chip kid-btn bg-amber-200 hover:bg-amber-300 text-amber-950 font-extrabold px-4 py-2 rounded-xl text-sm">أَحْفَادَهَا</button>
+                        <button onclick="selectWord(this, 'yaa')" class="word-chip kid-btn bg-sky-200 hover:bg-sky-300 text-sky-950 font-extrabold px-4 py-2 rounded-xl text-sm">كَثِيرًا</button>
+                        <button onclick="selectWord(this, 'waw')" class="word-chip kid-btn bg-emerald-200 hover:bg-emerald-300 text-emerald-950 font-extrabold px-4 py-2 rounded-xl text-sm">حَنُونَةٌ</button>
+                        <button onclick="selectWord(this, 'alif')" class="word-chip kid-btn bg-amber-200 hover:bg-amber-300 text-amber-950 font-extrabold px-4 py-2 rounded-xl text-sm">النَّافِعَةَ</button>
+                        <button onclick="selectWord(this, 'yaa')" class="word-chip kid-btn bg-sky-200 hover:bg-sky-300 text-sky-950 font-extrabold px-4 py-2 rounded-xl text-sm">الْجَمِيلَةَ</button>
+                        <button onclick="selectWord(this, 'waw')" class="word-chip kid-btn bg-emerald-200 hover:bg-emerald-300 text-emerald-950 font-extrabold px-4 py-2 rounded-xl text-sm">عَطُوفٌ</button>
+                    </div>
+
+                    <!-- جدول التصنيف -->
+                    <div class="grid grid-cols-3 print-grid-3 gap-3 text-center">
+                        <div onclick="dropInColumn('alif')" class="cursor-pointer bg-white border-2 border-dashed border-amber-400 hover:bg-amber-50 rounded-2xl p-3 min-h-[110px] transition">
+                            <div class="font-extrabold text-amber-800 bg-amber-100 rounded-xl py-1 mb-2 text-xs sm:text-sm">مَدٌّ بِالْأَلِفِ (ا)</div>
+                            <div id="col-alif" class="space-y-1.5 font-bold text-sm">
+                                <span class="print-only hidden block text-amber-900">أَحْفَادَهَا</span>
+                                <span class="print-only hidden block text-amber-900">النَّافِعَةَ</span>
+                            </div>
+                        </div>
+                        <div onclick="dropInColumn('waw')" class="cursor-pointer bg-white border-2 border-dashed border-emerald-400 hover:bg-emerald-50 rounded-2xl p-3 min-h-[110px] transition">
+                            <div class="font-extrabold text-emerald-800 bg-emerald-100 rounded-xl py-1 mb-2 text-xs sm:text-sm">مَدٌّ بِالْوَاوِ (و)</div>
+                            <div id="col-waw" class="space-y-1.5 font-bold text-sm">
+                                <span class="print-only hidden block text-emerald-900">عَطُوفٌ</span>
+                                <span class="print-only hidden block text-emerald-900">حَنُونَةٌ</span>
+                            </div>
+                        </div>
+                        <div onclick="dropInColumn('yaa')" class="cursor-pointer bg-white border-2 border-dashed border-sky-400 hover:bg-sky-50 rounded-2xl p-3 min-h-[110px] transition">
+                            <div class="font-extrabold text-sky-800 bg-sky-100 rounded-xl py-1 mb-2 text-xs sm:text-sm">مَدٌّ بِالْيَاءِ (ي)</div>
+                            <div id="col-yaa" class="space-y-1.5 font-bold text-sm">
+                                <span class="print-only hidden block text-sky-900">كَثِيرًا</span>
+                                <span class="print-only hidden block text-sky-900">الْجَمِيلَةَ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الأسئلة التفاعلية للصفحة الثانية -->
+                <div class="space-y-4" id="quiz-container">
+                    <!-- سيتم توليد الأسئلة هنا بواسطة JavaScript -->
+                </div>
+            </section>
+
+            <!-- 8. بطاقة الختام وقيمة الدرس ودعاء كفارة المجلس للصفحة الثانية -->
+            <footer class="a4-card bg-gradient-to-l from-teal-700 via-emerald-700 to-cyan-700 text-white rounded-3xl p-6 shadow-xl border-4 border-emerald-200 text-center space-y-3">
+                <div class="inline-block bg-amber-300 text-amber-950 font-black px-4 py-1 rounded-full text-sm">
+                    💎 قِيمَةُ الدَّرْسِ: بِرُّ الْأَجْدَادِ وَتَوْقِيرُهُمْ
+                </div>
+                <h3 class="text-xl sm:text-2xl font-black text-amber-200">« جَدِّي وَجَدَّتِي كَنْزٌ ثَمِينٌ »</h3>
+                <p class="text-base sm:text-lg font-bold">نَسْتَفِيدُ مِنْ خِبْرَاتِهِمَا وَنَحْتَرِمُهُمَا وَنُحِبُّهُمَا فِي اللَّهِ.</p>
+                <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 max-w-2xl mx-auto border border-white/20">
+                    <p class="text-sm sm:text-base font-bold text-white">
+                        🤲 دُعَاءُ خِتَامِ الْمَجْلِسِ: «سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ»
+                    </p>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // =========================================================
+        // التنقل بين الصفحة الأولى والثانية
+        // =========================================================
+        function switchPage(pageNum) {
+            const p1 = document.getElementById('page1');
+            const p2 = document.getElementById('page2');
+            const btn1 = document.getElementById('tabBtn1');
+            const btn2 = document.getElementById('tabBtn2');
+            const body = document.getElementById('mainBody');
+
+            if (pageNum === 1) {
+                p1.classList.remove('hidden');
+                p2.classList.add('hidden');
+                body.className = 'page1-body pb-12';
+                btn1.className = 'px-4 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 text-slate-950 shadow transition active:scale-95';
+                btn2.className = 'px-4 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-700 hover:bg-slate-600 text-white transition active:scale-95';
+            } else {
+                p1.classList.add('hidden');
+                p2.classList.remove('hidden');
+                body.className = 'page2-body pb-16';
+                btn2.className = 'px-4 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm bg-sky-400 text-slate-950 shadow transition active:scale-95';
+                btn1.className = 'px-4 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-700 hover:bg-slate-600 text-white transition active:scale-95';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================
+        // برمجة الصفحة الأولى: ملخص درس جدي وجدتي التفاعلي
+        // =========================================================
+        const quizQuestions = [
+            {
+                category: "ضَمَائِرُ الْغَائِبِ",
+                question: "١. اخْتَرِ الضَّمِيرَ الْمُنَاسِبَ: ( ......... جَدٌّ بَشُوشٌ يُعَلِّمُنَا الصِّدْقَ ).",
+                options: ["هُوَ", "هِيَ", "هُمَا", "هُمْ"],
+                correct: 0
+            },
+            {
+                category: "ضَمَائِرُ الْغَائِبِ",
+                question: "٢. اخْتَرِ الضَّمِيرَ الْمُنَاسِبَ: ( ......... جَدَّةٌ حَنُونَةٌ تَقْرَأُ الْقُرْآنَ الْكَرِيمَ ).",
+                options: ["هُوَ", "هِيَ", "هُنَّ", "هُمَا"],
+                correct: 1
+            },
+            {
+                category: "ضَمَائِرُ الْغَائِبِ",
+                question: "٣. اخْتَرِ الضَّمِيرَ الْمُنَاسِبَ: ( ......... يَحْكِيَانِ لَنَا الْقِصَصَ النَّافِعَةَ ).",
+                options: ["هُمْ", "هُوَ", "هُمَا", "هُنَّ"],
+                correct: 2
+            },
+            {
+                category: "ضَمَائِرُ الْغَائِبِ",
+                question: "٤. اخْتَرِ الضَّمِيرَ الْمُنَاسِبَ: ( ......... الْأَحْفَادُ يَجْلِسُونَ حَوْلَ الْجَدِّ ).",
+                options: ["هُنَّ", "هُمَا", "هِيَ", "هُمْ"],
+                correct: 3
+            },
+            {
+                category: "ضَمَائِرُ الْغَائِبِ",
+                question: "٥. اخْتَرِ الضَّمِيرَ الْمُنَاسِبَ: ( ......... يَحْرِصْنَ عَلَى زِيَارَةِ الْجَدَّةِ وَكِبَارِ السِّنِّ ).",
+                options: ["هُمْ", "هُنَّ", "هُمَا", "هِيَ"],
+                correct: 1
+            },
+            {
+                category: "تَحْوِيلُ الْجُمَلِ",
+                question: "٦. حَوِّلِ الْجُمْلَةَ لِلْمُثَنَّى (هُمَا): «هُوَ يُسَاعِدُ جَدَّهُ بِحُبٍّ»:",
+                options: [
+                    "هُمَا يُسَاعِدُونَ جَدَّهُمْ بِحُبٍّ.",
+                    "هُمَا يُسَاعِدَانِ جَدَّهُمَا بِحُبٍّ.",
+                    "هُمَا يُسَاعِدْنَ جَدَّهُنَّ بِحُبٍّ."
+                ],
+                correct: 1
+            },
+            {
+                category: "تَحْوِيلُ الْجُمَلِ",
+                question: "٧. حَوِّلِ الْجُمْلَةَ لِجَمْعِ الذُّكُورِ (هُمْ): «هُوَ يُسَاعِدُ جَدَّهُ بِحُبٍّ»:",
+                options: [
+                    "هُمْ يُسَاعِدُونَ جَدَّهُمْ بِحُبٍّ.",
+                    "هُمْ يُسَاعِدَانِ جَدَّهُمَا بِحُبٍّ.",
+                    "هُمْ يُسَاعِدْنَ جَدَّهُنَّ بِحُبٍّ."
+                ],
+                correct: 0
+            },
+            {
+                category: "تَحْوِيلُ الْجُمَلِ",
+                question: "٨. حَوِّلِ الْجُمْلَةَ لِجَمْعِ الْإِنَاثِ (هُنَّ): «هُوَ يُسَاعِدُ جَدَّهُ بِحُبٍّ»:",
+                options: [
+                    "هُنَّ يُسَاعِدُونَ جَدَّهُمْ بِحُبٍّ.",
+                    "هُنَّ يُسَاعِدْنَ جَدَّهُنَّ بِحُبٍّ.",
+                    "هُنَّ يُسَاعِدَانِ جَدَّهُمَا بِحُبٍّ."
+                ],
+                correct: 1
+            },
+            {
+                category: "تَذْكِرَةُ الْخُرُوجِ",
+                question: "٩. حَوِّلِ الْجُمْلَةَ إِلَى جَمْعِ الذُّكُورِ: «هُوَ يَقْرَأُ الْقُرْآنَ»:",
+                options: [
+                    "هُمْ يَقْرَآنِ الْقُرْآنَ",
+                    "هُنَّ يَقْرَأْنَ الْقُرْآنَ",
+                    "هُمْ يَقْرَؤُونَ الْقُرْآنَ"
+                ],
+                correct: 2
+            },
+            {
+                category: "الثَّرْوَةُ اللُّغَوِيَّةُ",
+                question: "١٠. مَا مَعْنَى كَلِمَةِ (بَشُوشٌ) كَمَا وَرَدَتْ فِي الدَّرْسِ؟",
+                options: [
+                    "ضَاحِكُ الْوَجْهِ، سَعِيدُ الطَّلْعَةِ، دَائِمُ الابْتِسَامَةِ",
+                    "شَيْءٌ غَالٍ وَذُو قِيمَةٍ عَظِيمَةٍ",
+                    "تُكَرِّرُ الْقَوْلَ بِصَوْتٍ جَمِيلٍ"
+                ],
+                correct: 0
+            },
+            {
+                category: "الْفَهْمُ الْقِرَائِيُّ",
+                question: "١١. مَا الْفِكْرَةُ الرَّئِيسَةُ لِنَصِّ «جَدِّي وَجَدَّتِي»؟",
+                options: [
+                    "اللَّعِبُ بِالْهَاتِفِ أَثْنَاءَ الزِّيَارَةِ",
+                    "وَفَاءُ الْأَحْفَادِ وَإِجْلَالُهُمْ لِلْأَجْدَادِ وَاحْتِرَامُ كِبَارِ السِّنِّ",
+                    "السَّفَرُ إِلَى مَدِينَةٍ بَعِيدَةٍ"
+                ],
+                correct: 1
+            },
+            {
+                category: "الْآدَابُ وَالسُّلُوكُ",
+                question: "١٢. أَيُّ التَّصَرُّفَاتِ التَّالِيَةِ يَدُلُّ عَلَى الْمُجَالَسَةِ بِأَدَبٍ مَعَ الْجَدِّ وَالْجَدَّةِ؟",
+                options: [
+                    "الِانْشِغَالُ بِالشَّاشَاتِ وَالْهَاتِفِ خِلَالَ الزِّيَارَةِ",
+                    "الِاسْتِمَاعُ لِأَحَادِيثِهِمَا النَّافِعَةِ بِاهْتِمَامٍ وَالِابْتِعَادُ عَنِ الشَّاشَاتِ",
+                    "رَفْعُ الصَّوْتِ أَثْنَاءَ الْحَدِيثِ مَعَهُمَا"
+                ],
+                correct: 1
+            }
+        ];
+
+        let score = 0;
+        let answeredState = new Array(quizQuestions.length).fill(false);
+        let soundEnabled = true;
+
+        const encouragementPhrases = [
+            "بَارَكَ اللَّهُ فِيكَ!",
+            "أَحْسَنْتَ!",
+            "رَائِعٌ جِدًّا!",
+            "مُذْهِلٌ مَا شَاءَ اللَّهُ!"
+        ];
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundToggleBtn');
+            const icon = document.getElementById('soundIcon');
+            const text = document.getElementById('soundText');
+            
+            if (soundEnabled) {
+                icon.textContent = "🔊";
+                text.textContent = "الأَصْوَاتُ مَفْعَّلَةٌ";
+                btn.classList.replace('bg-slate-200', 'bg-emerald-100');
+                btn.classList.replace('text-slate-600', 'text-emerald-800');
+                btn.classList.replace('border-slate-400', 'border-emerald-400');
+            } else {
+                icon.textContent = "🔇";
+                text.textContent = "الأَصْوَاتُ صَامِتَةٌ";
+                btn.classList.replace('bg-emerald-100', 'bg-slate-200');
+                btn.classList.replace('text-emerald-800', 'text-slate-600');
+                btn.classList.replace('border-emerald-400', 'border-slate-400');
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        async function playApplauseAndChime() {
+            if (!soundEnabled) return;
+            try {
+                await Tone.start();
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.2, sustain: 0.2, release: 0.6 }
+                }).toDestination();
+                synth.volume.value = -6;
+                
+                const now = Tone.now();
+                synth.triggerAttackRelease("C5", "16n", now);
+                synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                synth.triggerAttackRelease("C6", "4n", now + 0.3);
+
+                const noise = new Tone.Noise("pink").start(now + 0.1);
+                const filter = new Tone.Filter(1200, "bandpass").toDestination();
+                filter.Q.value = 1.5;
+                
+                const clapGain = new Tone.Gain(0).connect(filter);
+                noise.connect(clapGain);
+
+                for (let i = 0; i < 10; i++) {
+                    const t = now + 0.15 + (i * 0.11);
+                    clapGain.gain.setValueAtTime(0.01, t);
+                    clapGain.gain.linearRampToValueAtTime(0.28, t + 0.02);
+                    clapGain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+                }
+                noise.stop(now + 1.4);
+            } catch (e) {
+                console.log("Audio play skipped:", e);
+            }
+        }
+
+        async function playTryAgainSound() {
+            if (!soundEnabled) return;
+            try {
+                await Tone.start();
+                const synth = new Tone.Synth({
+                    oscillator: { type: "sine" }
+                }).toDestination();
+                synth.volume.value = -10;
+                const now = Tone.now();
+                synth.triggerAttackRelease("E4", "8n", now);
+                synth.triggerAttackRelease("C4", "4n", now + 0.15);
+            } catch (e) {}
+        }
+
+        function speakEncouragement(phrase) {
+            if (!soundEnabled) return;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(phrase);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.95;
+                utterance.pitch = 1.15;
+                
+                const voices = window.speechSynthesis.getVoices();
+                const arabicVoice = voices.find(v => v.lang.includes('ar'));
+                if (arabicVoice) {
+                    utterance.voice = arabicVoice;
+                }
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function triggerCelebration() {
+            const phrase = encouragementPhrases[Math.floor(Math.random() * encouragementPhrases.length)];
+            
+            playApplauseAndChime();
+            setTimeout(() => speakEncouragement(phrase), 250);
+
+            const toast = document.getElementById('encouragementToast');
+            const toastText = document.getElementById('encouragementText');
+            toastText.textContent = phrase;
+            toast.classList.remove('hidden');
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 65,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            document.getElementById('totalQuestionsDisplay').textContent = toArabicDigits(quizQuestions.length);
+            container.innerHTML = '';
+
+            quizQuestions.forEach((q, qIndex) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl p-4 sm:p-5 border-2 border-indigo-200 shadow-sm transition-all";
+                card.id = `q-card-${qIndex}`;
+
+                const headerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h4 class="font-extrabold text-base sm:text-lg text-slate-800">${q.question}</h4>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-1 rounded-full">${q.category}</span>
+                    </div>
+                `;
+
+                const optionsGrid = document.createElement('div');
+                optionsGrid.className = "grid sm:grid-cols-2 gap-2.5";
+
+                q.options.forEach((opt, optIndex) => {
+                    const btn = document.createElement('button');
+                    btn.type = "button";
+                    btn.className = "option-btn text-right font-bold text-sm sm:text-base p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-400 transition-all flex items-center justify-between gap-2 active:scale-98";
+                    btn.innerHTML = `
+                        <span>${opt}</span>
+                        <span class="status-icon text-lg">⚪</span>
+                    `;
+                    btn.onclick = () => handleAnswer(qIndex, optIndex, btn, optionsGrid);
+                    optionsGrid.appendChild(btn);
+                });
+
+                card.innerHTML = headerHTML;
+                card.appendChild(optionsGrid);
+                container.appendChild(card);
+            });
+        }
+
+        function handleAnswer(qIndex, selectedIndex, clickedBtn, optionsGrid) {
+            const q = quizQuestions[qIndex];
+            const isCorrect = selectedIndex === q.correct;
+
+            if (isCorrect) {
+                if (!answeredState[qIndex]) {
+                    answeredState[qIndex] = true;
+                    score++;
+                    document.getElementById('scoreDisplay').textContent = toArabicDigits(score);
+                }
+
+                const allBtns = optionsGrid.querySelectorAll('button');
+                allBtns.forEach((b, idx) => {
+                    b.disabled = true;
+                    if (idx === q.correct) {
+                        b.className = "text-right font-black text-sm sm:text-base p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-900 flex items-center justify-between gap-2 shadow-sm";
+                        b.querySelector('.status-icon').textContent = "✅";
+                    } else {
+                        b.className = "text-right font-bold text-sm sm:text-base p-3.5 rounded-xl border-2 border-slate-100 bg-slate-50 text-slate-400 flex items-center justify-between gap-2 opacity-60";
+                    }
+                });
+
+                triggerCelebration();
+            } else {
+                clickedBtn.className = "text-right font-bold text-sm sm:text-base p-3.5 rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-800 flex items-center justify-between gap-2";
+                clickedBtn.querySelector('.status-icon').textContent = "❌ حَاوِلْ مَرَّةً أُخْرَى";
+                playTryAgainSound();
+            }
+        }
+
+        function resetQuiz() {
+            score = 0;
+            answeredState.fill(false);
+            document.getElementById('scoreDisplay').textContent = "٠";
+            renderQuiz();
+        }
+
+        function toArabicDigits(num) {
+            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return num.toString().replace(/\d/g, d => arabicDigits[d]);
+        }
+
+        // =========================================================
+        // برمجة الصفحة الثانية: تابع جدي وجدتي - حروف المد
+        // =========================================================
+        let soundEnabled2 = true;
+        let audioInitialized2 = false;
+
+        const cheerPhrases2 = [
+            { text: "بَارَكَ اللَّهُ فِيكْ!", emoji: "🌟👏" },
+            { text: "أَحْسَنْتْ!", emoji: "🏆🎉" },
+            { text: "رَائِعٌ جِدًّا!", emoji: "🚀✨" },
+            { text: "مُذْهِلٌ مَا شَاءَ اللَّهْ!", emoji: "👑👏" }
+        ];
+
+        function toggleAudio() {
+            soundEnabled2 = !soundEnabled2;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+            const btn = document.getElementById('sound-toggle');
+            if (soundEnabled2) {
+                icon.textContent = '🔊';
+                label.textContent = 'الصَّوْتُ مُفَعَّلٌ';
+                btn.classList.replace('bg-slate-500', 'bg-emerald-500');
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'الصَّوْتُ مَكْتُومٌ';
+                btn.classList.replace('bg-emerald-500', 'bg-slate-500');
+                window.speechSynthesis && window.speechSynthesis.cancel();
+            }
+        }
+
+        async function playClapAndFanfare() {
+            if (!soundEnabled2) return;
+            try {
+                if (!audioInitialized2) {
+                    await Tone.start();
+                    audioInitialized2 = true;
+                }
+
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.15, sustain: 0.2, release: 0.5 }
+                }).toDestination();
+                synth.volume.value = -6;
+
+                const now = Tone.now();
+                synth.triggerAttackRelease(["C5", "E5"], "16n", now);
+                synth.triggerAttackRelease(["E5", "G5"], "16n", now + 0.12);
+                synth.triggerAttackRelease(["G5", "C6"], "8n", now + 0.24);
+
+                const noiseFilter = new Tone.Filter(1200, "bandpass").toDestination();
+                noiseFilter.Q.value = 1.5;
+                const clapNoise = new Tone.NoiseSynth({
+                    noise: { type: "pink" },
+                    envelope: { attack: 0.005, decay: 0.09, sustain: 0, release: 0.05 }
+                }).connect(noiseFilter);
+                clapNoise.volume.value = -10;
+
+                const clapTimes = [0.05, 0.16, 0.27, 0.39, 0.52, 0.66];
+                clapTimes.forEach(offset => {
+                    clapNoise.triggerAttackRelease("32n", now + offset);
+                });
+            } catch (e) {
+                console.log("Audio fallback:", e);
+            }
+        }
+
+        async function playGentleTryAgain() {
+            if (!soundEnabled2) return;
+            try {
+                if (!audioInitialized2) {
+                    await Tone.start();
+                    audioInitialized2 = true;
+                }
+                const synth = new Tone.Synth({
+                    oscillator: { type: "sine" },
+                    envelope: { attack: 0.02, decay: 0.2, sustain: 0, release: 0.2 }
+                }).toDestination();
+                synth.volume.value = -10;
+                const now = Tone.now();
+                synth.triggerAttackRelease("E4", "16n", now);
+                synth.triggerAttackRelease("C4", "8n", now + 0.15);
+            } catch (e) {}
+        }
+
+        let cheerTimeout2;
+        function triggerEncouragement2() {
+            const chosen = cheerPhrases2[Math.floor(Math.random() * cheerPhrases2.length)];
+            
+            const toast = document.getElementById('cheer-toast');
+            const box = document.getElementById('cheer-box');
+            document.getElementById('cheer-emoji').textContent = chosen.emoji;
+            document.getElementById('cheer-text').textContent = chosen.text;
+            
+            toast.classList.remove('hidden');
+            box.classList.remove('animate-pop');
+            void box.offsetWidth;
+            box.classList.add('animate-pop');
+
+            clearTimeout(cheerTimeout2);
+            cheerTimeout2 = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+
+            playClapAndFanfare();
+
+            if (soundEnabled2 && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(chosen.text);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.95;
+                utterance.pitch = 1.15;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        let stars = 0;
+        function addStar() {
+            stars++;
+            document.getElementById('star-count').textContent = stars;
+        }
+
+        let isBlurred = false;
+        function toggleDictationBlur() {
+            isBlurred = !isBlurred;
+            const box = document.getElementById('dictation-text-box');
+            const btn = document.getElementById('blur-btn');
+            if (isBlurred) {
+                box.style.filter = 'blur(8px)';
+                box.style.userSelect = 'none';
+                btn.textContent = '👀 أَظْهِرِ النَّصَّ لِلتَّصْحِيحِ الذَّاتِيِّ';
+                btn.classList.replace('bg-sky-500', 'bg-amber-600');
+            } else {
+                box.style.filter = 'none';
+                box.style.userSelect = 'auto';
+                btn.textContent = '🙈 احْجُبِ النَّصَّ لِلتَّدْرِيبِ عَلَى الْإِمْلَاءِ';
+                btn.classList.replace('bg-amber-600', 'bg-sky-500');
+            }
+        }
+
+        let selectedChip = null;
+        let selectedType = null;
+
+        function selectWord(btnElement, type) {
+            document.querySelectorAll('.word-chip').forEach(el => {
+                el.classList.remove('ring-4', 'ring-rose-500', 'scale-105');
+            });
+            selectedChip = btnElement;
+            selectedType = type;
+            btnElement.classList.add('ring-4', 'ring-rose-500', 'scale-105');
+        }
+
+        function dropInColumn(colType) {
+            if (!selectedChip) return;
+            if (selectedType === colType) {
+                const col = document.getElementById('col-' + colType);
+                const badge = document.createElement('div');
+                badge.className = 'bg-emerald-100 text-emerald-900 border border-emerald-400 rounded-xl py-1 px-2 font-extrabold animate-pop';
+                badge.textContent = '✅ ' + selectedChip.textContent;
+                col.appendChild(badge);
+                
+                selectedChip.remove();
+                selectedChip = null;
+                selectedType = null;
+                
+                addStar();
+                triggerEncouragement2();
+            } else {
+                selectedChip.classList.add('animate-bounce');
+                setTimeout(() => selectedChip && selectedChip.classList.remove('animate-bounce'), 500);
+                playGentleTryAgain();
+            }
+        }
+
+        const interactiveQuestions = [
+            {
+                badge: "تَذَكُّرٌ (سُؤَالٌ نِقَاشِيٌّ ١)",
+                q: "مَا هِيَ حُرُوفُ الْمَدِّ الثَّلَاثَةُ؟",
+                options: [
+                    "الْأَلِفُ – الْوَاوُ – الْيَاءُ",
+                    "الْبَاءُ – التَّاءُ – الثَّاءُ",
+                    "الْفَتْحَةُ – الضَّمَّةُ – الْكَسْرَةُ"
+                ],
+                correct: 0
+            },
+            {
+                badge: "فَهْمٌ (سُؤَالٌ نِقَاشِيٌّ ٢)",
+                q: "اخْتَرْ مِنَ النَّصِّ كَلِمَةً بِهَا مَدٌّ بِالْيَاءِ وَكَلِمَةً بِهَا مَدٌّ بِالْوَاوِ:",
+                options: [
+                    "أَحْفَادَهَا (يَاءٌ) وَ سُعَدَاءَ (وَاوٌ)",
+                    "كَثِيرًا (يَاءٌ) وَ عَطُوفٌ (وَاوٌ)",
+                    "يَفْرَحَانِ (يَاءٌ) وَ النَّافِعَةَ (وَاوٌ)"
+                ],
+                correct: 1
+            },
+            {
+                badge: "تَطْبِيقٌ (سُؤَالٌ نِقَاشِيٌّ ٣)",
+                q: "مَا التَّصْنِيفُ الصَّحِيحُ لِلْكَلِمَاتِ: (سُعَدَاءَ – كَثِيرًا – حَنُونَةٌ) حَسَبَ نَوْعِ الْمَدِّ؟",
+                options: [
+                    "سُعَدَاءَ (مَدٌّ بِالْأَلِفِ) – كَثِيرًا (مَدٌّ بِالْيَاءِ) – حَنُونَةٌ (مَدٌّ بِالْوَاوِ)",
+                    "سُعَدَاءَ (مَدٌّ بِالْوَاوِ) – كَثِيرًا (مَدٌّ بِالْأَلِفِ) – حَنُونَةٌ (مَدٌّ بِالْيَاءِ)",
+                    "سُعَدَاءَ (مَدٌّ بِالْيَاءِ) – كَثِيرًا (مَدٌّ بِالْوَاوِ) – حَنُونَةٌ (مَدٌّ بِالْأَلِفِ)"
+                ],
+                correct: 0
+            },
+            {
+                badge: "تَحْلِيلٌ (سُؤَالٌ نِقَاشِيٌّ ٤)",
+                q: "مَا التَّحْلِيلُ الصَّوْتِيُّ الصَّحِيحُ لِكَلِمَةِ (يَفْرَحَانِ) مُوَضِّحًا مَقْطَعَ الْمَدِّ؟",
+                options: [
+                    "[ يَـ ] + [ فْـ ] + [ رَ ] + [ حَـ ] + [ ا ] + [ نِ ]",
+                    "[ يَفْـ ] + [ رَ ] + [ حَا ] + [ نِ ] (مَقْطَعُ الْمَدِّ: حَا)",
+                    "[ يَـ ] + [ فْرَ ] + [ حَا ] + [ نِ ]"
+                ],
+                correct: 1
+            },
+            {
+                badge: "تَقْوِيمٌ وَسُلُوكٌ (سُؤَالٌ نِقَاشِيٌّ ٥)",
+                q: "مَا رَأْيُكَ فِي طَالِبٍ يَنْشَغِلُ أَثْنَاءَ حَدِيثِ جَدِّهِ؟",
+                options: [
+                    "تَصَرُّفٌ صَحِيحٌ وَلَا بَأْسَ بِهِ",
+                    "تَصَرُّفٌ غَيْرُ صَحِيحٍ؛ لِأَنَّ الْوَاجِبَ حُسْنُ الْإِصْغَاءِ وَالْأَدَبُ مَعَ الْأَجْدَادِ",
+                    "تَصَرُّفٌ يَدُلُّ عَلَى الذَّكَاءِ"
+                ],
+                correct: 1
+            },
+            {
+                badge: "تَذْكِرَةُ الْخُرُوجِ - سُؤَالٌ (١)",
+                q: "مَا الْحَرَكَةُ الَّتِي تَتَنَاسَبُ مَعَ الْمَدِّ بِالْوَاوِ؟ وَمَا الْحَرَكَةُ الَّتِي تَتَنَاسَبُ مَعَ الْمَدِّ بِالْيَاءِ؟",
+                options: [
+                    "الْفَتْحَةُ مَعَ الْوَاوِ، وَالضَّمَّةُ مَعَ الْيَاءِ",
+                    "الضَّمَّةُ مَعَ الْوَاوِ، وَالْكَسْرَةُ مَعَ الْيَاءِ",
+                    "الْكَسْرَةُ مَعَ الْوَاوِ، وَالْفَتْحَةُ مَعَ الْيَاءِ"
+                ],
+                correct: 1
+            },
+            {
+                badge: "تَذْكِرَةُ الْخُرُوجِ - سُؤَالٌ (٢)",
+                q: "اخْتَرْ كَلِمَةً فِيهَا مَدٌّ بِالْأَلِفِ مِنْ قِطْعَةِ الْإِمْلَاءِ الْمَنْظُورِ الَّتِي دَرَسْنَاهَا:",
+                options: [
+                    "عَطُوفٌ",
+                    "الْجَمِيلَةَ",
+                    "النَّافِعَةَ"
+                ],
+                correct: 2
+            },
+            {
+                badge: "تَذْكِرَةُ الْخُرُوجِ - سُؤَالٌ (٣)",
+                q: "اخْتَرْ عَمَلًا وَاحِدًا سَتَقُومُ بِهِ الْيَوْمَ لِإِظْهَارِ الْاحْتِرَامِ لِجَدِّكَ أَوْ جَدَّتِكَ:",
+                options: [
+                    "أُقَبِّلُ رَأْسَهُمَا وَأُقَدِّمُ لَهُمَا الْمَاءَ وَأَسْتَمِعُ لِحَدِيثِهِمَا بِابْتِسَامَةٍ",
+                    "أَرْفَعُ صَوْتِي أَثْنَاءَ حَدِيثِهِمَا",
+                    "أَنْشَغِلُ بِاللَّعِبِ عِنْدَمَا يَتَحَدَّثَانِ مَعِي"
+                ],
+                correct: 0
+            }
+        ];
+
+        function renderQuiz2() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            interactiveQuestions.forEach((item, qIndex) => {
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 break-inside-avoid';
+                
+                let optionsHtml = '';
+                item.options.forEach((opt, oIndex) => {
+                    const isCorrectPrint = (oIndex === item.correct) ? 'print:bg-emerald-100 print:border-emerald-500 print:font-black' : '';
+                    const checkMarkPrint = (oIndex === item.correct) ? '<span class="print-only hidden inline text-emerald-700 font-black ml-1">✅</span>' : '';
+                    optionsHtml += `
+                        <button onclick="checkAnswer2(${qIndex}, ${oIndex}, this)" 
+                                class="q-btn-${qIndex} kid-btn w-full text-right bg-white hover:bg-sky-50 border-2 border-slate-300 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-800 flex items-center justify-between gap-2 ${isCorrectPrint}">
+                            <span>${checkMarkPrint}${opt}</span>
+                            <span class="status-icon text-lg"></span>
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">${item.badge}</span>
+                    </div>
+                    <p class="font-extrabold text-slate-900 text-sm sm:text-base mb-3">${item.q}</p>
+                    <div class="grid grid-cols-1 gap-2">
+                        ${optionsHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        const solvedQuestions = new Set();
+        function checkAnswer2(qIndex, oIndex, btnElement) {
+            const question = interactiveQuestions[qIndex];
+            const allBtns = document.querySelectorAll(`.q-btn-${qIndex}`);
+
+            if (oIndex === question.correct) {
+                allBtns.forEach(b => {
+                    b.classList.remove('border-rose-400', 'bg-rose-50');
+                });
+                btnElement.classList.remove('bg-white', 'border-slate-300');
+                btnElement.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+                btnElement.querySelector('.status-icon').textContent = '✅';
+
+                if (!solvedQuestions.has(qIndex)) {
+                    solvedQuestions.add(qIndex);
+                    addStar();
+                }
+                triggerEncouragement2();
+            } else {
+                btnElement.classList.remove('bg-white', 'border-slate-300');
+                btnElement.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+                btnElement.querySelector('.status-icon').textContent = '🔄';
+                playGentleTryAgain();
+            }
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.onload = function() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+            renderQuiz();
+            renderQuiz2();
+        };
+    </script>
+</body>
+</html>
